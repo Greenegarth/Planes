@@ -87,6 +87,14 @@ body[data-dens="compact"] .price{font-size:26px}
 .sw.on{outline:3px solid var(--tx);outline-offset:2px}
 .seg input[type=color]{width:40px;height:34px;border:0;background:none;padding:0}
 .f input[type=range]{padding:0}
+
+:root{--hl:#0a7a43}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl:#5ee59a}}
+:root[data-theme="dark"]{--hl:#5ee59a}
+.hl{color:var(--hl);font-weight:700}
+.scroll table{width:max-content;min-width:100%}
+.scroll th,.scroll td{min-width:140px}
+.scroll th:first-child,.scroll td:first-child{min-width:76px;position:sticky;left:0;background:var(--card);z-index:1}
 </style></head>
 <body>
 <header><div class="brand"><img id="logo" alt="" hidden><h1 id="ttl">Planes izzi</h1></div><button class="btn ghost" id="editbtn" data-act="m">✏️ Editar</button></header>
@@ -153,11 +161,21 @@ const o={id:id||"p"+Date.now(),name,type:$("#ft").value.trim()||"General",price:
 features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),note:$("#fo").value.trim(),popular:$("#fm").checked};
 const i=S.plans.findIndex(p=>p.id===id);if(i>=0)S.plans[i]=o;else S.plans.push(o);
 save();closeM();render();toast("Guardado ✓")}
-function compare(){const ps=[...sel].map(get).filter(Boolean);
-const r=(t,f)=>`<tr><th>${t}</th>${ps.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`;
+const fkey=f=>{const l=f.toLowerCase();if(/\bgb\b|^datos/.test(l))return"datos";return l.replace(/\([^)]*\)/g,"").replace(/durante\s+[\d,.]+\s+meses/g,"").replace(/[\d,.$]+/g,"").replace(/\s+/g," ").trim()};
+const fnum=f=>{if(/^datos ilimitados/i.test(f))return Infinity;const m=f.replace(/(\d),(\d)/g,"$1$2").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
+function diffs(L){const mp=L.map(a=>{const m=new Map();a.forEach(f=>{const k=fkey(f);if(k&&!m.has(k))m.set(k,f)});return m});
+return L.map((a,i)=>{const out=new Set(),others=mp.filter((_,j)=>j!==i);
+mp[i].forEach((f,k)=>{const has=others.filter(m=>m.has(k));
+if(has.length<others.length){out.add(f);return}
+if(!f.includes("$")){const n=fnum(f);if(n!==null&&has.some(m=>{const x=fnum(m.get(k));return x!==null&&n>x}))out.add(f)}});
+return out})}
+function compare(){const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features)),sp=ps.map(p=>p.spec.split(/\s[·+]\s/)),DS=diffs(sp);
+const r=(t,f)=>`<tr><th>${t}</th>${ps.map((p,i)=>`<td>${f(p,i)}</td>`).join("")}</tr>`;
 modal(`<h2>Comparar planes</h2><div class="scroll"><table><tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>
-${r("Precio",p=>"<b>"+esc(money(p.price))+"</b>/mes")}${r("Tipo",p=>esc(p.type))}${r("Incluye",p=>esc(p.spec))}
-${r("Beneficios",p=>p.features.map(f=>"• "+esc(f)).join("<br>"))}</table></div>
+${r("Precio",p=>"<b>"+esc(money(p.price))+"</b>/mes")}${r("Tipo",p=>esc(p.type))}
+${r("Incluye",(p,i)=>sp[i].map(s=>DS[i].has(s)?'<span class="hl">'+esc(s)+"</span>":esc(s)).join(" · "))}
+${r("Beneficios",(p,i)=>p.features.map(f=>D[i].has(f)?'<span class="hl">＋ '+esc(f)+"</span>":"• "+esc(f)).join("<br>"))}</table></div>
+<p class="mut" style="font-size:13px"><span class="hl">＋ En verde</span>: lo que ese plan tiene de más, o en mayor cantidad, que alguno de los otros.</p>
 <div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`)}
 function backup(){modal(`<h2>Respaldo</h2><p class="mut">Los cambios se guardan en este dispositivo. Copia este texto para guardarlo o pásalo a otro dispositivo pegándolo aquí.</p>
 <div class="f"><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea>
