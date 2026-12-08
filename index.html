@@ -16,7 +16,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{border-top:6px solid;border-image:linear-gradient(90deg,#ff7a00 0 25%,#e5007e 25% 50%,#00c2c7 50% 75%,#ffd500 75% 100%) 1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px}
 h1{font-size:20px;margin:0}
 main{max-width:1000px;margin:0 auto;padding:0 16px 90px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
@@ -55,14 +55,47 @@ th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-ali
 th{color:var(--mut);font-weight:600}
 .mut{color:var(--mut)}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px}
+
+body{font-family:var(--font,system-ui,sans-serif)}
+body[data-bg="soft"]{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 16%,var(--bg)),var(--bg) 55%) fixed}
+body[data-bg="dots"]{background:radial-gradient(color-mix(in srgb,var(--ac) 25%,transparent) 1.2px,transparent 1.5px) 0 0/18px 18px,var(--bg)}
+body[data-strip="izzi"] header{border-top:6px solid;border-image:linear-gradient(90deg,#ff7a00 0 25%,#e5007e 25% 50%,#00c2c7 50% 75%,#ffd500 75% 100%) 1}
+body[data-strip="accent"] header{border-top:6px solid var(--ac)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+#logo{max-height:38px;max-width:130px;object-fit:contain}
+h1{font-size:21px;letter-spacing:-.01em}
+.card{border-radius:var(--r,16px);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px)}
+body[data-card="shadow"] .card{border-color:transparent;box-shadow:0 8px 24px #0002}
+body[data-card="shadow"] .card.pop{box-shadow:0 0 0 2px var(--ac),0 8px 24px #0002}
+body[data-card="filled"] .card{background:color-mix(in srgb,var(--ac) 9%,var(--card));border-color:transparent}
+body[data-card="filled"] .card.pop{border:2px solid var(--ac)}
+.btn,.chip.sq{border-radius:calc(var(--r,16px)*.65)}
+.type{display:inline-block;align-self:flex-start;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.price{font-size:32px;letter-spacing:-.02em}
+.card ul{list-style:none;padding:0}
+.card li{color:var(--tx);opacity:.85;padding-left:22px;position:relative;margin:3px 0}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--ac);font-weight:700}
+.sheet{border-radius:calc(var(--r,16px)*1.3) calc(var(--r,16px)*1.3) 0 0}
+@media(min-width:700px){.sheet{border-radius:calc(var(--r,16px)*1.3)}}
+body[data-layout="list"] .grid{grid-template-columns:1fr}
+body[data-dens="compact"] .card{padding:12px;gap:2px}
+body[data-dens="compact"] .grid{gap:8px}
+body[data-dens="compact"] .price{font-size:26px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0}
+.sw.on{outline:3px solid var(--tx);outline-offset:2px}
+.seg input[type=color]{width:40px;height:34px;border:0;background:none;padding:0}
+.f input[type=range]{padding:0}
 </style></head>
 <body>
-<header><h1>Planes izzi</h1><button class="btn ghost" id="editbtn" data-act="m">✏️ Editar</button></header>
+<header><div class="brand"><img id="logo" alt="" hidden><h1 id="ttl">Planes izzi</h1></div><button class="btn ghost" id="editbtn" data-act="m">✏️ Editar</button></header>
 <main>
 <div class="tools" id="inst" hidden><span id="insttx" style="flex:1 1 200px"></span><button class="btn" id="instbtn">Instalar</button><button class="btn ghost" id="instno">Ahora no</button></div>
 <div class="tools" id="tools" hidden>
 <label class="cb">Moneda <input id="cur" maxlength="4"></label>
 <button class="btn" data-act="n">＋ Nuevo plan</button>
+<button class="btn ghost" data-act="pz">🎨 Personalizar</button>
 <button class="btn ghost" data-act="b">Respaldo</button>
 </div>
 <div class="chips" id="tabs"></div>
@@ -73,7 +106,9 @@ th{color:var(--mut);font-weight:600}
 <script>
 const KEY="planes-redes-v1";
 const seed={cur:"$",plans:[{"id": "i120", "name": "izzi Internet 120", "type": "Internet", "price": 429, "spec": "120 Mbps", "features": ["ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "120 Mbps durante 6 meses (100 Mbps después). Precio regular $480. Precio promocional por 3 meses. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i150", "name": "izzi Internet 150", "type": "Internet", "price": 459, "spec": "150 Mbps", "features": ["ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "150 Mbps durante 6 meses (120 Mbps después). Precio regular $540. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i200", "name": "izzi Internet 200", "type": "Internet", "price": 539, "spec": "200 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "200 Mbps durante 6 meses (150 Mbps después). Precio regular $640. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i300", "name": "izzi Internet 300", "type": "Internet", "price": 599, "spec": "300 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "300 Mbps durante 6 meses (200 Mbps después). Precio regular $700. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i600", "name": "izzi Internet 600", "type": "Internet", "price": 719, "spec": "600 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "600 Mbps durante 6 meses (500 Mbps después). Precio regular $820. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i1000", "name": "izzi Internet 1000", "type": "Internet", "price": 919, "spec": "1000 Mbps", "features": ["ViX Premium por tiempo limitado", "Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "Precio regular $1,020. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t120", "name": "izzi TV + Internet 120", "type": "Internet + TV", "price": 579, "spec": "120 Mbps · 100 canales", "features": ["Primer mes: $350", "120 Mbps durante 6 meses", "100 canales de TV", "ViX Premium por tiempo limitado", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $579 al mes (antes $630). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t150", "name": "izzi TV + Internet 150", "type": "Internet + TV", "price": 639, "spec": "150 Mbps · 200 canales", "features": ["Primer mes: $350", "150 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $639 al mes (antes $720). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t200", "name": "izzi TV + Internet 200", "type": "Internet + TV", "price": 719, "spec": "200 Mbps · 200 canales", "features": ["Primer mes: $350", "200 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $719 al mes (antes $820). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t300", "name": "izzi TV + Internet 300", "type": "Internet + TV", "price": 779, "spec": "300 Mbps · 200 canales", "features": ["Primer mes: $350", "300 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $779 al mes (antes $880). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t600", "name": "izzi TV + Internet 600", "type": "Internet + TV", "price": 899, "spec": "600 Mbps · 200 canales", "features": ["Primer mes: $350", "600 Mbps", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $899 al mes (antes $1,000). La página muestra 600 Mbps y también 1,000 Mbps; verifica. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t1000", "name": "izzi TV + Internet 1000", "type": "Internet + TV", "price": 1099, "spec": "1000 Mbps · 200 canales", "features": ["Primer mes: $350", "1,000 Mbps", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $1,099 al mes (antes $1,200). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m150", "name": "izzi Internet + Móvil 150", "type": "Internet + Móvil", "price": 550, "spec": "150 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "$550 al mes (antes $600), con $50 de descuento por domiciliar. La página muestra 150 Mbps (antes 100). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m200", "name": "izzi Internet + Móvil 200", "type": "Internet + Móvil", "price": 610, "spec": "200 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "$610 al mes (antes $660), con $50 de descuento por domiciliar. La página muestra 200 Mbps (antes 120). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m300", "name": "izzi Internet + Móvil 300", "type": "Internet + Móvil", "price": 710, "spec": "300 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$710 al mes (antes $760), con $50 de descuento por domiciliar. La página muestra 300 Mbps (antes 150). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m600", "name": "izzi Internet + Móvil 600", "type": "Internet + Móvil", "price": 770, "spec": "600 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$770 al mes (antes $820), con $50 de descuento por domiciliar. La página muestra 600 Mbps (antes 200). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m1000", "name": "izzi Internet + Móvil 1000", "type": "Internet + Móvil", "price": 890, "spec": "1000 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$890 al mes (antes $940), con $50 de descuento por domiciliar. La página muestra 1000 Mbps (antes 500). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x150", "name": "izzi Internet + TV + Móvil 150", "type": "Internet + TV + Móvil", "price": 699, "spec": "150 Mbps · 100 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "100 canales de TV", "ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "Desde el 2.º mes $699 al mes por 5 meses (antes $750). La página dice 100 canales en el título y 200 en el detalle; verifica. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x200", "name": "izzi Internet + TV + Móvil 200", "type": "Internet + TV + Móvil", "price": 759, "spec": "200 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Sky Sports", "Contrato a 12 meses"], "note": "Desde el 2.º mes $759 al mes (antes $840). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x300", "name": "izzi Internet + TV + Móvil 300", "type": "Internet + TV + Móvil", "price": 839, "spec": "300 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $839 al mes (antes $940). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x500", "name": "izzi Internet + TV + Móvil 500", "type": "Internet + TV + Móvil", "price": 899, "spec": "500 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $899 al mes (antes $1,000). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x1000", "name": "izzi Internet + TV + Móvil 1000", "type": "Internet + TV + Móvil", "price": 1019, "spec": "1000 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $1,019 al mes (antes $1,120). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "v5", "name": "izzi móvil 5 GB", "type": "Móvil", "price": 120, "spec": "5 GB de datos", "features": ["5 GB para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "Precio para clientes izzi (antes $240). Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}, {"id": "v10", "name": "izzi móvil 10 GB", "type": "Móvil", "price": 150, "spec": "10 GB de datos", "features": ["Datos para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "Precio para clientes izzi (antes $300). El título dice 10 GB y el detalle 8 GB; verifica. Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}, {"id": "vU", "name": "izzi móvil ilimitado", "type": "Móvil", "price": 247, "spec": "Datos ilimitados", "features": ["Datos ilimitados para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "$247 al mes durante 3 meses, al conservar tu número (antes $600); la página no indica el precio después. Precio para clientes izzi. Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}]};
+const UI0={theme:"auto",accent:"#d6006f",font:"sans",radius:16,card:"outline",bg:"soft",strip:"izzi",layout:"grid",dens:"comfy",title:"Planes izzi",logo:null};
 let S=load(),edit=false,filter="Todos",sel=new Set(),pend=null,tt;
+S.ui=Object.assign({},UI0,S.ui||{});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.plans))return d}}catch(e){}return JSON.parse(JSON.stringify(seed))}
@@ -128,6 +163,42 @@ function backup(){modal(`<h2>Respaldo</h2><p class="mut">Los cambios se guardan 
 <div class="f"><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea>
 <button class="btn" data-act="cp">Copiar</button><button class="btn ghost" data-act="im">Importar lo pegado</button>
 <button class="btn ghost danger" data-act="rs">${pend==="rs"?"¿Seguro? Toca otra vez":"Restaurar planes de ejemplo"}</button></div>`)}
+const FONTS={sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',round:'ui-rounded,"SF Pro Rounded",Quicksand,Nunito,"Segoe UI",system-ui,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
+const SW=["#d6006f","#0b5fff","#00a3a8","#f57c00","#1a9e5b","#7c3aed","#1d1d1f"];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>"#"+rgb(a).map((v,i)=>Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,"0")).join("");
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>v/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b};
+function applyUI(){const u=S.ui,r=document.documentElement;
+if(u.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",u.theme);
+const dark=u.theme==="dark"||(u.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+const ac=dark?mix(u.accent,"#ffffff",.3):u.accent;
+r.style.setProperty("--ac",ac);r.style.setProperty("--on",lum(ac)>.45?"#111111":"#ffffff");
+r.style.setProperty("--r",u.radius+"px");r.style.setProperty("--font",FONTS[u.font]||FONTS.sans);
+const b=document.body.dataset;b.card=u.card;b.bg=u.bg;b.layout=u.layout;b.dens=u.dens;b.strip=u.strip;
+$("#ttl").textContent=u.title||"Planes";document.title=u.title||"Planes";
+const lg=$("#logo");if(u.logo){lg.src=u.logo;lg.hidden=false}else lg.hidden=true}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyUI());
+const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button class="chip sq${S.ui[k]===v?" on":""}" data-act="u" data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`;
+function pers(){const u=S.ui;modal(`<h2>🎨 Personalizar</h2><div class="f">
+<label>Título<input id="ut" value="${esc(u.title)}" maxlength="40"></label>
+<label>Logo (imagen)<input id="ul" type="file" accept="image/*"></label>
+<button class="btn ghost" data-act="ulx">Quitar logo</button>
+<label>Tema</label>${seg("theme",[["auto","Automático"],["light","Claro"],["dark","Oscuro"]])}
+<label>Color principal</label><div class="seg">${SW.map(c=>`<button class="sw${u.accent===c?" on":""}" style="background:${c}" data-act="u" data-k="accent" data-v="${c}" aria-label="Color ${c}"></button>`).join("")}<input id="uc" type="color" value="${u.accent}" aria-label="Otro color"></div>
+<label>Tipo de letra</label>${seg("font",[["sans","Moderna"],["round","Redonda"],["serif","Clásica"],["mono","Técnica"]])}
+<label>Esquinas redondeadas<input id="ur" type="range" min="0" max="28" value="${u.radius}"></label>
+<label>Estilo de tarjetas</label>${seg("card",[["outline","Con borde"],["shadow","Sombra"],["filled","Color"]])}
+<label>Fondo</label>${seg("bg",[["plain","Liso"],["soft","Degradado"],["dots","Puntos"]])}
+<label>Franja superior</label>${seg("strip",[["izzi","Cuatro colores"],["accent","Mi color"],["none","Ninguna"]])}
+<label>Diseño</label>${seg("layout",[["grid","Cuadrícula"],["list","Lista"]])}
+<label>Densidad</label>${seg("dens",[["comfy","Cómoda"],["compact","Compacta"]])}
+<button class="btn ghost danger" data-act="uz">Restablecer estilo</button></div>`)}
+function logo(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,256/im.height,512/im.width);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.ui.logo=c.toDataURL("image/png");save();applyUI();toast("Logo guardado ✓")};im.onerror=()=>toast("No se pudo leer la imagen");im.src=r.result};r.readAsDataURL(f)}
+document.addEventListener("input",e=>{const t=e.target;
+if(t.id==="ut"){S.ui.title=t.value;save();applyUI()}
+else if(t.id==="uc"){S.ui.accent=t.value;save();applyUI();document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"))}
+else if(t.id==="ur"){S.ui.radius=+t.value;save();applyUI()}});
+document.addEventListener("change",e=>{if(e.target.id==="ul")logo(e.target.files[0])});
 document.addEventListener("click",e=>{
 if(e.target.id==="ov"){closeM();return}
 const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=id&&get(id);
@@ -144,14 +215,18 @@ else if(a==="e"&&p)form(p);
 else if(a==="sv")saveForm(id);
 else if(a==="x"){if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render();toast("Plan eliminado")}else{pend=id;render()}}
 else if(a==="b")backup();
+else if(a==="pz")pers();
+else if(a==="u"){const k=b.dataset.k;S.ui[k]=b.dataset.v;save();applyUI();b.parentElement.querySelectorAll('[data-k="'+k+'"]').forEach(x=>x.classList.toggle("on",x===b))}
+else if(a==="ulx"){S.ui.logo=null;save();applyUI();toast("Logo quitado")}
+else if(a==="uz"){S.ui=Object.assign({},UI0,{title:S.ui.title,logo:S.ui.logo});save();applyUI();pers()}
 else if(a==="cp"){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiado ✓"),()=>toast("Selecciona y copia manualmente"))}catch(x){toast("Selecciona y copia manualmente")}}
 else if(a==="im"){try{const d=JSON.parse($("#bk").value);if(!d||!Array.isArray(d.plans))throw 0;
 S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(q=>({id:String(q.id||"p"+Math.random().toString(36).slice(2)),name:String(q.name||"Plan"),type:String(q.type||"General"),price:Number(q.price)||0,spec:String(q.spec||""),features:Array.isArray(q.features)?q.features.map(String):[],note:String(q.note||""),popular:!!q.popular}))};
-save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
-else if(a==="rs"){if(pend==="rs"){pend=null;S=JSON.parse(JSON.stringify(seed));save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
+S.ui=Object.assign({},UI0,d.ui||{});applyUI();save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
+else if(a==="rs"){if(pend==="rs"){pend=null;{const u=S.ui;S=JSON.parse(JSON.stringify(seed));S.ui=u}save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
 });
 $("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();$("#list").innerHTML=S.plans.filter(p=>filter==="Todos"||p.type===filter).map(card).join("")});
-render();
+applyUI();render();
 let dp=null;
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
