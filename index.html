@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Planes de redes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b5fff">
+<meta name="apple-mobile-web-app-title" content="Planes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#14181f;--mut:#5b6575;--ac:#0b5fff;--on:#fff;--bd:#e0e5ee;--warn:#c62828;--hi:#fff6d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#5b92ff;--on:#0b1020;--bd:#2a3240;--warn:#ff8a80;--hi:#3a3216}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#5b92ff;--on:#0b1020;--bd:#2a3240;--warn:#ff8a80;--hi:#3a3216}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px}
+h1{font-size:20px;margin:0}
+main{max-width:1000px;margin:0 auto;padding:0 16px 90px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card.pop{border:2px solid var(--ac)}
+.badge{position:absolute;top:-11px;right:12px;background:var(--hi);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px}
+h2{font-size:18px;margin:0}
+.type{color:var(--mut);font-size:13px}
+.price{font-size:30px;font-weight:700;color:var(--ac)}
+.price small{font-size:14px;font-weight:400;color:var(--mut)}
+.spec{font-weight:600}
+ul{margin:4px 0;padding-left:18px;color:var(--mut)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.btn{background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+.btn.danger{color:var(--warn)}
+.cb{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.cb input{width:20px;height:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--hi);border-radius:12px;padding:10px;margin-bottom:12px}
+.tools input{width:60px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+#cmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;padding:14px 22px}
+#ov{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+#ov[hidden],[hidden]{display:none!important}
+.sheet{position:relative;background:var(--card);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){#ov{align-items:center}.sheet{border-radius:20px}}
+.x{position:absolute;top:10px;right:10px;border:0;background:var(--bg);color:var(--tx);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.f{display:flex;flex-direction:column;gap:12px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.f input:not([type=checkbox]),.f textarea{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;font-size:14px}
+th{color:var(--mut);font-weight:600}
+.mut{color:var(--mut)}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px}
+</style></head>
+<body>
+<header><h1>📶 Nuestros planes</h1><button class="btn ghost" id="editbtn" data-act="m">✏️ Editar</button></header>
+<main>
+<div class="tools" id="inst" hidden><span id="insttx" style="flex:1 1 200px"></span><button class="btn" id="instbtn">Instalar</button><button class="btn ghost" id="instno">Ahora no</button></div>
+<div class="tools" id="tools" hidden>
+<label class="cb">Moneda <input id="cur" maxlength="4"></label>
+<button class="btn" data-act="n">＋ Nuevo plan</button>
+<button class="btn ghost" data-act="b">Respaldo</button>
+</div>
+<div class="chips" id="tabs"></div>
+<div class="grid" id="list"></div>
+</main>
+<button class="btn" id="cmp" data-act="cmp" hidden></button>
+<div id="ov" hidden></div>
+<script>
+const KEY="planes-redes-v1";
+const seed={cur:"$",plans:[
+{id:"a1",name:"Móvil Básico",type:"Móvil",price:15,spec:"5 GB de datos",features:["Llamadas ilimitadas","WhatsApp sin consumo de datos","Sin contrato"],note:"Ideal para uso ligero.",popular:false},
+{id:"a2",name:"Móvil Plus",type:"Móvil",price:25,spec:"20 GB de datos",features:["Llamadas ilimitadas","Redes sociales sin consumo","Roaming en la región"],note:"El favorito de los clientes.",popular:true},
+{id:"a3",name:"Móvil Ilimitado",type:"Móvil",price:40,spec:"Datos ilimitados",features:["Llamadas ilimitadas","Hotspot 30 GB","Streaming incluido"],note:"",popular:false},
+{id:"a4",name:"Fibra 100",type:"Internet hogar",price:30,spec:"100 Mbps",features:["Instalación incluida","Router Wi-Fi","Soporte técnico"],note:"",popular:false},
+{id:"a5",name:"Fibra 300",type:"Internet hogar",price:45,spec:"300 Mbps",features:["Instalación gratis","Router Wi-Fi 6","Soporte prioritario"],note:"Para toda la familia.",popular:true},
+{id:"a6",name:"Combo Hogar",type:"Combo",price:70,spec:"300 Mbps + 2 líneas móviles",features:["2 líneas con 20 GB","Fibra 300","Un solo recibo"],note:"Ahorra con todo junto.",popular:false}]};
+let S=load(),edit=false,filter="Todos",sel=new Set(),pend=null,tt;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.plans))return d}}catch(e){}return JSON.parse(JSON.stringify(seed))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}}
+function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
+const money=p=>S.cur+Number(p).toLocaleString("es",{maximumFractionDigits:2});
+const types=()=>[...new Set(S.plans.map(p=>p.type).filter(Boolean))];
+const card=p=>`<article class="card${p.popular?" pop":""}">${p.popular?'<span class="badge">⭐ Más vendido</span>':""}
+<h2>${esc(p.name)}</h2><div class="type">${esc(p.type)}</div>
+<div class="price">${esc(money(p.price))}<small>/mes</small></div><div class="spec">${esc(p.spec)}</div>
+<ul>${p.features.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+<div class="row"><button class="btn" data-act="d" data-id="${esc(p.id)}">Ver detalle</button>
+<label class="cb"><input type="checkbox" data-act="s" data-id="${esc(p.id)}"${sel.has(p.id)?" checked":""}> Comparar</label></div>
+${edit?`<div class="row"><button class="btn ghost" data-act="e" data-id="${esc(p.id)}">Editar</button><button class="btn ghost danger" data-act="x" data-id="${esc(p.id)}">${pend===p.id?"¿Seguro? Toca otra vez":"Eliminar"}</button></div>`:""}</article>`;
+function render(){
+const ts=["Todos",...types()];if(!ts.includes(filter))filter="Todos";
+$("#tabs").innerHTML=ts.map(t=>`<button class="chip${t===filter?" on":""}" data-act="f" data-v="${esc(t)}">${esc(t)}</button>`).join("");
+$("#tools").hidden=!edit;$("#editbtn").textContent=edit?"✓ Listo":"✏️ Editar";
+if(edit&&document.activeElement!==$("#cur"))$("#cur").value=S.cur;
+const l=S.plans.filter(p=>filter==="Todos"||p.type===filter);
+$("#list").innerHTML=l.length?l.map(card).join(""):'<p class="mut">Aún no hay planes aquí.</p>';
+sel=new Set([...sel].filter(i=>S.plans.some(p=>p.id===i)));
+$("#cmp").hidden=sel.size<2;$("#cmp").textContent="Comparar "+sel.size+" planes";}
+function modal(h){const o=$("#ov");o.innerHTML='<div class="sheet"><button class="x" data-act="c" aria-label="Cerrar">✕</button>'+h+'</div>';o.hidden=false}
+const closeM=()=>{$("#ov").hidden=true};
+const get=id=>S.plans.find(p=>p.id===id);
+function detail(p){modal(`${p.popular?'<div class="badge" style="position:static;display:inline-block;margin-bottom:8px">⭐ Más vendido</div>':""}<h2>${esc(p.name)}</h2><div class="type">${esc(p.type)}</div>
+<div class="price">${esc(money(p.price))}<small>/mes</small></div><div class="spec">${esc(p.spec)}</div>
+<ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>${p.note?`<p>${esc(p.note)}</p>`:""}`)}
+function form(p){const n=!p;p=p||{name:"",type:"",price:"",spec:"",features:[],note:"",popular:false};
+modal(`<h2>${n?"Nuevo plan":"Editar plan"}</h2><div class="f">
+<label>Nombre<input id="fn" value="${esc(p.name)}"></label>
+<label>Tipo<input id="ft" list="tl" value="${esc(p.type)}" placeholder="Móvil, Internet hogar, Combo…"></label><datalist id="tl">${types().map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+<label>Precio mensual<input id="fp" type="number" inputmode="decimal" step="any" value="${esc(p.price)}"></label>
+<label>Característica principal<input id="fs" value="${esc(p.spec)}" placeholder="Ej. 300 Mbps o 20 GB"></label>
+<label>Beneficios (uno por línea)<textarea id="ff" rows="5">${esc(p.features.join("\n"))}</textarea></label>
+<label>Nota para el cliente<input id="fo" value="${esc(p.note||"")}"></label>
+<label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
+<button class="btn" data-act="sv" data-id="${esc(p.id||"")}">Guardar</button></div>`)}
+function saveForm(id){const name=$("#fn").value.trim();if(!name){toast("Escribe un nombre");return}
+const o={id:id||"p"+Date.now(),name,type:$("#ft").value.trim()||"General",price:parseFloat($("#fp").value)||0,spec:$("#fs").value.trim(),
+features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),note:$("#fo").value.trim(),popular:$("#fm").checked};
+const i=S.plans.findIndex(p=>p.id===id);if(i>=0)S.plans[i]=o;else S.plans.push(o);
+save();closeM();render();toast("Guardado ✓")}
+function compare(){const ps=[...sel].map(get).filter(Boolean);
+const r=(t,f)=>`<tr><th>${t}</th>${ps.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`;
+modal(`<h2>Comparar planes</h2><div class="scroll"><table><tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>
+${r("Precio",p=>"<b>"+esc(money(p.price))+"</b>/mes")}${r("Tipo",p=>esc(p.type))}${r("Incluye",p=>esc(p.spec))}
+${r("Beneficios",p=>p.features.map(f=>"• "+esc(f)).join("<br>"))}</table></div>
+<div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`)}
+function backup(){modal(`<h2>Respaldo</h2><p class="mut">Los cambios se guardan en este dispositivo. Copia este texto para guardarlo o pásalo a otro dispositivo pegándolo aquí.</p>
+<div class="f"><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea>
+<button class="btn" data-act="cp">Copiar</button><button class="btn ghost" data-act="im">Importar lo pegado</button>
+<button class="btn ghost danger" data-act="rs">${pend==="rs"?"¿Seguro? Toca otra vez":"Restaurar planes de ejemplo"}</button></div>`)}
+document.addEventListener("click",e=>{
+if(e.target.id==="ov"){closeM();return}
+const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=id&&get(id);
+if(a!=="x"&&a!=="rs"&&pend){const w=pend;pend=null;if(w!=="rs")render()}
+if(a==="f"){filter=b.dataset.v;render()}
+else if(a==="m"){edit=!edit;render()}
+else if(a==="d"&&p)detail(p);
+else if(a==="s"){sel.has(id)?sel.delete(id):sel.add(id);if(sel.size>3){sel.delete(id);toast("Máximo 3 planes")}render()}
+else if(a==="cmp")compare();
+else if(a==="cl"){sel.clear();closeM();render()}
+else if(a==="c")closeM();
+else if(a==="n")form();
+else if(a==="e"&&p)form(p);
+else if(a==="sv")saveForm(id);
+else if(a==="x"){if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render();toast("Plan eliminado")}else{pend=id;render()}}
+else if(a==="b")backup();
+else if(a==="cp"){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiado ✓"),()=>toast("Selecciona y copia manualmente"))}catch(x){toast("Selecciona y copia manualmente")}}
+else if(a==="im"){try{const d=JSON.parse($("#bk").value);if(!d||!Array.isArray(d.plans))throw 0;
+S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(q=>({id:String(q.id||"p"+Math.random().toString(36).slice(2)),name:String(q.name||"Plan"),type:String(q.type||"General"),price:Number(q.price)||0,spec:String(q.spec||""),features:Array.isArray(q.features)?q.features.map(String):[],note:String(q.note||""),popular:!!q.popular}))};
+save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
+else if(a==="rs"){if(pend==="rs"){pend=null;S=JSON.parse(JSON.stringify(seed));save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
+});
+$("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();$("#list").innerHTML=S.plans.filter(p=>filter==="Todos"||p.type===filter).map(card).join("")});
+render();
+let dp=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function showInst(t,btn){if(standalone)return;try{if(sessionStorage.getItem("inst-no")==="1")return}catch(e){}
+$("#insttx").textContent=t;$("#instbtn").hidden=!btn;$("#inst").hidden=false}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;showInst("Instala esta app para abrirla como cualquier otra y usarla sin internet.",true)});
+addEventListener("appinstalled",()=>{$("#inst").hidden=true;dp=null});
+$("#instbtn").addEventListener("click",async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").hidden=true});
+$("#instno").addEventListener("click",()=>{$("#inst").hidden=true;try{sessionStorage.setItem("inst-no","1")}catch(e){}});
+if(ios&&!standalone)showInst("Para instalarla: toca el botón Compartir y luego «Añadir a pantalla de inicio».",false);
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
