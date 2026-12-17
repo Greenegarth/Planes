@@ -87,8 +87,10 @@ main{max-width:1020px;margin:0 auto;padding:0 16px 96px}
 .price-box{text-align:left;padding:2px 2px 0}
 .price{font-size:50px;line-height:.98;font-weight:950;color:var(--ptx);letter-spacing:-.04em}
 .price small{font-size:16px;font-weight:800;color:var(--tx);margin-left:4px;letter-spacing:0}
-.calc-formula{font-size:14px;font-weight:800;color:var(--tx);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;margin-top:7px;font-variant-numeric:tabular-nums;word-break:break-word}
-.savings{font-size:13.5px;font-weight:800;color:var(--hl);line-height:1.25;margin-top:5px}
+.orig-price{font-size:13.5px;color:var(--mut);margin-top:5px;font-weight:700}
+.orig-price s{color:var(--tx);opacity:.85}
+.calc-formula{font-size:14px;font-weight:800;color:var(--tx);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;margin-top:6px;font-variant-numeric:tabular-nums;word-break:break-word}
+.savings{font-size:13.5px;font-weight:800;color:var(--hl);line-height:1.25;margin-top:6px}
 
 /* Descuentos aplicables por tarjeta */
 .disc-box{padding:4px 0 2px}
@@ -175,6 +177,7 @@ body[data-big="1"] .title-banner{font-size:30px;padding:13px 26px}
 body[data-big="1"] .type{font-size:16px;padding:7px 16px}
 body[data-big="1"] .price{font-size:62px}
 body[data-big="1"] .price small{font-size:21px}
+body[data-big="1"] .orig-price{font-size:16px}
 body[data-big="1"] .calc-formula{font-size:16.5px}
 body[data-big="1"] .savings{font-size:17px}
 body[data-big="1"] .pill.tier-lg{font-size:21px;padding:14px 18px}
@@ -437,13 +440,13 @@ function priceComparisonInfo(p){
     const discounts=[];
     const lines=[];
     if(!notIzziClient){
-      discounts.push({label:"Cliente izzi (-50%)",amount:izzi50Disc});
+      discounts.push({label:"Cliente izzi (-50%)",amount:izzi50Disc,duration:"permanente"});
       lines.push(`Cliente izzi (-50%): -${money(izzi50Disc)}`);
     }else{
       lines.push("No cliente izzi (sin 50%)");
     }
     if(portMob>0){
-      discounts.push({label:"Portabilidad móvil",amount:portMob});
+      discounts.push({label:"Portabilidad móvil",amount:portMob,duration:"permanente"});
       lines.push(`Portabilidad móvil: -${money(portMob)}`);
     }
     return {base,final:fin,saved,discounts,lines};
@@ -469,19 +472,20 @@ function priceComparisonInfo(p){
   const discounts=[];
   const lines=[];
   if(promo>0){
-    discounts.push({label:`Promo (${p.promoMonths||"temp"})`,amount:promo});
-    lines.push(`Promo (${p.promoMonths||"temp"}): -${money(promo)}`);
+    const dur=p.promoMonths>0?`${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}`:"temporal";
+    discounts.push({label:`Promo (${dur})`,amount:promo,duration:dur});
+    lines.push(`Promo (${dur}): -${money(promo)}`);
   }
   if(dom>0){
-    discounts.push({label:"Domiciliación",amount:dom});
+    discounts.push({label:"Domiciliación",amount:dom,duration:"permanente"});
     lines.push(`Domiciliación: -${money(dom)}`);
   }
   if(portFixed>0){
-    discounts.push({label:"Portabilidad fija",amount:portFixed});
+    discounts.push({label:"Portabilidad fija",amount:portFixed,duration:"permanente"});
     lines.push(`Portabilidad fija: -${money(portFixed)}`);
   }
   if(portMob>0){
-    discounts.push({label:"Portabilidad móvil",amount:portMob});
+    discounts.push({label:"Portabilidad móvil",amount:portMob,duration:"permanente"});
     lines.push(`Portabilidad móvil: -${money(portMob)}`);
   }
   if(mob && !isMobileType(p.type))lines.push(`+${mob.name} (${money(mobBase)})`);
@@ -579,23 +583,30 @@ function buildCopyText(p){
   const cmp=priceComparisonInfo(p);
   const mbInfo=getEffectiveMBInfo(p);
   const title=getAssembledTitle(p);
-  const pType=getAssembledType(p);
-  const pTxt=promoSummaryText(p);
-  const peopleTxt=p.simultaneous>0?`${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}`:"No especificado";
-  const featsTxt=p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n");
-  const noteTxt=cleanPlatformsText(p.note||"");
-  const modeLabel=bizMode?"izzi Negocios":"izzi Hogar";
+  const featsTxt=p.features.length
+    ? p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n")
+    : "Sin beneficios adicionales";
+
+  const discountsText = cmp.discounts.length
+    ? `${cmp.discounts.map(d=>`${d.label} (-${money(d.amount)} · ${d.duration})`).join(" · ")} | Total: -${money(cmp.saved)}/mes`
+    : "Sin descuentos aplicados";
+
+  const vigenciaParts = cmp.discounts.map(d=>`${d.label}: ${d.duration}`);
+  if(p.promoMonths>0 && !cmp.discounts.some(d=>d.label.startsWith("Promo"))){
+    vigenciaParts.push(`Promo: ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}`);
+  }
+  const finalDetail = vigenciaParts.length
+    ? `${money(cmp.final)} MXN/mes (${formatDiscountFormula(cmp) || `base ${money(cmp.base)}`} · Vigencia: ${vigenciaParts.join(", ")})`
+    : `${money(cmp.final)} MXN/mes (sin descuentos activos)`;
+
   return [
-    `📌 *${title}* (${pType} · ${modeLabel})`,
-    `💲 *Precio final:* ${money(cmp.final)} MXN/mes${cmp.saved>0?` (antes ${money(cmp.base)}, ahorras ${money(cmp.saved)})`:""}`,
-    `⚡ *${mbInfo.label}:* ${mbInfo.text}`,
-    p.channels>0?`📺 *Canales:* ${p.channels} canales`:null,
-    p.simultaneous>0?`👥 *Recomendado:* ${peopleTxt}`:null,
-    cmp.lines.length?`🏷️ *Detalle:* ${cmp.lines.join(" | ")}`:null,
-    pTxt?`⏳ *Vigencia:* ${pTxt}`:null,
-    featsTxt?`✅ *Beneficios:*\n${featsTxt}`:null,
-    noteTxt?`ℹ️ ${noteTxt}`:null
-  ].filter(Boolean).join("\n");
+    `*${title}*`,
+    `💲 *Precio:* ${money(cmp.base)} MXN/mes`,
+    `⚡ *MB del paquete:* ${mbInfo.text}`,
+    `🏷️ *Descuentos:* ${discountsText}`,
+    `✅ *Beneficios:*\n${featsTxt}`,
+    `💲 *Precio final:* ${finalDetail}`
+  ].join("\n");
 }
 
 function copyTextToClipboard(txt,onSuccess){
@@ -634,6 +645,7 @@ const card=p=>{
     ${renderTypeBadge(p)}
     <div class="price-box">
       <div class="price">${esc(money(cmp.final))}<small>MXN/mes</small></div>
+      ${cmp.saved>0?`<div class="orig-price">Precio original: <s>${esc(money(cmp.base))}</s>/mes</div>`:""}
       ${formula?`<div class="calc-formula">${esc(formula)}</div>`:""}
       ${cmp.saved>0?`<div class="savings">Ahorro: ${esc(money(cmp.saved))}/mes${breakdown?` (${esc(breakdown)})`:""}</div>`:""}
     </div>
@@ -716,6 +728,7 @@ function detail(p){
     <div style="margin-top:8px">${renderTypeBadge(p)}</div>
     <div class="price-box" style="margin:12px 0">
       <div class="price">${esc(money(cmp.final))}<small>MXN/mes</small></div>
+      ${cmp.saved>0?`<div class="orig-price">Precio original: <s>${esc(money(cmp.base))}</s>/mes</div>`:""}
       ${formula?`<div class="calc-formula">${esc(formula)}</div>`:""}
       ${cmp.saved>0?`<div class="savings">Ahorro actual: ${esc(money(cmp.saved))}/mes${breakdown?` (${esc(breakdown)})`:""}</div>`:""}
     </div>
