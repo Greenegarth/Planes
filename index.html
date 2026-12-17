@@ -35,7 +35,7 @@ main{max-width:1020px;margin:0 auto;padding:0 16px 96px}
 .card.cat-internet-tv{border-color:#18c8ff;--c1:#ff7a00;--c2:#18c8ff;--btx:#0c1117;--ptx:#29d3ff}
 .card.cat-tv{border-color:#00b8ff;--c1:#00a8e8;--c2:#4de1ff;--btx:#07131a;--ptx:#33d6ff}
 .card.cat-movil{border-color:#ff1e8a;--c1:#ff1e8a;--c2:#18c8ff;--btx:#ffffff;--ptx:#ff4da6}
-.card.cat-internet-movil{border-color:#ff1e8a;--c1:#ff1e8a;--c2:#18c8ff;--btx:#ffffff;--ptx:#ff4da6}
+.card.cat-internet-movil{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff7a00,#ff1e8a) border-box;--c1:#ff7a00;--c2:#ff1e8a;--btx:#ffffff;--ptx:#ff5ca8}
 .card.cat-internet-tv-movil{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff7a00,#18c8ff,#ff1e8a) border-box;--c1:#ff7a00;--c2:#ff1e8a;--btx:#ffffff;--ptx:#ff9924}
 .card.cat-tv-movil{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#18c8ff,#ff1e8a) border-box;--c1:#18c8ff;--c2:#ff1e8a;--btx:#ffffff;--ptx:#38d6ff}
 
@@ -401,7 +401,6 @@ function cleanPlatformsText(rawText){
   return String(rawText||"").replace(/<([a-zA-Z0-9_+-]+)>/g,(_,tag)=>platformLabel(tag));
 }
 
-/* Solo filtros base solicitados: Todos, Internet, Internet + TV, Solo TV, Móvil (sin secciones aparte de combos móviles) */
 const ALLOWED_TABS=["Internet","Internet + TV","Solo TV","Móvil"];
 const types=()=>[...new Set(getAllPlans().map(p=>p.type).filter(t=>t && ALLOWED_TABS.includes(t)))];
 
@@ -579,6 +578,7 @@ function detail(p){
 function form(p){
   const isNew=!p;
   p=normalizePlan(p||{});
+  const saveId=isNew?"":p.id;
   modal(`<h2>${isNew?"Nuevo plan":"Editar plan"}</h2><div class="f">
     <label>Nombre del paquete (banner superior)<input id="fn" value="${esc(p.name)}"></label>
     <div class="f-grid">
@@ -611,17 +611,18 @@ function form(p){
     <label class="cb"><input id="fhm" type="checkbox"${p.hasMobile?" checked":""}> Incluye línea móvil</label>
     <label>Beneficios (uno por línea — usa &lt;vix&gt; para ./vix.png)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
     <label>Nota para el cliente<input id="fo" value="${esc(p.note)}"></label>
-    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="3" placeholder="Ej. {nombre} ({mb}) a {precio_final}/mes">{esc(p.copyTemplate)}</textarea></label>
+    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="3" placeholder="Ej. {nombre} ({mb}) a {precio_final}/mes">${esc(p.copyTemplate)}</textarea></label>
     <label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
-    <button class="btn" data-act="sv" data-id="${esc(p.id)}">Guardar</button>
+    <button class="btn" data-act="sv" data-id="${esc(saveId)}">Guardar</button>
   </div>`);
 }
 
 function saveForm(id){
   const name=$("#fn").value.trim();
   if(!name){toast("Escribe un nombre");return}
+  const cleanId=(id||"").trim() || "p"+Date.now();
   const o=normalizePlan({
-    id:id||"p"+Date.now(),
+    id:cleanId,
     name,
     type:$("#ft").value.trim()||"Internet",
     price:parseFloat($("#fp").value)||0,
@@ -639,7 +640,7 @@ function saveForm(id){
     copyTemplate:$("#fct").value,
     popular:$("#fm").checked
   });
-  const i=S.plans.findIndex(p=>p.id===id);
+  const i=S.plans.findIndex(p=>p.id===cleanId);
   if(i>=0)S.plans[i]=o;else S.plans.push(o);
   save();closeM();render();toast("Guardado ✓");
 }
