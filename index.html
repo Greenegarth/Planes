@@ -9,10 +9,10 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#14181f;--mut:#5b6575;--ac:#d6006f;--on:#fff;--bd:#e0e5ee;--warn:#c62828;--hi:#fff6d6;
+:root{--bg:#f4f6fb;--card:#fff;--tx:#14181f;--mut:#5b6575;--ac:#d6006f;--on:#fff;--bd:#e0e5ee;--warn:#c62828;--hi:#fff6d6;--hl:#0a7a43;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216;--hl:#5ee59a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216;--hl:#5ee59a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -25,15 +25,19 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 96px}
 .chip.biz.on{background:#111827;color:#ffd500;border-color:#111827}
 
 .client-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
-.client-bar strong{color:var(--tx)}
-.client-bar input[type=number]{width:82px;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
-.cmp-tag{display:inline-block;background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));border-radius:8px;padding:4px 8px;font-size:12px;margin-top:4px}
+.client-bar select{padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.cmp-tag{display:inline-block;background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));border-radius:8px;padding:6px 10px;font-size:12px;margin-top:4px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
 .card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .card.pop{border:2px solid var(--ac)}
 .badge{position:absolute;top:-11px;right:12px;background:var(--hi);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px}
-.plan-title{font-size:21px;line-height:1.2;margin:2px 0;text-align:center;font-weight:800}
+
+.cat-icons{display:flex;justify-content:center;align-items:center;gap:8px;min-height:24px}
+.cat-img{height:22px;max-width:34px;object-fit:contain;display:inline-block}
+.cat-fb{font-size:15px;font-weight:700}
+
+.plan-title{font-size:23px;line-height:1.18;margin:2px 0;text-align:center;font-weight:900;color:var(--tx);letter-spacing:-.015em}
 .mid-banner{background:color-mix(in srgb,var(--ac) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd));color:var(--tx);border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px}
 .type-wrap{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .type{display:inline-block;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
@@ -41,10 +45,10 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 96px}
 .price{font-size:32px;font-weight:800;color:var(--ac);letter-spacing:-.02em}
 .price small{font-size:14px;font-weight:400;color:var(--mut)}
 .subprice{font-size:12px;color:var(--mut);margin-top:2px}
-.savings{font-size:12px;font-weight:700;color:var(--hl,#0a7a43);margin-top:2px}
+.savings{font-size:12px;font-weight:700;color:var(--hl);margin-top:2px}
 .meta-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px}
 .pill{background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:3px 9px;color:var(--tx)}
-.spec{font-weight:600;text-align:center}
+.spec{font-weight:700;text-align:center}
 ul{margin:4px 0;padding-left:18px;color:var(--mut)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap}
 .btn{background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
@@ -57,13 +61,16 @@ ul{margin:4px 0;padding-left:18px;color:var(--mut)}
 .tools input{width:70px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
 #cmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;padding:14px 22px;z-index:15}
 
+.grid-footer{margin-top:28px;text-align:center;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:15px}
+.grid-footer a{color:var(--ac);font-weight:800;text-decoration:underline}
+
 /* Modal centrado y adaptable en todas las pantallas con fondo difuminado */
 #ov{position:fixed;inset:0;background:rgba(10,14,22,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 #ov[hidden],[hidden]{display:none!important}
 .sheet{position:relative;background:var(--card);width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .x{position:absolute;top:12px;right:12px;border:0;background:var(--warn);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(198,40,40,.35)}
 .detail-body{font-size:17px;line-height:1.55}
-.detail-body h2{font-size:24px;text-align:center;margin:4px 36px 8px}
+.detail-body h2{font-size:25px;text-align:center;margin:4px 36px 8px;font-weight:900}
 .detail-body .price{font-size:36px}
 .detail-body ul{font-size:16px}
 
@@ -79,7 +86,6 @@ th{color:var(--mut);font-weight:600}
 .mut{color:var(--mut)}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px}
 
-/* Imagen de plataforma cargada desde ./<etiqueta>.png */
 .plat-img{height:20px;max-width:76px;object-fit:contain;vertical-align:middle;margin:0 3px;display:inline-block}
 .plat-fallback{font-weight:700;color:var(--tx)}
 
@@ -112,11 +118,6 @@ body[data-dens="compact"] .price{font-size:26px}
 .sw.on{outline:3px solid var(--tx);outline-offset:2px}
 .seg input[type=color]{width:40px;height:34px;border:0;background:none;padding:0}
 .f input[type=range]{padding:0}
-
-:root{--hl:#0a7a43}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl:#5ee59a}}
-:root[data-theme="dark"]{--hl:#5ee59a}
-.hl{color:var(--hl);font-weight:700}
 .scroll table{width:max-content;min-width:100%}
 .scroll th,.scroll td{min-width:140px}
 .scroll th:first-child,.scroll td:first-child{min-width:76px;position:sticky;left:0;background:var(--card);z-index:1}
@@ -131,48 +132,76 @@ body[data-dens="compact"] .price{font-size:26px}
 <main>
 <div class="tools" id="inst" hidden><span id="insttx" style="flex:1 1 200px"></span><button class="btn" id="instbtn">Instalar</button><button class="btn ghost" id="instno">Ahora no</button></div>
 <div class="tools" id="tools" hidden>
-<label class="cb">Moneda <input id="cur" maxlength="4"></label>
-<button class="btn" data-act="n">＋ Nuevo plan</button>
-<button class="btn ghost" data-act="pz">🎨 Personalizar</button>
-<button class="btn ghost" data-act="b">Respaldo</button>
-<button class="btn ghost" data-act="lock">Bloquear</button>
+  <label class="cb">Moneda <input id="cur" maxlength="4"></label>
+  <button class="btn" data-act="n">＋ Nuevo plan</button>
+  <button class="btn ghost" data-act="mobcfg">📱 Planes Móviles</button>
+  <button class="btn ghost" data-act="pz">🎨 Personalizar</button>
+  <button class="btn ghost" data-act="b">Respaldo</button>
+  <button class="btn ghost" data-act="lock">Bloquear</button>
 </div>
 <div class="chips" id="tabs"></div>
 
-<!-- Opciones interactivas para el cliente y comparación de precio -->
 <div class="client-bar" id="clientBar">
   <strong>Calcula tu precio:</strong>
   <label class="cb"><input type="checkbox" id="cDom"> Domiciliación (-$50)</label>
   <label class="cb"><input type="checkbox" id="cPort"> Portabilidad</label>
-  <label class="cb">Monto portabilidad: <input type="number" id="cPortAmt" min="0" step="any" placeholder="Auto"></label>
-  <span class="mut" style="font-size:12px">(Si dejas «Auto», usa el descuento de portabilidad de cada plan)</span>
+  <label class="cb">Sumar móvil:
+    <select id="cMob">
+      <option value="">Sin móvil extra</option>
+    </select>
+  </label>
 </div>
 
 <div class="grid" id="list"></div>
+
+<div class="grid-footer" id="channelsFooter">
+  Revisa la grilla de canales <a id="channelsLink" href="https://www.izzi.mx/tv/" target="_blank" rel="noopener">aquí</a>
+</div>
 </main>
 <button class="btn" id="cmp" data-act="cmp" hidden></button>
 <div id="ov" hidden></div>
 <script>
-const KEY="planes-redes-v3";
+const KEY="planes-redes-v4";
 const EDIT_TOKEN="izzi2026";
 const BIZ_EXTRA=50;
 const DOMICILIA_DISC=50;
+const CHANNELS_URL="https://www.izzi.mx/tv/";
 
-const seed={cur:"$",plans:[
-  {"id":"i120","name":"izzi Internet 120","type":"Internet","price":429,"spec":"120 Mbps","banner":"Velocidad ideal para navegar y estudiar","promoMonths":3,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":3,"features":["<vix> por tiempo limitado","Contrato a 12 meses"],"note":"120 Mbps durante 6 meses (100 Mbps después). Precio regular $480. Precio promocional por 3 meses.","copyTemplate":"*Plan:* {nombre}\n*Precio:* {precio_final}/mes\n*Incluye:* {spec}\n*Recomendado:* {personas}\n*Beneficios:* {beneficios}\n{nota}","popular":false},
-  {"id":"i150","name":"izzi Internet 150","type":"Internet","price":459,"spec":"150 Mbps","banner":"Más velocidad para hogar conectado","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":4,"features":["<vix> por tiempo limitado","<hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"150 Mbps durante 6 meses (120 Mbps después). Precio regular $540.","copyTemplate":"","popular":false},
-  {"id":"i200","name":"izzi Internet 200","type":"Internet","price":539,"spec":"200 Mbps","banner":"Streaming HD sin cortes","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":5,"features":["<vix> por tiempo limitado","<disney>, <appletv> y <hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"200 Mbps durante 6 meses (150 Mbps después). Precio regular $640.","copyTemplate":"","popular":false},
-  {"id":"m150","name":"izzi Internet + Móvil 150","type":"Internet + Móvil","price":550,"spec":"150 Mbps + 5 GB móvil","banner":"Conecta tu casa y tu celular","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":50,"simultaneous":4,"features":["5 GB para navegar y compartir","WhatsApp, llamadas y SMS ilimitados","<vix> por tiempo limitado","Contrato a 12 meses"],"note":"Con $50 de descuento por domiciliar.","copyTemplate":"","popular":false},
-  {"id":"vU","name":"izzi móvil ilimitado","type":"Móvil","price":247,"spec":"Datos ilimitados","banner":"Conserva tu número con portabilidad","promoMonths":3,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":70,"simultaneous":1,"features":["Datos ilimitados para navegar y compartir","WhatsApp ilimitado","Llamadas y SMS ilimitados","Contrato a 12 meses"],"note":"$247 al mes durante 3 meses, al conservar tu número.","copyTemplate":"","popular":false}
-]};
+const defaultMobilePlans=[
+  {id:"m_5gb",name:"Móvil 5 GB",price:120,portDisc:40,dataSpec:"5 GB · Redes ilimitadas",tvBonusSpec:"150 Mbps + 5 GB móvil (bono TV)"},
+  {id:"m_10gb",name:"Móvil 10 GB",price:150,portDisc:50,dataSpec:"10 GB · Redes ilimitadas",tvBonusSpec:"200 Mbps + 10 GB móvil (bono TV)"},
+  {id:"m_ilim",name:"Móvil Ilimitado",price:247,portDisc:80,dataSpec:"Datos ilimitados",tvBonusSpec:"300 Mbps + Datos ilimitados (bono TV)"}
+];
+
+const seed={
+  cur:"$",
+  mobilePlans:defaultMobilePlans,
+  plans:[
+    {"id":"i120","name":"izzi Internet 120","type":"Internet","price":429,"spec":"120 Mbps","tvWithMobileSpec":"","channels":0,"banner":"Velocidad ideal para navegar y estudiar","promoMonths":3,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":3,"hasMobile":false,"features":["<vix> por tiempo limitado","Contrato a 12 meses"],"note":"En puro Internet no aplica bono MB de TV ni descuento de chip de TV.","copyTemplate":"","popular":false},
+    {"id":"t120","name":"izzi TV + Internet 120","type":"Internet + TV","price":579,"spec":"120 Mbps","tvWithMobileSpec":"180 Mbps permanentes al sumar móvil","channels":100,"banner":"Internet + TV desde el 2.º mes","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":4,"hasMobile":false,"features":["100 canales de TV","<vix> por tiempo limitado","Hasta 3 extensiones de TV","Contrato a 12 meses"],"note":"Al sumar plan móvil conserva descuento del paquete TV y sube los MB permanentes.","copyTemplate":"","popular":true},
+    {"id":"t200","name":"izzi TV + Internet 200","type":"Internet + TV","price":719,"spec":"200 Mbps","tvWithMobileSpec":"300 Mbps permanentes al sumar móvil","channels":200,"banner":"200 canales + entretenimiento","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":5,"features":["200 canales de TV","<vix> por tiempo limitado","<disney>, <appletv> y <hbomax> (12 meses)","Contrato a 12 meses"],"note":"Al sumar plan móvil conserva descuento del paquete TV y sube los MB permanentes.","copyTemplate":"","popular":false},
+    {"id":"tv_solo","name":"izzi Solo TV","type":"Solo TV","price":349,"spec":"TV digital","tvWithMobileSpec":"TV + 100 Mbps permanentes al sumar móvil","channels":150,"banner":"Disfruta tus canales sin contrato de internet base","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":3,"hasMobile":false,"features":["150 canales de TV","<vix> por tiempo limitado","Contrato a 12 meses"],"note":"Paquete enfocado en TV; al sumar móvil obtiene MB adicionales permanentes.","copyTemplate":"","popular":false}
+  ]
+};
 
 const UI0={theme:"auto",accent:"#d6006f",font:"sans",radius:16,card:"outline",bg:"soft",strip:"izzi",layout:"grid",dens:"comfy",title:"Planes izzi",logo:null};
 let S=load(),edit=false,bizMode=false,filter="Todos",sel=new Set(),pend=null,tt;
-let clientDom=false,clientPort=false,clientPortCustom=null;
+let clientDom=false,clientPort=false,selectedMobId="";
 
 S.ui=Object.assign({},UI0,S.ui||{});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function normalizeMobile(m){
+  return {
+    id:String(m.id||"m_"+Math.random().toString(36).slice(2)),
+    name:String(m.name||"Plan Móvil"),
+    price:Math.max(0,Number(m.price)||0),
+    portDisc:Math.max(0,Number(m.portDisc)||0),
+    dataSpec:String(m.dataSpec||""),
+    tvBonusSpec:String(m.tvBonusSpec||"")
+  };
+}
 
 function normalizePlan(q){
   return {
@@ -181,12 +210,15 @@ function normalizePlan(q){
     type:String(q.type||"General"),
     price:Number(q.price)||0,
     spec:String(q.spec||""),
+    tvWithMobileSpec:String(q.tvWithMobileSpec||""),
+    channels:Math.max(0,parseInt(q.channels,10)||0),
     banner:String(q.banner||""),
     promoMonths:Math.max(0,parseInt(q.promoMonths,10)||0),
     promoDiscount:Math.max(0,parseFloat(q.promoDiscount)||0),
     domiciliacion:q.domiciliacion!==undefined?!!q.domiciliacion:true,
     portabilidadDisc:Math.max(0,parseFloat(q.portabilidadDisc)||0),
     simultaneous:Math.max(0,parseInt(q.simultaneous,10)||0),
+    hasMobile:!!q.hasMobile,
     features:Array.isArray(q.features)?q.features.map(String):[],
     note:String(q.note||""),
     copyTemplate:String(q.copyTemplate||""),
@@ -201,12 +233,14 @@ function load(){
       const d=JSON.parse(r);
       if(d&&Array.isArray(d.plans)){
         d.plans=d.plans.map(normalizePlan);
+        d.mobilePlans=Array.isArray(d.mobilePlans)&&d.mobilePlans.length?d.mobilePlans.map(normalizeMobile):defaultMobilePlans.map(normalizeMobile);
         return d;
       }
     }
   }catch(e){}
   const s=JSON.parse(JSON.stringify(seed));
   s.plans=s.plans.map(normalizePlan);
+  s.mobilePlans=s.mobilePlans.map(normalizeMobile);
   return s;
 }
 
@@ -214,63 +248,130 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("
 function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2300)}
 const money=p=>S.cur+Number(p||0).toLocaleString("es",{maximumFractionDigits:2});
 
-/* Precios y comparación para el cliente */
-function basePrice(p){return Number(p.price||0)+(bizMode?BIZ_EXTRA:0)}
-
-function getClientDomDiscount(p){
-  return (clientDom && p.domiciliacion) ? DOMICILIA_DISC : 0;
+function getSelectedMobile(){
+  return (S.mobilePlans||[]).find(m=>m.id===selectedMobId)||null;
 }
 
-function getClientPortDiscount(p){
-  if(!clientPort)return 0;
-  if(clientPortCustom!==null && clientPortCustom!=="" && !Number.isNaN(Number(clientPortCustom))){
-    return Math.max(0,Number(clientPortCustom));
+/* Auto-genera planes móviles desde mobilePlans para no tener que crearlos uno por uno */
+function getAutoMobilePlans(){
+  return (S.mobilePlans||[]).map(m=>{
+    const portD=clientPort?Number(m.portDisc||0):0;
+    const baseM=Number(m.price||0)+(bizMode?BIZ_EXTRA:0);
+    const finM=Math.max(0,baseM-portD);
+    return normalizePlan({
+      id:"auto_mob_"+m.id,
+      name:"izzi "+m.name,
+      type:"Móvil",
+      price:baseM,
+      spec:m.dataSpec||"Plan móvil",
+      channels:0,
+      banner:clientPort&&m.portDisc>0?`Portabilidad -${money(m.portDisc)} activa`:`Descuento portabilidad: -${money(m.portDisc)}`,
+      promoMonths:0,
+      promoDiscount:0,
+      domiciliacion:false,
+      portabilidadDisc:m.portDisc,
+      simultaneous:1,
+      hasMobile:true,
+      features:[
+        m.dataSpec||"Datos móviles",
+        m.portDisc>0?`Descuento por portabilidad: -${money(m.portDisc)}`:null,
+        m.tvBonusSpec?`En TV aporta: ${m.tvBonusSpec}`:null
+      ].filter(Boolean),
+      note:m.tvBonusSpec?`Al sumarse a paquetes con TV otorga: ${m.tvBonusSpec}.`:"",
+      popular:false
+    });
+  });
+}
+
+function getAllPlans(){
+  return [...S.plans,...getAutoMobilePlans()];
+}
+
+const isTVType=t=>/tv/i.test(String(t||""));
+const isPureInternet=t=>/^internet$/i.test(String(t||"").trim());
+const isMobileType=t=>/m[oó]vil/i.test(String(t||""));
+
+function getEffectiveSpec(p){
+  const mob=getSelectedMobile();
+  if(mob && !isMobileType(p.type) && isTVType(p.type)){
+    return p.tvWithMobileSpec || mob.tvBonusSpec || p.spec;
   }
-  return Math.max(0,Number(p.portabilidadDisc||0));
-}
-
-function getPromoDiscount(p){
-  return Math.max(0,Number(p.promoDiscount||0));
-}
-
-function finalPrice(p){
-  const b=basePrice(p);
-  const disc=getPromoDiscount(p)+getClientDomDiscount(p)+getClientPortDiscount(p);
-  return Math.max(0,b-disc);
+  return p.spec;
 }
 
 function priceComparisonInfo(p){
-  const b=basePrice(p);
-  const promo=getPromoDiscount(p);
-  const dom=getClientDomDiscount(p);
-  const port=getClientPortDiscount(p);
-  const fin=Math.max(0,b-promo-dom-port);
-  const saved=Math.max(0,b-fin);
+  const mob=getSelectedMobile();
+  const isAutoMob=String(p.id||"").startsWith("auto_mob_");
+
+  if(isAutoMob){
+    const base=Number(p.price||0);
+    const port=clientPort?Number(p.portabilidadDisc||0):0;
+    const fin=Math.max(0,base-port);
+    const saved=Math.max(0,base-fin);
+    const lines=[];
+    if(port>0)lines.push(`Portabilidad: -${money(port)}`);
+    return {base,final:fin,saved,lines,mobAdded:null,tvBonusApplied:false};
+  }
+
+  const basePlan=Number(p.price||0)+(bizMode?BIZ_EXTRA:0);
+  const promo=Math.max(0,Number(p.promoDiscount||0));
+  const dom=(clientDom && p.domiciliacion)?DOMICILIA_DISC:0;
+
+  let mobBase=0,mobPort=0,tvBonusApplied=false;
+  if(mob && !isMobileType(p.type)){
+    mobBase=Number(mob.price||0);
+    if(isTVType(p.type)){
+      /* En paquetes con TV: mantiene descuento base/promo sin descontar chip extra sobre TV, aplica portabilidad móvil si activa y suma MB permanentes */
+      mobPort=clientPort?Number(mob.portDisc||0):0;
+      tvBonusApplied=true;
+    }else if(isPureInternet(p.type)){
+      /* En puro internet: no aplica bono MB de TV ni descuento de chip de TV; si portabilidad está activa puede aplicar portabilidad móvil si se indica */
+      mobPort=clientPort?Number(mob.portDisc||0):0;
+      tvBonusApplied=false;
+    }else{
+      mobPort=clientPort?Number(mob.portDisc||0):0;
+    }
+  }
+
+  const totalBase=basePlan+mobBase;
+  const totalDisc=promo+dom+mobPort;
+  const fin=Math.max(0,totalBase-totalDisc);
+  const saved=Math.max(0,totalBase-fin);
 
   const lines=[];
-  if(dom>0)lines.push(`Domiciliación: -${money(dom)}`);
-  if(port>0)lines.push(`Portabilidad: -${money(port)}`);
   if(promo>0)lines.push(`Promo (${p.promoMonths||"temp"}): -${money(promo)}`);
+  if(dom>0)lines.push(`Domiciliación: -${money(dom)}`);
+  if(mob && !isMobileType(p.type))lines.push(`+${mob.name} (${money(mobBase)})`);
+  if(mobPort>0)lines.push(`Portabilidad móvil: -${money(mobPort)}`);
+  if(mob && isPureInternet(p.type))lines.push("Puro Internet: sin bono MB TV");
 
-  return {base:b,final:fin,saved,dom,port,promo,lines};
+  return {base:totalBase,final:fin,saved,lines,mobAdded:mob,tvBonusApplied};
 }
 
-/* Etiquetas <vix>, <disney>, <hbomax>, etc. -> ./<tag>.png en la raíz */
-const PLATFORM_LABELS={
-  vix:"ViX",
-  disney:"Disney+",
-  hbomax:"HBO Max",
-  appletv:"Apple TV",
-  skysports:"Sky Sports"
-};
+/* Íconos de categoría desde carpeta raíz: ./wifi.png, ./tv.png, ./movil.png */
+function renderCategoryIcons(p){
+  const icons=[];
+  const t=String(p.type||"").toLowerCase();
+  const hasWifi=t.includes("internet") || (getSelectedMobile() && isTVType(p.type) && !isMobileType(p.type) && !!(p.tvWithMobileSpec||getSelectedMobile().tvBonusSpec));
+  const hasTV=t.includes("tv");
+  const hasMob=!!p.hasMobile || t.includes("móvil") || t.includes("movil") || !!getSelectedMobile();
 
+  if(hasWifi)icons.push({src:"./wifi.png",alt:"WiFi",fb:"📶"});
+  if(hasTV)icons.push({src:"./tv.png",alt:"TV",fb:"📺"});
+  if(hasMob)icons.push({src:"./movil.png",alt:"Móvil",fb:"📱"});
+
+  if(!icons.length)return "";
+  return `<div class="cat-icons">${icons.map(ic=>`<img class="cat-img" src="${ic.src}" alt="${esc(ic.alt)}" title="${esc(ic.alt)}" onerror="this.outerHTML='<span class=&quot;cat-fb&quot;>${ic.fb}</span>'">`).join("")}</div>`;
+}
+
+/* Etiquetas <vix>, <disney>, etc. -> ./<tag>.png en raíz */
+const PLATFORM_LABELS={vix:"ViX",disney:"Disney+",hbomax:"HBO Max",appletv:"Apple TV",skysports:"Sky Sports"};
 function platformLabel(tag){
   const clean=String(tag||"").trim();
   const key=clean.toLowerCase();
   if(PLATFORM_LABELS[key])return PLATFORM_LABELS[key];
   return clean.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
 }
-
 function renderPlatformsHTML(rawText){
   const safe=esc(rawText);
   return safe.replace(/&lt;([a-zA-Z0-9_+-]+)&gt;/g,(_,tag)=>{
@@ -279,12 +380,11 @@ function renderPlatformsHTML(rawText){
     return `<img class="plat-img" src="./${fileSlug}.png" alt="${esc(label)}" title="${esc(label)}" onerror="this.outerHTML='<span class=&quot;plat-fallback&quot;>${esc(label)}</span>'">`;
   });
 }
-
 function cleanPlatformsText(rawText){
   return String(rawText||"").replace(/<([a-zA-Z0-9_+-]+)>/g,(_,tag)=>platformLabel(tag));
 }
 
-const types=()=>[...new Set(S.plans.map(p=>p.type).filter(Boolean))];
+const types=()=>[...new Set(getAllPlans().map(p=>p.type).filter(Boolean))];
 
 function promoSummaryText(p){
   const parts=[];
@@ -298,6 +398,7 @@ function promoSummaryText(p){
 
 function buildCopyText(p){
   const cmp=priceComparisonInfo(p);
+  const specNow=getEffectiveSpec(p);
   const pTxt=promoSummaryText(p);
   const peopleTxt=p.simultaneous>0?`${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}`:"No especificado";
   const featsTxt=p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n");
@@ -311,7 +412,8 @@ function buildCopyText(p){
       .replace(/\{precio_base\}/gi,money(cmp.base))
       .replace(/\{precio_final\}/gi,money(cmp.final))
       .replace(/\{precio\}/gi,money(cmp.final))
-      .replace(/\{spec\}/gi,p.spec)
+      .replace(/\{spec\}/gi,specNow)
+      .replace(/\{canales\}/gi,p.channels>0?`${p.channels} canales`:"")
       .replace(/\{banner\}/gi,cleanPlatformsText(p.banner||""))
       .replace(/\{personas\}/gi,peopleTxt)
       .replace(/\{descuentos\}/gi,[pTxt,...cmp.lines].filter(Boolean).join(" · ")||"Sin descuentos")
@@ -324,11 +426,12 @@ function buildCopyText(p){
     `📌 *${p.name}* (${modeLabel})`,
     p.banner?`📣 ${cleanPlatformsText(p.banner)}`:null,
     `💲 *Precio final:* ${money(cmp.final)} MXN/mes${cmp.saved>0?` (antes ${money(cmp.base)}, ahorras ${money(cmp.saved)})`:""}`,
-    cmp.lines.length?`🏷️ *Comparativa:* ${cmp.lines.join(" | ")}`:null,
-    p.spec?`⚡ *Incluye:* ${p.spec}`:null,
+    specNow?`⚡ *Incluye:* ${specNow}`:null,
+    p.channels>0?`📺 *Cantidad de canales:* ${p.channels} canales`:null,
     p.simultaneous>0?`👥 *Recomendado:* ${peopleTxt}`:null,
+    cmp.lines.length?`🏷️ *Detalle:* ${cmp.lines.join(" | ")}`:null,
     pTxt?`⏳ *Vigencia:* ${pTxt}`:null,
-    featsTxt?`✅ *Detalles:*\n${featsTxt}`:null,
+    featsTxt?`✅ *Beneficios:*\n${featsTxt}`:null,
     noteTxt?`ℹ️ ${noteTxt}`:null
   ].filter(Boolean).join("\n");
 }
@@ -348,23 +451,27 @@ function copyPlanText(p){
 
 const card=p=>{
   const cmp=priceComparisonInfo(p);
+  const specNow=getEffectiveSpec(p);
   const pTxt=promoSummaryText(p);
-  const midBannerText=p.banner||p.spec||"";
+  const midBannerText=p.banner||specNow||"";
+  const isAutoMob=String(p.id||"").startsWith("auto_mob_");
+
   return `<article class="card${p.popular?" pop":""}">
     ${p.popular?'<span class="badge">⭐ Más vendido</span>':""}
-    <div class="type-wrap"><span class="type">${esc(p.type)}</span>${bizMode?'<span class="type">Negocios +$50</span>':""}</div>
+    ${renderCategoryIcons(p)}
+    <div class="type-wrap"><span class="type">${esc(p.type)}</span>${bizMode?'<span class="type">Negocios +$50</span>':""}${isAutoMob?'<span class="type">Auto-móvil</span>':""}</div>
     <h2 class="plan-title">${esc(p.name)}</h2>
     ${midBannerText?`<div class="mid-banner">${renderPlatformsHTML(midBannerText)}</div>`:""}
     <div class="price-box">
       <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>
-      ${cmp.saved>0?`<div class="subprice">Sin activar descuentos: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro total: ${esc(money(cmp.saved))}/mes (${esc(cmp.lines.join(" · "))})</div>`:""}
+      ${cmp.saved>0?`<div class="subprice">Sin activar descuentos: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro: ${esc(money(cmp.saved))}/mes</div>`:""}
     </div>
-    ${p.spec&&p.banner?`<div class="spec">${esc(p.spec)}</div>`:""}
+    ${specNow?`<div class="spec">${esc(specNow)}${p.channels>0?` · ${p.channels} canales`:""}</div>`:(p.channels>0?`<div class="spec">${p.channels} canales</div>`:"")}
     <div class="meta-pills">
       ${p.simultaneous>0?`<span class="pill">👥 ${p.simultaneous} ${p.simultaneous===1?"persona":"personas"} simultáneas</span>`:""}
       ${pTxt?`<span class="pill">⏳ ${esc(pTxt)}</span>`:""}
-      ${p.domiciliacion?`<span class="pill">💳 Domiciliación -$50</span>`:""}
-      ${p.portabilidadDisc>0?`<span class="pill">📱 Portabilidad -${esc(money(p.portabilidadDisc))}</span>`:""}
+      ${cmp.tvBonusApplied?`<span class="pill">🚀 MB TV actualizados</span>`:""}
+      ${!isAutoMob && p.portabilidadDisc>0?`<span class="pill">📱 Portabilidad -${esc(money(p.portabilidadDisc))}</span>`:""}
     </div>
     <ul>${p.features.slice(0,4).map(f=>`<li>${renderPlatformsHTML(f)}</li>`).join("")}</ul>
     <div class="row">
@@ -372,11 +479,21 @@ const card=p=>{
       <button class="btn ghost sm" data-act="copy" data-id="${esc(p.id)}">📋 Copiar todo</button>
       <label class="cb"><input type="checkbox" data-act="s" data-id="${esc(p.id)}"${sel.has(p.id)?" checked":""}> Comparar</label>
     </div>
-    ${edit?`<div class="row"><button class="btn ghost sm" data-act="e" data-id="${esc(p.id)}">Editar</button><button class="btn ghost danger sm" data-act="x" data-id="${esc(p.id)}">${pend===p.id?"¿Seguro? Toca otra vez":"Eliminar"}</button></div>`:""}
+    ${edit && !isAutoMob?`<div class="row"><button class="btn ghost sm" data-act="e" data-id="${esc(p.id)}">Editar</button><button class="btn ghost danger sm" data-act="x" data-id="${esc(p.id)}">${pend===p.id?"¿Seguro? Toca otra vez":"Eliminar"}</button></div>`:""}
   </article>`;
 };
 
+function syncMobileSelect(){
+  const selEl=$("#cMob");
+  if(!selEl)return;
+  const opts=['<option value="">Sin móvil extra</option>']
+    .concat((S.mobilePlans||[]).map(m=>`<option value="${esc(m.id)}"${selectedMobId===m.id?" selected":""}>${esc(m.name)} (+${esc(money(m.price))})</option>`));
+  selEl.innerHTML=opts.join("");
+}
+
 function render(){
+  syncMobileSelect();
+  const all=getAllPlans();
   const ts=["Todos",...types()];
   if(!ts.includes(filter))filter="Todos";
   const bizBtn=`<button class="chip biz${bizMode?" on":""}" data-act="biz">💼 izzi Negocios (+${money(BIZ_EXTRA)})</button>`;
@@ -384,9 +501,10 @@ function render(){
   $("#tools").hidden=!edit;
   $("#editbtn").textContent=edit?"✓ Editando":"🔒 Editar";
   if(edit&&document.activeElement!==$("#cur"))$("#cur").value=S.cur;
-  const l=S.plans.filter(p=>filter==="Todos"||p.type===filter);
+  const l=all.filter(p=>filter==="Todos"||p.type===filter);
   $("#list").innerHTML=l.length?l.map(card).join(""):'<p class="mut">Aún no hay planes aquí.</p>';
-  sel=new Set([...sel].filter(i=>S.plans.some(p=>p.id===i)));
+  $("#channelsLink").href=CHANNELS_URL;
+  sel=new Set([...sel].filter(i=>all.some(p=>p.id===i)));
   $("#cmp").hidden=sel.size<2;
   $("#cmp").textContent="Comparar "+sel.size+" planes";
 }
@@ -397,34 +515,37 @@ function modal(h){
   o.hidden=false;
 }
 const closeM=()=>{$("#ov").hidden=true};
-const get=id=>S.plans.find(p=>p.id===id);
+const get=id=>getAllPlans().find(p=>p.id===id);
 
 function detail(p){
   const cmp=priceComparisonInfo(p);
+  const specNow=getEffectiveSpec(p);
   const pTxt=promoSummaryText(p);
-  const sinDomPort=Math.max(0,cmp.base-cmp.promo);
-  const soloDom=Math.max(0,cmp.base-cmp.promo-(p.domiciliacion?DOMICILIA_DISC:0));
-  const portVal=clientPort?(clientPortCustom!==null?Number(clientPortCustom)||0:Number(p.portabilidadDisc||0)):Number(p.portabilidadDisc||0);
-  const conAmbos=Math.max(0,cmp.base-cmp.promo-(p.domiciliacion?DOMICILIA_DISC:0)-portVal);
+  const baseSinDom=Math.max(0,Number(p.price||0)+(bizMode?BIZ_EXTRA:0)-cmp.promo);
+  const conDom=Math.max(0,baseSinDom-(p.domiciliacion?DOMICILIA_DISC:0));
+  const portVal=Number(p.portabilidadDisc||0);
+  const conDomYPort=Math.max(0,conDom-portVal);
 
   modal(`<div class="detail-body">
     ${p.popular?'<div class="badge" style="position:static;display:inline-block;margin-bottom:8px">⭐ Más vendido</div>':""}
+    ${renderCategoryIcons(p)}
     <div class="type-wrap"><span class="type">${esc(p.type)}</span>${bizMode?'<span class="type">izzi Negocios (+$50)</span>':""}</div>
     <h2>${esc(p.name)}</h2>
-    ${(p.banner||p.spec)?`<div class="mid-banner">${renderPlatformsHTML(p.banner||p.spec)}</div>`:""}
+    ${(p.banner||specNow)?`<div class="mid-banner">${renderPlatformsHTML(p.banner||specNow)}</div>`:""}
     <div class="price-box" style="margin:12px 0">
       <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>
-      ${cmp.saved>0?`<div class="subprice">Precio sin descuentos activos: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro actual: ${esc(money(cmp.saved))}/mes</div>`:""}
+      ${cmp.saved>0?`<div class="subprice">Sin descuentos activos: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro actual: ${esc(money(cmp.saved))}/mes</div>`:""}
     </div>
-    <div class="cmp-tag" style="display:block;padding:10px;font-size:13px;margin-bottom:12px">
-      <strong>Comparativa de precio:</strong><br>
-      • Precio base: ${esc(money(sinDomPort))}/mes<br>
-      ${p.domiciliacion?`• Con domiciliación (-$50): <b>${esc(money(soloDom))}</b>/mes<br>`:""}
-      ${portVal>0?`• Con domiciliación + portabilidad (-${esc(money(portVal))}): <b>${esc(money(conAmbos))}</b>/mes`:""}
-    </div>
-    <div class="meta-pills" style="margin-bottom:12px">
-      ${p.spec?`<span class="pill">⚡ ${esc(p.spec)}</span>`:""}
-      ${p.simultaneous>0?`<span class="pill">👥 Recomendado: ${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}</span>`:""}
+    ${!String(p.id||"").startsWith("auto_mob_")?`<div class="cmp-tag" style="display:block">
+      <strong>Comparativa del paquete:</strong><br>
+      • Base actual: ${esc(money(baseSinDom))}/mes<br>
+      ${p.domiciliacion?`• Con domiciliación (-$50): <b>${esc(money(conDom))}</b>/mes<br>`:""}
+      ${portVal>0?`• Con domiciliación + portabilidad (-${esc(money(portVal))}): <b>${esc(money(conDomYPort))}</b>/mes`:""}
+    </div>`:""}
+    <div class="meta-pills" style="margin:12px 0">
+      ${specNow?`<span class="pill">⚡ ${esc(specNow)}</span>`:""}
+      ${p.channels>0?`<span class="pill">📺 ${p.channels} canales</span>`:""}
+      ${p.simultaneous>0?`<span class="pill">👥 ${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}</span>`:""}
       ${pTxt?`<span class="pill">⏳ ${esc(pTxt)}</span>`:""}
     </div>
     <ul>${p.features.map(f=>`<li>${renderPlatformsHTML(f)}</li>`).join("")}</ul>
@@ -441,13 +562,24 @@ function form(p){
   modal(`<h2>${isNew?"Nuevo plan":"Editar plan"}</h2><div class="f">
     <label>Nombre del paquete<input id="fn" value="${esc(p.name)}"></label>
     <div class="f-grid">
-      <label>Tipo<input id="ft" list="tl" value="${esc(p.type)}" placeholder="Internet, Móvil, Combo…"></label>
+      <label>Tipo<input id="ft" list="tl" value="${esc(p.type)}" placeholder="Internet, Internet + TV, Solo TV…"></label>
       <label>Precio mensual base<input id="fp" type="number" inputmode="decimal" step="any" value="${esc(p.price)}"></label>
     </div>
-    <datalist id="tl">${types().map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+    <datalist id="tl">
+      <option value="Internet">
+      <option value="Internet + TV">
+      <option value="Solo TV">
+      <option value="Internet + Móvil">
+      <option value="Móvil">
+      ${types().map(t=>`<option value="${esc(t)}">`).join("")}
+    </datalist>
     <div class="f-grid">
-      <label>Característica principal<input id="fs" value="${esc(p.spec)}" placeholder="Ej. 300 Mbps o 20 GB"></label>
-      <label>Banner central del paquete<input id="fb" value="${esc(p.banner)}" placeholder="Ej. Incluye <vix> gratis"></label>
+      <label>Característica / MB o Mbps<input id="fs" value="${esc(p.spec)}" placeholder="Ej. 200 Mbps o TV digital"></label>
+      <label>Cantidad de canales<input id="fch" type="number" min="0" max="2000" step="1" value="${esc(p.channels||"")}" placeholder="Ej. 200"></label>
+    </div>
+    <div class="f-grid">
+      <label>MB/velocidad permanentes al sumar móvil (TV)<input id="ftvmob" value="${esc(p.tvWithMobileSpec)}" placeholder="Ej. 300 Mbps permanentes al sumar móvil"></label>
+      <label>Banner central del paquete<input id="fb" value="${esc(p.banner)}" placeholder="Ej. Incluye <vix>"></label>
     </div>
     <label>Personas simultáneas recomendadas<input id="fsim" type="number" min="0" max="100" step="1" value="${esc(p.simultaneous||"")}" placeholder="Ej. 4"></label>
     <div class="f-grid">
@@ -456,11 +588,12 @@ function form(p){
     </div>
     <div class="f-grid">
       <label class="cb"><input id="fdom" type="checkbox"${p.domiciliacion?" checked":""}> Aplica domiciliación (-${esc(money(DOMICILIA_DISC))})</label>
-      <label>Descuento portabilidad base (${esc(S.cur)})<input id="fport" type="number" min="0" step="any" value="${esc(p.portabilidadDisc||"")}" placeholder="Ej. 50"></label>
+      <label>Descuento portabilidad (${esc(S.cur)})<input id="fport" type="number" min="0" step="any" value="${esc(p.portabilidadDisc||"")}" placeholder="Ej. 50"></label>
     </div>
-    <label>Beneficios (uno por línea — usa &lt;vix&gt; para cargar ./vix.png)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
+    <label class="cb"><input id="fhm" type="checkbox"${p.hasMobile?" checked":""}> Incluye línea móvil</label>
+    <label>Beneficios (uno por línea — usa &lt;vix&gt; para ./vix.png)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
     <label>Nota para el cliente<input id="fo" value="${esc(p.note)}"></label>
-    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="4" placeholder="Ej. {nombre} a {precio_final}/mes para {personas}. Beneficios: {beneficios}">${esc(p.copyTemplate)}</textarea></label>
+    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="3" placeholder="Ej. {nombre} a {precio_final}/mes ({canales})">{esc(p.copyTemplate)}</textarea></label>
     <label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
     <button class="btn" data-act="sv" data-id="${esc(p.id)}">Guardar</button>
   </div>`);
@@ -475,12 +608,15 @@ function saveForm(id){
     type:$("#ft").value.trim()||"General",
     price:parseFloat($("#fp").value)||0,
     spec:$("#fs").value.trim(),
+    channels:parseInt($("#fch").value,10)||0,
+    tvWithMobileSpec:$("#ftvmob").value.trim(),
     banner:$("#fb").value.trim(),
     simultaneous:parseInt($("#fsim").value,10)||0,
     promoMonths:parseInt($("#fpm").value,10)||0,
     promoDiscount:parseFloat($("#fpd").value)||0,
     domiciliacion:$("#fdom").checked,
     portabilidadDisc:parseFloat($("#fport").value)||0,
+    hasMobile:$("#fhm").checked,
     features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),
     note:$("#fo").value.trim(),
     copyTemplate:$("#fct").value,
@@ -489,6 +625,37 @@ function saveForm(id){
   const i=S.plans.findIndex(p=>p.id===id);
   if(i>=0)S.plans[i]=o;else S.plans.push(o);
   save();closeM();render();toast("Guardado ✓");
+}
+
+function mobileManagerModal(){
+  const rows=(S.mobilePlans||[]).map(m=>`
+    <tr>
+      <td><b>${esc(m.name)}</b><br><span class="mut">${esc(m.dataSpec)}</span></td>
+      <td>${esc(money(m.price))}</td>
+      <td>-${esc(money(m.portDisc))}</td>
+      <td>${esc(m.tvBonusSpec||"—")}</td>
+      <td><button class="btn ghost sm" data-act="delmob" data-id="${esc(m.id)}">Quitar</button></td>
+    </tr>`).join("");
+  modal(`<h2>📱 Planes Móviles (Auto-generación)</h2>
+    <p class="mut" style="font-size:13px">Agrega aquí el precio del plan móvil, el descuento por portabilidad y los MB/beneficios que aporta al combinarse con TV. Se generan planes móviles automáticamente sin crearlos uno a uno.</p>
+    <div class="f">
+      <div class="f-grid">
+        <label>Nombre plan móvil<input id="mn" placeholder="Ej. Móvil 15 GB"></label>
+        <label>Precio plan móvil (${esc(S.cur)})<input id="mp" type="number" min="0" step="any" placeholder="Ej. 199"></label>
+      </div>
+      <div class="f-grid">
+        <label>Descuento portabilidad (${esc(S.cur)})<input id="mport" type="number" min="0" step="any" placeholder="Ej. 60"></label>
+        <label>Datos / característica<input id="mspec" placeholder="Ej. 15 GB + redes ilimitadas"></label>
+      </div>
+      <label>MB/velocidad adicionales al sumar a TV<input id="mtv" placeholder="Ej. 250 Mbps permanentes (bono TV)"></label>
+      <button class="btn" data-act="addmob">Agregar plan móvil</button>
+    </div>
+    <div class="scroll" style="margin-top:14px">
+      <table>
+        <tr><th>Plan móvil</th><th>Precio</th><th>Portabilidad</th><th>Bono con TV</th><th></th></tr>
+        ${rows||`<tr><td colspan="5" class="mut">Sin planes móviles aún.</td></tr>`}
+      </table>
+    </div>`);
 }
 
 function requestEditAccess(){
@@ -512,17 +679,17 @@ if(!f.includes("$")){const n=fnum(f);if(n!==null&&has.some(m=>{const x=fnum(m.ge
 return out})}
 
 function compare(){
-  const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features)),sp=ps.map(p=>p.spec.split(/\s[·+]\s/)),DS=diffs(sp);
+  const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features)),sp=ps.map(p=>getEffectiveSpec(p).split(/\s[·+]\s/)),DS=diffs(sp);
   const r=(t,f)=>`<tr><th>${t}</th>${ps.map((p,i)=>`<td>${f(p,i)}</td>`).join("")}</tr>`;
   modal(`<h2>Comparar planes</h2><div class="scroll"><table>
     <tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>
-    ${r("Precio final",p=>"<b>"+esc(money(finalPrice(p)))+"</b>/mes<br><span class='mut' style='font-size:12px'>Base: "+esc(money(basePrice(p)))+"</span>")}
+    ${r("Precio final",p=>"<b>"+esc(money(priceComparisonInfo(p).final))+"</b>/mes")}
     ${r("Tipo",p=>esc(p.type))}
+    ${r("Canales",p=>p.channels>0?p.channels+" canales":"—")}
     ${r("Simultáneos",p=>p.simultaneous>0?p.simultaneous+" pers.":"—")}
     ${r("Incluye",(p,i)=>sp[i].map(s=>DS[i].has(s)?'<span class="hl">'+esc(s)+"</span>":esc(s)).join(" · "))}
     ${r("Beneficios",(p,i)=>p.features.map(f=>D[i].has(f)?'<span class="hl">＋ '+renderPlatformsHTML(f)+"</span>":"• "+renderPlatformsHTML(f)).join("<br>"))}
   </table></div>
-  <p class="mut" style="font-size:13px"><span class="hl">＋ En verde</span>: lo que ese plan tiene de más, o en mayor cantidad, que alguno de los otros.</p>
   <div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`);
 }
 
@@ -569,15 +736,14 @@ function logo(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=ne
 document.addEventListener("input",e=>{const t=e.target;
 if(t.id==="ut"){S.ui.title=t.value;save();applyUI()}
 else if(t.id==="uc"){S.ui.accent=t.value;save();applyUI();document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"))}
-else if(t.id==="ur"){S.ui.radius=+t.value;save();applyUI()}
-else if(t.id==="cPortAmt"){clientPortCustom=t.value===""?null:Math.max(0,parseFloat(t.value)||0);render()}
-});
+else if(t.id==="ur"){S.ui.radius=+t.value;save();applyUI()}});
 
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.id==="ul")logo(t.files[0]);
   else if(t.id==="cDom"){clientDom=t.checked;render()}
   else if(t.id==="cPort"){clientPort=t.checked;render()}
+  else if(t.id==="cMob"){selectedMobId=t.value;render()}
 });
 
 document.addEventListener("click",e=>{
@@ -588,6 +754,27 @@ if(a==="f"){filter=b.dataset.v;render()}
 else if(a==="biz"){bizMode=!bizMode;render();toast(bizMode?"Modo izzi Negocios (+$50) activo":"Modo estándar activo")}
 else if(a==="m")requestEditAccess();
 else if(a==="lock"){edit=false;render();toast("Edición bloqueada")}
+else if(a==="mobcfg"){if(!edit){requestEditAccess();return}mobileManagerModal()}
+else if(a==="addmob"){
+  if(!edit){requestEditAccess();return}
+  const mn=$("#mn").value.trim();
+  if(!mn){toast("Escribe el nombre del plan móvil");return}
+  S.mobilePlans.push(normalizeMobile({
+    id:"m_"+Date.now(),
+    name:mn,
+    price:parseFloat($("#mp").value)||0,
+    portDisc:parseFloat($("#mport").value)||0,
+    dataSpec:$("#mspec").value.trim()||"Datos móviles",
+    tvBonusSpec:$("#mtv").value.trim()
+  }));
+  save();render();mobileManagerModal();toast("Plan móvil agregado ✓");
+}
+else if(a==="delmob"){
+  if(!edit){requestEditAccess();return}
+  S.mobilePlans=(S.mobilePlans||[]).filter(m=>m.id!==id);
+  if(selectedMobId===id)selectedMobId="";
+  save();render();mobileManagerModal();toast("Plan móvil quitado");
+}
 else if(a==="d"&&p)detail(p);
 else if(a==="copy"&&p)copyPlanText(p);
 else if(a==="s"){sel.has(id)?sel.delete(id):sel.add(id);if(sel.size>3){sel.delete(id);toast("Máximo 3 planes")}render()}
@@ -605,9 +792,9 @@ else if(a==="ulx"){S.ui.logo=null;save();applyUI();toast("Logo quitado")}
 else if(a==="uz"){S.ui=Object.assign({},UI0,{title:S.ui.title,logo:S.ui.logo});save();applyUI();pers()}
 else if(a==="cp"){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiado ✓"),()=>toast("Selecciona y copia manualmente"))}catch(x){toast("Selecciona y copia manualmente")}}
 else if(a==="im"){try{const d=JSON.parse($("#bk").value);if(!d||!Array.isArray(d.plans))throw 0;
-S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(normalizePlan)};
+S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(normalizePlan),mobilePlans:Array.isArray(d.mobilePlans)?d.mobilePlans.map(normalizeMobile):defaultMobilePlans.map(normalizeMobile)};
 S.ui=Object.assign({},UI0,d.ui||{});applyUI();save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
-else if(a==="rs"){if(pend==="rs"){pend=null;{const u=S.ui;S=JSON.parse(JSON.stringify(seed));S.ui=u;S.plans=S.plans.map(normalizePlan)}save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
+else if(a==="rs"){if(pend==="rs"){pend=null;{const u=S.ui;S=JSON.parse(JSON.stringify(seed));S.ui=u;S.plans=S.plans.map(normalizePlan);S.mobilePlans=S.mobilePlans.map(normalizeMobile)}save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
 });
 
 $("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();render()});
