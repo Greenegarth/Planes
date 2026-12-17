@@ -11,50 +11,75 @@
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--tx:#14181f;--mut:#5b6575;--ac:#d6006f;--on:#fff;--bd:#e0e5ee;--warn:#c62828;--hi:#fff6d6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff8a80;--hi:#3a3216}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff8a80;--hi:#3a3216}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1218;--card:#181d27;--tx:#eef1f6;--mut:#9aa5b8;--ac:#ff5aa8;--on:#1a0710;--bd:#2a3240;--warn:#ff5252;--hi:#3a3216}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px}
 h1{font-size:20px;margin:0}
-main{max-width:1000px;margin:0 auto;padding:0 16px 90px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+main{max-width:1000px;margin:0 auto;padding:0 16px 96px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;align-items:center}
 .chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;white-space:nowrap;cursor:pointer}
 .chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.chip.biz.on{background:#111827;color:#ffd500;border-color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .card.pop{border:2px solid var(--ac)}
 .badge{position:absolute;top:-11px;right:12px;background:var(--hi);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px}
-h2{font-size:18px;margin:0}
-.type{color:var(--mut);font-size:13px}
-.price{font-size:30px;font-weight:700;color:var(--ac)}
+.plan-title{font-size:21px;line-height:1.2;margin:2px 0;text-align:center;font-weight:800}
+.mid-banner{background:color-mix(in srgb,var(--ac) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd));color:var(--tx);border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px}
+.type-wrap{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.type{display:inline-block;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.price-box{text-align:center}
+.price{font-size:32px;font-weight:800;color:var(--ac);letter-spacing:-.02em}
 .price small{font-size:14px;font-weight:400;color:var(--mut)}
-.spec{font-weight:600}
+.subprice{font-size:12px;color:var(--mut);margin-top:2px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px}
+.pill{background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:3px 9px;color:var(--tx)}
+.spec{font-weight:600;text-align:center}
 ul{margin:4px 0;padding-left:18px;color:var(--mut)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap}
 .btn{background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sm{padding:7px 11px;font-size:13px}
 .btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--bd)}
 .btn.danger{color:var(--warn)}
 .cb{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
 .cb input{width:20px;height:20px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--hi);border-radius:12px;padding:10px;margin-bottom:12px}
-.tools input{width:60px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-#cmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;padding:14px 22px}
-#ov{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.tools input{width:70px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+#cmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;padding:14px 22px;z-index:15}
+
+/* Modal centrado y adaptable en todas las pantallas con fondo difuminado */
+#ov{position:fixed;inset:0;background:rgba(10,14,22,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 #ov[hidden],[hidden]{display:none!important}
-.sheet{position:relative;background:var(--card);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
-@media(min-width:700px){#ov{align-items:center}.sheet{border-radius:20px}}
-.x{position:absolute;top:10px;right:10px;border:0;background:var(--bg);color:var(--tx);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.sheet{position:relative;background:var(--card);width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.x{position:absolute;top:12px;right:12px;border:0;background:var(--warn);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(198,40,40,.35)}
+.detail-body{font-size:17px;line-height:1.55}
+.detail-body h2{font-size:24px;text-align:center;margin:4px 36px 8px}
+.detail-body .price{font-size:36px}
+.detail-body ul{font-size:16px}
+
 .f{display:flex;flex-direction:column;gap:12px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .f label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
-.f input:not([type=checkbox]),.f textarea{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.f label.cb{flex-direction:row;align-items:center}
+.f input:not([type=checkbox]),.f textarea,.f select{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:420px}
 th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;font-size:14px}
 th{color:var(--mut);font-weight:600}
 .mut{color:var(--mut)}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px}
+
+/* Logos de plataformas */
+.plat-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 2px;background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));color:var(--tx)}
+.plat-badge.vix{background:linear-gradient(90deg,#ff6a00,#ff2a85);color:#fff;border:0}
+.plat-badge.disney{background:#113ccf;color:#fff;border:0}
+.plat-badge.hbo{background:#2a125a;color:#fff;border:0}
+.plat-badge.apple{background:#111;color:#fff;border:0}
+.plat-badge.sky{background:#0055b8;color:#fff;border:0}
+.plat-badge svg{width:14px;height:14px;flex:0 0 auto}
 
 body{font-family:var(--font,system-ui,sans-serif)}
 body[data-bg="soft"]{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 16%,var(--bg)),var(--bg) 55%) fixed}
@@ -71,15 +96,13 @@ body[data-card="shadow"] .card.pop{box-shadow:0 0 0 2px var(--ac),0 8px 24px #00
 body[data-card="filled"] .card{background:color-mix(in srgb,var(--ac) 9%,var(--card));border-color:transparent}
 body[data-card="filled"] .card.pop{border:2px solid var(--ac)}
 .btn,.chip.sq{border-radius:calc(var(--r,16px)*.65)}
-.type{display:inline-block;align-self:flex-start;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
 .price{font-size:32px;letter-spacing:-.02em}
 .card ul{list-style:none;padding:0}
-.card li{color:var(--tx);opacity:.85;padding-left:22px;position:relative;margin:3px 0}
+.card li{color:var(--tx);opacity:.9;padding-left:22px;position:relative;margin:4px 0}
 .card li::before{content:"✓";position:absolute;left:0;color:var(--ac);font-weight:700}
-.sheet{border-radius:calc(var(--r,16px)*1.3) calc(var(--r,16px)*1.3) 0 0}
-@media(min-width:700px){.sheet{border-radius:calc(var(--r,16px)*1.3)}}
+.sheet{border-radius:calc(var(--r,16px)*1.25)}
 body[data-layout="list"] .grid{grid-template-columns:1fr}
-body[data-dens="compact"] .card{padding:12px;gap:2px}
+body[data-dens="compact"] .card{padding:12px;gap:5px}
 body[data-dens="compact"] .grid{gap:8px}
 body[data-dens="compact"] .price{font-size:26px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -97,7 +120,12 @@ body[data-dens="compact"] .price{font-size:26px}
 .scroll th:first-child,.scroll td:first-child{min-width:76px;position:sticky;left:0;background:var(--card);z-index:1}
 </style></head>
 <body>
-<header><div class="brand"><img id="logo" alt="" hidden><h1 id="ttl">Planes izzi</h1></div><button class="btn ghost" id="editbtn" data-act="m">✏️ Editar</button></header>
+<header>
+  <div class="brand"><img id="logo" alt="" hidden><h1 id="ttl">Planes izzi</h1></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn ghost" id="editbtn" data-act="m">🔒 Editar</button>
+  </div>
+</header>
 <main>
 <div class="tools" id="inst" hidden><span id="insttx" style="flex:1 1 200px"></span><button class="btn" id="instbtn">Instalar</button><button class="btn ghost" id="instno">Ahora no</button></div>
 <div class="tools" id="tools" hidden>
@@ -105,6 +133,7 @@ body[data-dens="compact"] .price{font-size:26px}
 <button class="btn" data-act="n">＋ Nuevo plan</button>
 <button class="btn ghost" data-act="pz">🎨 Personalizar</button>
 <button class="btn ghost" data-act="b">Respaldo</button>
+<button class="btn ghost" data-act="lock">Bloquear</button>
 </div>
 <div class="chips" id="tabs"></div>
 <div class="grid" id="list"></div>
@@ -112,56 +141,317 @@ body[data-dens="compact"] .price{font-size:26px}
 <button class="btn" id="cmp" data-act="cmp" hidden></button>
 <div id="ov" hidden></div>
 <script>
-const KEY="planes-redes-v1";
-const seed={cur:"$",plans:[{"id": "i120", "name": "izzi Internet 120", "type": "Internet", "price": 429, "spec": "120 Mbps", "features": ["ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "120 Mbps durante 6 meses (100 Mbps después). Precio regular $480. Precio promocional por 3 meses. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i150", "name": "izzi Internet 150", "type": "Internet", "price": 459, "spec": "150 Mbps", "features": ["ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "150 Mbps durante 6 meses (120 Mbps después). Precio regular $540. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i200", "name": "izzi Internet 200", "type": "Internet", "price": 539, "spec": "200 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "200 Mbps durante 6 meses (150 Mbps después). Precio regular $640. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i300", "name": "izzi Internet 300", "type": "Internet", "price": 599, "spec": "300 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "300 Mbps durante 6 meses (200 Mbps después). Precio regular $700. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i600", "name": "izzi Internet 600", "type": "Internet", "price": 719, "spec": "600 Mbps", "features": ["ViX Premium por tiempo limitado", "Disney+, Apple TV y HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "600 Mbps durante 6 meses (500 Mbps después). Precio regular $820. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "i1000", "name": "izzi Internet 1000", "type": "Internet", "price": 919, "spec": "1000 Mbps", "features": ["ViX Premium por tiempo limitado", "Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "Precio regular $1,020. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t120", "name": "izzi TV + Internet 120", "type": "Internet + TV", "price": 579, "spec": "120 Mbps · 100 canales", "features": ["Primer mes: $350", "120 Mbps durante 6 meses", "100 canales de TV", "ViX Premium por tiempo limitado", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $579 al mes (antes $630). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t150", "name": "izzi TV + Internet 150", "type": "Internet + TV", "price": 639, "spec": "150 Mbps · 200 canales", "features": ["Primer mes: $350", "150 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $639 al mes (antes $720). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t200", "name": "izzi TV + Internet 200", "type": "Internet + TV", "price": 719, "spec": "200 Mbps · 200 canales", "features": ["Primer mes: $350", "200 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $719 al mes (antes $820). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t300", "name": "izzi TV + Internet 300", "type": "Internet + TV", "price": 779, "spec": "300 Mbps · 200 canales", "features": ["Primer mes: $350", "300 Mbps durante 6 meses", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $779 al mes (antes $880). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t600", "name": "izzi TV + Internet 600", "type": "Internet + TV", "price": 899, "spec": "600 Mbps · 200 canales", "features": ["Primer mes: $350", "600 Mbps", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $899 al mes (antes $1,000). La página muestra 600 Mbps y también 1,000 Mbps; verifica. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "t1000", "name": "izzi TV + Internet 1000", "type": "Internet + TV", "price": 1099, "spec": "1000 Mbps · 200 canales", "features": ["Primer mes: $350", "1,000 Mbps", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Hasta 3 extensiones de TV", "Contrato a 12 meses"], "note": "Desde el 2.º mes $1,099 al mes (antes $1,200). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m150", "name": "izzi Internet + Móvil 150", "type": "Internet + Móvil", "price": 550, "spec": "150 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "$550 al mes (antes $600), con $50 de descuento por domiciliar. La página muestra 150 Mbps (antes 100). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m200", "name": "izzi Internet + Móvil 200", "type": "Internet + Móvil", "price": 610, "spec": "200 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Contrato a 12 meses"], "note": "$610 al mes (antes $660), con $50 de descuento por domiciliar. La página muestra 200 Mbps (antes 120). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m300", "name": "izzi Internet + Móvil 300", "type": "Internet + Móvil", "price": 710, "spec": "300 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$710 al mes (antes $760), con $50 de descuento por domiciliar. La página muestra 300 Mbps (antes 150). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m600", "name": "izzi Internet + Móvil 600", "type": "Internet + Móvil", "price": 770, "spec": "600 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$770 al mes (antes $820), con $50 de descuento por domiciliar. La página muestra 600 Mbps (antes 200). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "m1000", "name": "izzi Internet + Móvil 1000", "type": "Internet + Móvil", "price": 890, "spec": "1000 Mbps + 5 GB móvil", "features": ["5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "ViX Premium por tiempo limitado", "Disney+ estándar con anuncios (12 meses)", "HBO Max básico con anuncios (12 meses)", "Apple TV+ (12 meses)", "Contrato a 12 meses"], "note": "$890 al mes (antes $940), con $50 de descuento por domiciliar. La página muestra 1000 Mbps (antes 500). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x150", "name": "izzi Internet + TV + Móvil 150", "type": "Internet + TV + Móvil", "price": 699, "spec": "150 Mbps · 100 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "100 canales de TV", "ViX Premium por tiempo limitado", "Contrato a 12 meses"], "note": "Desde el 2.º mes $699 al mes por 5 meses (antes $750). La página dice 100 canales en el título y 200 en el detalle; verifica. Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x200", "name": "izzi Internet + TV + Móvil 200", "type": "Internet + TV + Móvil", "price": 759, "spec": "200 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Sky Sports", "Contrato a 12 meses"], "note": "Desde el 2.º mes $759 al mes (antes $840). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x300", "name": "izzi Internet + TV + Móvil 300", "type": "Internet + TV + Móvil", "price": 839, "spec": "300 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $839 al mes (antes $940). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x500", "name": "izzi Internet + TV + Móvil 500", "type": "Internet + TV + Móvil", "price": 899, "spec": "500 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $899 al mes (antes $1,000). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "x1000", "name": "izzi Internet + TV + Móvil 1000", "type": "Internet + TV + Móvil", "price": 1019, "spec": "1000 Mbps · 200 canales · 5 GB", "features": ["Primer mes: $470", "5 GB para navegar y compartir", "WhatsApp, llamadas y SMS ilimitados", "200 canales de TV", "ViX Premium por tiempo limitado", "HBO Max básico con anuncios (12 meses)", "Disney+ estándar con anuncios (12 meses)", "Apple TV (12 meses)", "Contrato a 12 meses"], "note": "Desde el 2.º mes $1,019 al mes (antes $1,120). Fuente: izzicombos.com.mx (8 dic 2026); confirma vigencia y disponibilidad en tu localidad.", "popular": false}, {"id": "v5", "name": "izzi móvil 5 GB", "type": "Móvil", "price": 120, "spec": "5 GB de datos", "features": ["5 GB para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "Precio para clientes izzi (antes $240). Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}, {"id": "v10", "name": "izzi móvil 10 GB", "type": "Móvil", "price": 150, "spec": "10 GB de datos", "features": ["Datos para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "Precio para clientes izzi (antes $300). El título dice 10 GB y el detalle 8 GB; verifica. Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}, {"id": "vU", "name": "izzi móvil ilimitado", "type": "Móvil", "price": 247, "spec": "Datos ilimitados", "features": ["Datos ilimitados para navegar y compartir", "WhatsApp ilimitado", "Llamadas y SMS ilimitados", "Contrato a 12 meses"], "note": "$247 al mes durante 3 meses, al conservar tu número (antes $600); la página no indica el precio después. Precio para clientes izzi. Fuente: izzicombos.com.mx (copia del 23 sep 2026); confirma vigencia.", "popular": false}]};
+const KEY="planes-redes-v2";
+const EDIT_TOKEN="izzi2026";
+const BIZ_EXTRA=50;
+const DOMICILIA_DISC=50;
+
+const seed={cur:"$",plans:[
+  {"id":"i120","name":"izzi Internet 120","type":"Internet","price":429,"spec":"120 Mbps","banner":"Velocidad ideal para navegar y estudiar","promoMonths":3,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":3,"features":["<vix> por tiempo limitado","Contrato a 12 meses"],"note":"120 Mbps durante 6 meses (100 Mbps después). Precio regular $480. Precio promocional por 3 meses.","copyTemplate":"*Plan:* {nombre}\n*Precio:* {precio_final}/mes\n*Incluye:* {spec}\n*Recomendado:* {personas}\n*Beneficios:* {beneficios}\n{nota}","popular":false},
+  {"id":"i150","name":"izzi Internet 150","type":"Internet","price":459,"spec":"150 Mbps","banner":"Más velocidad para hogar conectado","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":4,"features":["<vix> por tiempo limitado","<hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"150 Mbps durante 6 meses (120 Mbps después). Precio regular $540.","copyTemplate":"*Plan:* {nombre}\n*Precio:* {precio_final}/mes\n*Incluye:* {spec}\n*Recomendado:* {personas}\n*Beneficios:* {beneficios}","popular":false},
+  {"id":"i200","name":"izzi Internet 200","type":"Internet","price":539,"spec":"200 Mbps","banner":"Streaming HD sin cortes","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":5,"features":["<vix> por tiempo limitado","<disney>, <appletv> y <hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"200 Mbps durante 6 meses (150 Mbps después). Precio regular $640.","copyTemplate":"","popular":false},
+  {"id":"i300","name":"izzi Internet 300","type":"Internet","price":599,"spec":"300 Mbps","banner":"Alta capacidad para varios equipos","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":6,"features":["<vix> por tiempo limitado","<disney>, <appletv> y <hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"300 Mbps durante 6 meses (200 Mbps después). Precio regular $700.","copyTemplate":"","popular":false},
+  {"id":"i600","name":"izzi Internet 600","type":"Internet","price":719,"spec":"600 Mbps","banner":"Potencia para trabajo y entretenimiento","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":8,"features":["<vix> por tiempo limitado","<disney>, <appletv> y <hbomax> básico con anuncios (12 meses)","Contrato a 12 meses"],"note":"600 Mbps durante 6 meses (500 Mbps después). Precio regular $820.","copyTemplate":"","popular":false},
+  {"id":"i1000","name":"izzi Internet 1000","type":"Internet","price":919,"spec":"1000 Mbps","banner":"Máxima velocidad fibra/hogar","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":10,"features":["<vix> por tiempo limitado","<hbomax> básico con anuncios (12 meses)","<appletv> (12 meses)","Contrato a 12 meses"],"note":"Precio regular $1,020.","copyTemplate":"","popular":false},
+  {"id":"t120","name":"izzi TV + Internet 120","type":"Internet + TV","price":579,"spec":"120 Mbps · 100 canales","banner":"Internet + TV desde el 2.º mes","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":4,"features":["Primer mes: $350","120 Mbps durante 6 meses","100 canales de TV","<vix> por tiempo limitado","Hasta 3 extensiones de TV","Contrato a 12 meses"],"note":"Desde el 2.º mes $579 al mes (antes $630).","copyTemplate":"","popular":false},
+  {"id":"t150","name":"izzi TV + Internet 150","type":"Internet + TV","price":639,"spec":"150 Mbps · 200 canales","banner":"200 canales + entretenimiento","promoMonths":0,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":0,"simultaneous":5,"features":["Primer mes: $350","150 Mbps durante 6 meses","200 canales de TV","<vix> por tiempo limitado","<hbomax> básico con anuncios (12 meses)","Hasta 3 extensiones de TV","Contrato a 12 meses"],"note":"Desde el 2.º mes $639 al mes (antes $720).","copyTemplate":"","popular":false},
+  {"id":"m150","name":"izzi Internet + Móvil 150","type":"Internet + Móvil","price":550,"spec":"150 Mbps + 5 GB móvil","banner":"Conecta tu casa y tu celular","promoMonths":0,"promoDiscount":0,"domiciliacion":true,"portabilidadDisc":0,"simultaneous":4,"features":["5 GB para navegar y compartir","WhatsApp, llamadas y SMS ilimitados","<vix> por tiempo limitado","Contrato a 12 meses"],"note":"$550 al mes (antes $600), con $50 de descuento por domiciliar.","copyTemplate":"","popular":false},
+  {"id":"vU","name":"izzi móvil ilimitado","type":"Móvil","price":247,"spec":"Datos ilimitados","banner":"Conserva tu número con portabilidad","promoMonths":3,"promoDiscount":0,"domiciliacion":false,"portabilidadDisc":50,"simultaneous":1,"features":["Datos ilimitados para navegar y compartir","WhatsApp ilimitado","Llamadas y SMS ilimitados","Contrato a 12 meses"],"note":"$247 al mes durante 3 meses, al conservar tu número (antes $600).","copyTemplate":"","popular":false}
+]};
+
 const UI0={theme:"auto",accent:"#d6006f",font:"sans",radius:16,card:"outline",bg:"soft",strip:"izzi",layout:"grid",dens:"comfy",title:"Planes izzi",logo:null};
-let S=load(),edit=false,filter="Todos",sel=new Set(),pend=null,tt;
+let S=load(),edit=false,bizMode=false,filter="Todos",sel=new Set(),pend=null,tt;
 S.ui=Object.assign({},UI0,S.ui||{});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.plans))return d}}catch(e){}return JSON.parse(JSON.stringify(seed))}
+
+function normalizePlan(q){
+  return {
+    id:String(q.id||"p"+Math.random().toString(36).slice(2)),
+    name:String(q.name||"Plan"),
+    type:String(q.type||"General"),
+    price:Number(q.price)||0,
+    spec:String(q.spec||""),
+    banner:String(q.banner||""),
+    promoMonths:Math.max(0,parseInt(q.promoMonths,10)||0),
+    promoDiscount:Math.max(0,parseFloat(q.promoDiscount)||0),
+    domiciliacion:!!q.domiciliacion,
+    portabilidadDisc:Math.max(0,parseFloat(q.portabilidadDisc)||0),
+    simultaneous:Math.max(0,parseInt(q.simultaneous,10)||0),
+    features:Array.isArray(q.features)?q.features.map(String):[],
+    note:String(q.note||""),
+    copyTemplate:String(q.copyTemplate||""),
+    popular:!!q.popular
+  };
+}
+
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){
+      const d=JSON.parse(r);
+      if(d&&Array.isArray(d.plans)){
+        d.plans=d.plans.map(normalizePlan);
+        return d;
+      }
+    }
+  }catch(e){}
+  const s=JSON.parse(JSON.stringify(seed));
+  s.plans=s.plans.map(normalizePlan);
+  return s;
+}
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}}
-function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
-const money=p=>S.cur+Number(p).toLocaleString("es",{maximumFractionDigits:2});
+function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2300)}
+const money=p=>S.cur+Number(p||0).toLocaleString("es",{maximumFractionDigits:2});
+
+function basePrice(p){return Number(p.price||0)+(bizMode?BIZ_EXTRA:0)}
+function totalDiscounts(p){
+  const dom=p.domiciliacion?DOMICILIA_DISC:0;
+  const port=Number(p.portabilidadDisc||0);
+  const promo=Number(p.promoDiscount||0);
+  return {dom,port,promo,total:dom+port+promo};
+}
+function finalPrice(p){
+  const b=basePrice(p);
+  const d=totalDiscounts(p);
+  return Math.max(0,b-d.total);
+}
+
+/* Reemplazo de etiquetas <vix>, <disney>, <hbomax>, <appletv>, <skysports> */
+const PLATFORMS={
+  vix:{label:"ViX",cls:"vix",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h4l4 10.5L16 5h4l-6.2 14h-3.6L4 5z"/></svg>'},
+  disney:{label:"Disney+",cls:"disney",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>'},
+  hbomax:{label:"HBO Max",cls:"hbo",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>'},
+  appletv:{label:"Apple TV",cls:"apple",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'},
+  skysports:{label:"Sky Sports",cls:"sky",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 6-9 12-9-12 9-6z"/></svg>'}
+};
+
+function renderPlatformsHTML(rawText){
+  const safe=esc(rawText);
+  return safe.replace(/&lt;(vix|disney|hbomax|appletv|skysports)&gt;/gi,(_,tag)=>{
+    const k=tag.toLowerCase();
+    const info=PLATFORMS[k];
+    if(!info)return _;
+    return `<span class="plat-badge ${info.cls}" title="${info.label}">${info.svg}<span>${info.label}</span></span>`;
+  });
+}
+
+function cleanPlatformsText(rawText){
+  return String(rawText||"").replace(/<(vix|disney|hbomax|appletv|skysports)>/gi,(_,tag)=>PLATFORMS[tag.toLowerCase()]?.label||tag);
+}
+
 const types=()=>[...new Set(S.plans.map(p=>p.type).filter(Boolean))];
-const card=p=>`<article class="card${p.popular?" pop":""}">${p.popular?'<span class="badge">⭐ Más vendido</span>':""}
-<h2>${esc(p.name)}</h2><div class="type">${esc(p.type)}</div>
-<div class="price">${esc(money(p.price))}<small> MXN/mes</small></div><div class="spec">${esc(p.spec)}</div>
-<ul>${p.features.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
-<div class="row"><button class="btn" data-act="d" data-id="${esc(p.id)}">Ver detalle</button>
-<label class="cb"><input type="checkbox" data-act="s" data-id="${esc(p.id)}"${sel.has(p.id)?" checked":""}> Comparar</label></div>
-${edit?`<div class="row"><button class="btn ghost" data-act="e" data-id="${esc(p.id)}">Editar</button><button class="btn ghost danger" data-act="x" data-id="${esc(p.id)}">${pend===p.id?"¿Seguro? Toca otra vez":"Eliminar"}</button></div>`:""}</article>`;
+
+function discountSummaryText(p){
+  const parts=[];
+  if(p.promoMonths>0){
+    parts.push(`Promo ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}`+(p.promoDiscount>0?` (-${money(p.promoDiscount)})`:""));
+  }else if(p.promoDiscount>0){
+    parts.push(`Descuento promo -${money(p.promoDiscount)}`);
+  }
+  if(p.domiciliacion)parts.push(`Domiciliación -${money(DOMICILIA_DISC)}`);
+  if(p.portabilidadDisc>0)parts.push(`Portabilidad -${money(p.portabilidadDisc)}`);
+  return parts.join(" · ");
+}
+
+function buildCopyText(p){
+  const b=basePrice(p);
+  const fin=finalPrice(p);
+  const discTxt=discountSummaryText(p);
+  const peopleTxt=p.simultaneous>0?`${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}`:"No especificado";
+  const featsTxt=p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n");
+  const noteTxt=cleanPlatformsText(p.note||"");
+  const modeLabel=bizMode?"izzi Negocios":"izzi Hogar";
+
+  if(p.copyTemplate&&p.copyTemplate.trim()){
+    return cleanPlatformsText(p.copyTemplate)
+      .replace(/\{nombre\}/gi,p.name)
+      .replace(/\{modo\}/gi,modeLabel)
+      .replace(/\{precio_base\}/gi,money(b))
+      .replace(/\{precio_final\}/gi,money(fin))
+      .replace(/\{precio\}/gi,money(fin))
+      .replace(/\{spec\}/gi,p.spec)
+      .replace(/\{banner\}/gi,p.banner||"")
+      .replace(/\{personas\}/gi,peopleTxt)
+      .replace(/\{descuentos\}/gi,discTxt||"Sin descuentos adicionales")
+      .replace(/\{beneficios\}/gi,featsTxt)
+      .replace(/\{nota\}/gi,noteTxt)
+      .trim();
+  }
+
+  return [
+    `📌 *${p.name}* (${modeLabel})`,
+    p.banner?`📣 ${cleanPlatformsText(p.banner)}`:null,
+    `💲 *Precio:* ${money(fin)} MXN/mes${fin!==b?` (base ${money(b)})`:""}`,
+    p.spec?`⚡ *Incluye:* ${p.spec}`:null,
+    p.simultaneous>0?`👥 *Recomendado:* ${peopleTxt}`:null,
+    discTxt?`🏷️ *Beneficios/Descuentos:* ${discTxt}`:null,
+    featsTxt?`✅ *Detalles:*\n${featsTxt}`:null,
+    noteTxt?`ℹ️ ${noteTxt}`:null
+  ].filter(Boolean).join("\n");
+}
+
+function copyPlanText(p){
+  const txt=buildCopyText(p);
+  navigator.clipboard?.writeText(txt).then(
+    ()=>toast("Descripción copiada ✓"),
+    ()=>{
+      const ta=document.createElement("textarea");
+      ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");toast("Descripción copiada ✓")}catch(e){toast("No se pudo copiar")}
+      ta.remove();
+    }
+  );
+}
+
+const card=p=>{
+  const b=basePrice(p);
+  const fin=finalPrice(p);
+  const dTxt=discountSummaryText(p);
+  const midBannerText=p.banner||p.spec||"";
+  return `<article class="card${p.popular?" pop":""}">
+    ${p.popular?'<span class="badge">⭐ Más vendido</span>':""}
+    <div class="type-wrap"><span class="type">${esc(p.type)}</span>${bizMode?'<span class="type">Negocios +$50</span>':""}</div>
+    <h2 class="plan-title">${esc(p.name)}</h2>
+    ${midBannerText?`<div class="mid-banner">${renderPlatformsHTML(midBannerText)}</div>`:""}
+    <div class="price-box">
+      <div class="price">${esc(money(fin))}<small> MXN/mes</small></div>
+      ${fin!==b?`<div class="subprice">Precio base ${bizMode?"Negocios":"plan"}: <s>${esc(money(b))}</s></div>`:""}
+    </div>
+    ${p.spec&&p.banner?`<div class="spec">${esc(p.spec)}</div>`:""}
+    <div class="meta-pills">
+      ${p.simultaneous>0?`<span class="pill">👥 ${p.simultaneous} ${p.simultaneous===1?"persona":"personas"} simultáneas</span>`:""}
+      ${dTxt?`<span class="pill">🏷️ ${esc(dTxt)}</span>`:""}
+    </div>
+    <ul>${p.features.slice(0,4).map(f=>`<li>${renderPlatformsHTML(f)}</li>`).join("")}</ul>
+    <div class="row">
+      <button class="btn sm" data-act="d" data-id="${esc(p.id)}">Ver detalle</button>
+      <button class="btn ghost sm" data-act="copy" data-id="${esc(p.id)}">📋 Copiar todo</button>
+      <label class="cb"><input type="checkbox" data-act="s" data-id="${esc(p.id)}"${sel.has(p.id)?" checked":""}> Comparar</label>
+    </div>
+    ${edit?`<div class="row"><button class="btn ghost sm" data-act="e" data-id="${esc(p.id)}">Editar</button><button class="btn ghost danger sm" data-act="x" data-id="${esc(p.id)}">${pend===p.id?"¿Seguro? Toca otra vez":"Eliminar"}</button></div>`:""}
+  </article>`;
+};
+
 function render(){
-const ts=["Todos",...types()];if(!ts.includes(filter))filter="Todos";
-$("#tabs").innerHTML=ts.map(t=>`<button class="chip${t===filter?" on":""}" data-act="f" data-v="${esc(t)}">${esc(t)}</button>`).join("");
-$("#tools").hidden=!edit;$("#editbtn").textContent=edit?"✓ Listo":"✏️ Editar";
-if(edit&&document.activeElement!==$("#cur"))$("#cur").value=S.cur;
-const l=S.plans.filter(p=>filter==="Todos"||p.type===filter);
-$("#list").innerHTML=l.length?l.map(card).join(""):'<p class="mut">Aún no hay planes aquí.</p>';
-sel=new Set([...sel].filter(i=>S.plans.some(p=>p.id===i)));
-$("#cmp").hidden=sel.size<2;$("#cmp").textContent="Comparar "+sel.size+" planes";}
-function modal(h){const o=$("#ov");o.innerHTML='<div class="sheet"><button class="x" data-act="c" aria-label="Cerrar">✕</button>'+h+'</div>';o.hidden=false}
+  const ts=["Todos",...types()];
+  if(!ts.includes(filter))filter="Todos";
+  const bizBtn=`<button class="chip biz${bizMode?" on":""}" data-act="biz">💼 izzi Negocios (+${money(BIZ_EXTRA)})</button>`;
+  $("#tabs").innerHTML=bizBtn+ts.map(t=>`<button class="chip${t===filter?" on":""}" data-act="f" data-v="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#tools").hidden=!edit;
+  $("#editbtn").textContent=edit?"✓ Editando":"🔒 Editar";
+  if(edit&&document.activeElement!==$("#cur"))$("#cur").value=S.cur;
+  const l=S.plans.filter(p=>filter==="Todos"||p.type===filter);
+  $("#list").innerHTML=l.length?l.map(card).join(""):'<p class="mut">Aún no hay planes aquí.</p>';
+  sel=new Set([...sel].filter(i=>S.plans.some(p=>p.id===i)));
+  $("#cmp").hidden=sel.size<2;
+  $("#cmp").textContent="Comparar "+sel.size+" planes";
+}
+
+function modal(h){
+  const o=$("#ov");
+  o.innerHTML='<div class="sheet"><button class="x" data-act="c" aria-label="Cerrar">✕</button>'+h+'</div>';
+  o.hidden=false;
+}
 const closeM=()=>{$("#ov").hidden=true};
 const get=id=>S.plans.find(p=>p.id===id);
-function detail(p){modal(`${p.popular?'<div class="badge" style="position:static;display:inline-block;margin-bottom:8px">⭐ Más vendido</div>':""}<h2>${esc(p.name)}</h2><div class="type">${esc(p.type)}</div>
-<div class="price">${esc(money(p.price))}<small> MXN/mes</small></div><div class="spec">${esc(p.spec)}</div>
-<ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>${p.note?`<p>${esc(p.note)}</p>`:""}`)}
-function form(p){const n=!p;p=p||{name:"",type:"",price:"",spec:"",features:[],note:"",popular:false};
-modal(`<h2>${n?"Nuevo plan":"Editar plan"}</h2><div class="f">
-<label>Nombre<input id="fn" value="${esc(p.name)}"></label>
-<label>Tipo<input id="ft" list="tl" value="${esc(p.type)}" placeholder="Móvil, Internet hogar, Combo…"></label><datalist id="tl">${types().map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
-<label>Precio mensual<input id="fp" type="number" inputmode="decimal" step="any" value="${esc(p.price)}"></label>
-<label>Característica principal<input id="fs" value="${esc(p.spec)}" placeholder="Ej. 300 Mbps o 20 GB"></label>
-<label>Beneficios (uno por línea)<textarea id="ff" rows="5">${esc(p.features.join("\n"))}</textarea></label>
-<label>Nota para el cliente<input id="fo" value="${esc(p.note||"")}"></label>
-<label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
-<button class="btn" data-act="sv" data-id="${esc(p.id||"")}">Guardar</button></div>`)}
-function saveForm(id){const name=$("#fn").value.trim();if(!name){toast("Escribe un nombre");return}
-const o={id:id||"p"+Date.now(),name,type:$("#ft").value.trim()||"General",price:parseFloat($("#fp").value)||0,spec:$("#fs").value.trim(),
-features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),note:$("#fo").value.trim(),popular:$("#fm").checked};
-const i=S.plans.findIndex(p=>p.id===id);if(i>=0)S.plans[i]=o;else S.plans.push(o);
-save();closeM();render();toast("Guardado ✓")}
-const fkey=f=>{const l=f.toLowerCase();if(/\bgb\b|^datos/.test(l))return"datos";return l.replace(/\([^)]*\)/g,"").replace(/durante\s+[\d,.]+\s+meses/g,"").replace(/[\d,.$]+/g,"").replace(/\s+/g," ").trim()};
+
+function detail(p){
+  const b=basePrice(p);
+  const fin=finalPrice(p);
+  const dTxt=discountSummaryText(p);
+  modal(`<div class="detail-body">
+    ${p.popular?'<div class="badge" style="position:static;display:inline-block;margin-bottom:8px">⭐ Más vendido</div>':""}
+    <div class="type-wrap"><span class="type">${esc(p.type)}</span>${bizMode?'<span class="type">izzi Negocios (+$50)</span>':""}</div>
+    <h2>${esc(p.name)}</h2>
+    ${(p.banner||p.spec)?`<div class="mid-banner">${renderPlatformsHTML(p.banner||p.spec)}</div>`:""}
+    <div class="price-box" style="margin:12px 0">
+      <div class="price">${esc(money(fin))}<small> MXN/mes</small></div>
+      ${fin!==b?`<div class="subprice">Precio base: <s>${esc(money(b))}</s></div>`:""}
+    </div>
+    <div class="meta-pills" style="margin-bottom:12px">
+      ${p.spec?`<span class="pill">⚡ ${esc(p.spec)}</span>`:""}
+      ${p.simultaneous>0?`<span class="pill">👥 Recomendado: ${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}</span>`:""}
+      ${dTxt?`<span class="pill">🏷️ ${esc(dTxt)}</span>`:""}
+    </div>
+    <ul>${p.features.map(f=>`<li>${renderPlatformsHTML(f)}</li>`).join("")}</ul>
+    ${p.note?`<p>${renderPlatformsHTML(p.note)}</p>`:""}
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="copy" data-id="${esc(p.id)}">📋 Copiar todo</button>
+    </div>
+  </div>`);
+}
+
+function form(p){
+  const isNew=!p;
+  p=normalizePlan(p||{});
+  modal(`<h2>${isNew?"Nuevo plan":"Editar plan"}</h2><div class="f">
+    <label>Nombre del paquete<input id="fn" value="${esc(p.name)}"></label>
+    <div class="f-grid">
+      <label>Tipo<input id="ft" list="tl" value="${esc(p.type)}" placeholder="Internet, Móvil, Combo…"></label>
+      <label>Precio mensual base<input id="fp" type="number" inputmode="decimal" step="any" value="${esc(p.price)}"></label>
+    </div>
+    <datalist id="tl">${types().map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+    <div class="f-grid">
+      <label>Característica principal<input id="fs" value="${esc(p.spec)}" placeholder="Ej. 300 Mbps o 20 GB"></label>
+      <label>Banner central del paquete<input id="fb" value="${esc(p.banner)}" placeholder="Ej. Ideal para streaming o <vix>"></label>
+    </div>
+    <label>Personas simultáneas recomendadas<input id="fsim" type="number" min="0" max="100" step="1" value="${esc(p.simultaneous||"")}" placeholder="Ej. 4"></label>
+    <div class="f-grid">
+      <label>Meses de descuento temporal<input id="fpm" type="number" min="0" max="60" step="1" value="${esc(p.promoMonths||"")}" placeholder="Ej. 3"></label>
+      <label>Descuento temporal (${esc(S.cur)}/mes)<input id="fpd" type="number" min="0" step="any" value="${esc(p.promoDiscount||"")}" placeholder="Ej. 100"></label>
+    </div>
+    <div class="f-grid">
+      <label class="cb"><input id="fdom" type="checkbox"${p.domiciliacion?" checked":""}> Descuento domiciliación (-${esc(money(DOMICILIA_DISC))})</label>
+      <label>Descuento portabilidad (${esc(S.cur)})<input id="fport" type="number" min="0" step="any" value="${esc(p.portabilidadDisc||"")}" placeholder="Ej. 50"></label>
+    </div>
+    <label>Beneficios (uno por línea — usa &lt;vix&gt; para mostrar logo)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
+    <label>Nota para el cliente<input id="fo" value="${esc(p.note)}"></label>
+    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="4" placeholder="Ej. {nombre} a {precio_final}/mes para {personas}. Beneficios: {beneficios}">{esc(p.copyTemplate)}</textarea></label>
+    <label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
+    <button class="btn" data-act="sv" data-id="${esc(p.id)}">Guardar</button>
+  </div>`);
+}
+
+function saveForm(id){
+  const name=$("#fn").value.trim();
+  if(!name){toast("Escribe un nombre");return}
+  const existing=get(id);
+  const o=normalizePlan({
+    id:id||"p"+Date.now(),
+    name,
+    type:$("#ft").value.trim()||"General",
+    price:parseFloat($("#fp").value)||0,
+    spec:$("#fs").value.trim(),
+    banner:$("#fb").value.trim(),
+    simultaneous:parseInt($("#fsim").value,10)||0,
+    promoMonths:parseInt($("#fpm").value,10)||0,
+    promoDiscount:parseFloat($("#fpd").value)||0,
+    domiciliacion:$("#fdom").checked,
+    portabilidadDisc:parseFloat($("#fport").value)||0,
+    features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    note:$("#fo").value.trim(),
+    copyTemplate:$("#fct").value,
+    popular:$("#fm").checked
+  });
+  const i=S.plans.findIndex(p=>p.id===id);
+  if(i>=0)S.plans[i]=o;else S.plans.push(o);
+  save();closeM();render();toast("Guardado ✓");
+}
+
+function requestEditAccess(){
+  if(edit){edit=false;render();toast("Edición bloqueada");return}
+  const entered=prompt("Ingresa el token de edición:");
+  if(entered===null)return;
+  if(entered.trim()===EDIT_TOKEN){
+    edit=true;render();toast("Modo edición activado ✓");
+  }else{
+    toast("Token incorrecto");
+  }
+}
+
+const fkey=f=>{const l=cleanPlatformsText(f).toLowerCase();if(/\bgb\b|^datos/.test(l))return"datos";return l.replace(/\([^)]*\)/g,"").replace(/durante\s+[\d,.]+\s+meses/g,"").replace(/[\d,.$]+/g,"").replace(/\s+/g," ").trim()};
 const fnum=f=>{if(/^datos ilimitados/i.test(f))return Infinity;const m=f.replace(/(\d),(\d)/g,"$1$2").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
 function diffs(L){const mp=L.map(a=>{const m=new Map();a.forEach(f=>{const k=fkey(f);if(k&&!m.has(k))m.set(k,f)});return m});
 return L.map((a,i)=>{const out=new Set(),others=mp.filter((_,j)=>j!==i);
@@ -169,23 +459,33 @@ mp[i].forEach((f,k)=>{const has=others.filter(m=>m.has(k));
 if(has.length<others.length){out.add(f);return}
 if(!f.includes("$")){const n=fnum(f);if(n!==null&&has.some(m=>{const x=fnum(m.get(k));return x!==null&&n>x}))out.add(f)}});
 return out})}
-function compare(){const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features)),sp=ps.map(p=>p.spec.split(/\s[·+]\s/)),DS=diffs(sp);
-const r=(t,f)=>`<tr><th>${t}</th>${ps.map((p,i)=>`<td>${f(p,i)}</td>`).join("")}</tr>`;
-modal(`<h2>Comparar planes</h2><div class="scroll"><table><tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>
-${r("Precio",p=>"<b>"+esc(money(p.price))+"</b>/mes")}${r("Tipo",p=>esc(p.type))}
-${r("Incluye",(p,i)=>sp[i].map(s=>DS[i].has(s)?'<span class="hl">'+esc(s)+"</span>":esc(s)).join(" · "))}
-${r("Beneficios",(p,i)=>p.features.map(f=>D[i].has(f)?'<span class="hl">＋ '+esc(f)+"</span>":"• "+esc(f)).join("<br>"))}</table></div>
-<p class="mut" style="font-size:13px"><span class="hl">＋ En verde</span>: lo que ese plan tiene de más, o en mayor cantidad, que alguno de los otros.</p>
-<div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`)}
+
+function compare(){
+  const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features)),sp=ps.map(p=>p.spec.split(/\s[·+]\s/)),DS=diffs(sp);
+  const r=(t,f)=>`<tr><th>${t}</th>${ps.map((p,i)=>`<td>${f(p,i)}</td>`).join("")}</tr>`;
+  modal(`<h2>Comparar planes</h2><div class="scroll"><table>
+    <tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>
+    ${r("Precio",p=>"<b>"+esc(money(finalPrice(p)))+"</b>/mes")}
+    ${r("Tipo",p=>esc(p.type))}
+    ${r("Simultáneos",p=>p.simultaneous>0?p.simultaneous+" pers.":"—")}
+    ${r("Incluye",(p,i)=>sp[i].map(s=>DS[i].has(s)?'<span class="hl">'+esc(s)+"</span>":esc(s)).join(" · "))}
+    ${r("Beneficios",(p,i)=>p.features.map(f=>D[i].has(f)?'<span class="hl">＋ '+renderPlatformsHTML(f)+"</span>":"• "+renderPlatformsHTML(f)).join("<br>"))}
+  </table></div>
+  <p class="mut" style="font-size:13px"><span class="hl">＋ En verde</span>: lo que ese plan tiene de más, o en mayor cantidad, que alguno de los otros.</p>
+  <div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`);
+}
+
 function backup(){modal(`<h2>Respaldo</h2><p class="mut">Los cambios se guardan en este dispositivo. Copia este texto para guardarlo o pásalo a otro dispositivo pegándolo aquí.</p>
 <div class="f"><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea>
 <button class="btn" data-act="cp">Copiar</button><button class="btn ghost" data-act="im">Importar lo pegado</button>
 <button class="btn ghost danger" data-act="rs">${pend==="rs"?"¿Seguro? Toca otra vez":"Restaurar planes de ejemplo"}</button></div>`)}
+
 const FONTS={sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',round:'ui-rounded,"SF Pro Rounded",Quicksand,Nunito,"Segoe UI",system-ui,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
 const SW=["#d6006f","#0b5fff","#00a3a8","#f57c00","#1a9e5b","#7c3aed","#1d1d1f"];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>"#"+rgb(a).map((v,i)=>Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,"0")).join("");
 const lum=h=>{const [r,g,b]=rgb(h).map(v=>v/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b};
+
 function applyUI(){const u=S.ui,r=document.documentElement;
 if(u.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",u.theme);
 const dark=u.theme==="dark"||(u.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
@@ -197,6 +497,7 @@ $("#ttl").textContent=u.title||"Planes";document.title=u.title||"Planes";
 const lg=$("#logo");if(u.logo){lg.src=u.logo;lg.hidden=false}else lg.hidden=true}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyUI());
 const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button class="chip sq${S.ui[k]===v?" on":""}" data-act="u" data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`;
+
 function pers(){const u=S.ui;modal(`<h2>🎨 Personalizar</h2><div class="f">
 <label>Título<input id="ut" value="${esc(u.title)}" maxlength="40"></label>
 <label>Logo (imagen)<input id="ul" type="file" accept="image/*"></label>
@@ -211,27 +512,33 @@ function pers(){const u=S.ui;modal(`<h2>🎨 Personalizar</h2><div class="f">
 <label>Diseño</label>${seg("layout",[["grid","Cuadrícula"],["list","Lista"]])}
 <label>Densidad</label>${seg("dens",[["comfy","Cómoda"],["compact","Compacta"]])}
 <button class="btn ghost danger" data-act="uz">Restablecer estilo</button></div>`)}
+
 function logo(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,256/im.height,512/im.width);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.ui.logo=c.toDataURL("image/png");save();applyUI();toast("Logo guardado ✓")};im.onerror=()=>toast("No se pudo leer la imagen");im.src=r.result};r.readAsDataURL(f)}
+
 document.addEventListener("input",e=>{const t=e.target;
 if(t.id==="ut"){S.ui.title=t.value;save();applyUI()}
 else if(t.id==="uc"){S.ui.accent=t.value;save();applyUI();document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"))}
 else if(t.id==="ur"){S.ui.radius=+t.value;save();applyUI()}});
 document.addEventListener("change",e=>{if(e.target.id==="ul")logo(e.target.files[0])});
+
 document.addEventListener("click",e=>{
 if(e.target.id==="ov"){closeM();return}
 const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=id&&get(id);
 if(a!=="x"&&a!=="rs"&&pend){const w=pend;pend=null;if(w!=="rs")render()}
 if(a==="f"){filter=b.dataset.v;render()}
-else if(a==="m"){edit=!edit;render()}
+else if(a==="biz"){bizMode=!bizMode;render();toast(bizMode?"Modo izzi Negocios (+$50) activo":"Modo estándar activo")}
+else if(a==="m")requestEditAccess();
+else if(a==="lock"){edit=false;render();toast("Edición bloqueada")}
 else if(a==="d"&&p)detail(p);
+else if(a==="copy"&&p)copyPlanText(p);
 else if(a==="s"){sel.has(id)?sel.delete(id):sel.add(id);if(sel.size>3){sel.delete(id);toast("Máximo 3 planes")}render()}
 else if(a==="cmp")compare();
 else if(a==="cl"){sel.clear();closeM();render()}
 else if(a==="c")closeM();
-else if(a==="n")form();
-else if(a==="e"&&p)form(p);
+else if(a==="n"){if(!edit){requestEditAccess();return}form()}
+else if(a==="e"&&p){if(!edit){requestEditAccess();return}form(p)}
 else if(a==="sv")saveForm(id);
-else if(a==="x"){if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render();toast("Plan eliminado")}else{pend=id;render()}}
+else if(a==="x"){if(!edit){requestEditAccess();return}if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render();toast("Plan eliminado")}else{pend=id;render()}}
 else if(a==="b")backup();
 else if(a==="pz")pers();
 else if(a==="u"){const k=b.dataset.k;S.ui[k]=b.dataset.v;save();applyUI();b.parentElement.querySelectorAll('[data-k="'+k+'"]').forEach(x=>x.classList.toggle("on",x===b))}
@@ -239,12 +546,14 @@ else if(a==="ulx"){S.ui.logo=null;save();applyUI();toast("Logo quitado")}
 else if(a==="uz"){S.ui=Object.assign({},UI0,{title:S.ui.title,logo:S.ui.logo});save();applyUI();pers()}
 else if(a==="cp"){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiado ✓"),()=>toast("Selecciona y copia manualmente"))}catch(x){toast("Selecciona y copia manualmente")}}
 else if(a==="im"){try{const d=JSON.parse($("#bk").value);if(!d||!Array.isArray(d.plans))throw 0;
-S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(q=>({id:String(q.id||"p"+Math.random().toString(36).slice(2)),name:String(q.name||"Plan"),type:String(q.type||"General"),price:Number(q.price)||0,spec:String(q.spec||""),features:Array.isArray(q.features)?q.features.map(String):[],note:String(q.note||""),popular:!!q.popular}))};
+S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(normalizePlan)};
 S.ui=Object.assign({},UI0,d.ui||{});applyUI();save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
-else if(a==="rs"){if(pend==="rs"){pend=null;{const u=S.ui;S=JSON.parse(JSON.stringify(seed));S.ui=u}save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
+else if(a==="rs"){if(pend==="rs"){pend=null;{const u=S.ui;S=JSON.parse(JSON.stringify(seed));S.ui=u;S.plans=S.plans.map(normalizePlan)}save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
 });
-$("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();$("#list").innerHTML=S.plans.filter(p=>filter==="Todos"||p.type===filter).map(card).join("")});
+
+$("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();render()});
 applyUI();render();
+
 let dp=null;
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
