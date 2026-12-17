@@ -72,14 +72,7 @@ th{color:var(--mut);font-weight:600}
 .mut{color:var(--mut)}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px}
 
-/* Logos de plataformas */
-.plat-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 2px;background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));color:var(--tx)}
-.plat-badge.vix{background:linear-gradient(90deg,#ff6a00,#ff2a85);color:#fff;border:0}
-.plat-badge.disney{background:#113ccf;color:#fff;border:0}
-.plat-badge.hbo{background:#2a125a;color:#fff;border:0}
-.plat-badge.apple{background:#111;color:#fff;border:0}
-.plat-badge.sky{background:#0055b8;color:#fff;border:0}
-.plat-badge svg{width:14px;height:14px;flex:0 0 auto}
+.plat-name{font-weight:700;color:var(--tx)}
 
 body{font-family:var(--font,system-ui,sans-serif)}
 body[data-bg="soft"]{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 16%,var(--bg)),var(--bg) 55%) fixed}
@@ -218,27 +211,32 @@ function finalPrice(p){
   return Math.max(0,b-d.total);
 }
 
-/* Reemplazo de etiquetas <vix>, <disney>, <hbomax>, <appletv>, <skysports> */
-const PLATFORMS={
-  vix:{label:"ViX",cls:"vix",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h4l4 10.5L16 5h4l-6.2 14h-3.6L4 5z"/></svg>'},
-  disney:{label:"Disney+",cls:"disney",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>'},
-  hbomax:{label:"HBO Max",cls:"hbo",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>'},
-  appletv:{label:"Apple TV",cls:"apple",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'},
-  skysports:{label:"Sky Sports",cls:"sky",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 6-9 12-9-12 9-6z"/></svg>'}
+/* Reemplazo de etiquetas <...> por el nombre de la plataforma */
+const PLATFORM_NAMES={
+  vix:"ViX",
+  disney:"Disney+",
+  hbomax:"HBO Max",
+  appletv:"Apple TV",
+  skysports:"Sky Sports"
 };
+
+function resolvePlatformLabel(tag){
+  const clean=String(tag||"").trim();
+  const key=clean.toLowerCase();
+  if(PLATFORM_NAMES[key])return PLATFORM_NAMES[key];
+  return clean.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
 
 function renderPlatformsHTML(rawText){
   const safe=esc(rawText);
-  return safe.replace(/&lt;(vix|disney|hbomax|appletv|skysports)&gt;/gi,(_,tag)=>{
-    const k=tag.toLowerCase();
-    const info=PLATFORMS[k];
-    if(!info)return _;
-    return `<span class="plat-badge ${info.cls}" title="${info.label}">${info.svg}<span>${info.label}</span></span>`;
+  return safe.replace(/&lt;([a-zA-Z0-9_+-]+)&gt;/g,(_,tag)=>{
+    const label=resolvePlatformLabel(tag);
+    return `<span class="plat-name">${esc(label)}</span>`;
   });
 }
 
 function cleanPlatformsText(rawText){
-  return String(rawText||"").replace(/<(vix|disney|hbomax|appletv|skysports)>/gi,(_,tag)=>PLATFORMS[tag.toLowerCase()]?.label||tag);
+  return String(rawText||"").replace(/<([a-zA-Z0-9_+-]+)>/g,(_,tag)=>resolvePlatformLabel(tag));
 }
 
 const types=()=>[...new Set(S.plans.map(p=>p.type).filter(Boolean))];
@@ -272,7 +270,7 @@ function buildCopyText(p){
       .replace(/\{precio_final\}/gi,money(fin))
       .replace(/\{precio\}/gi,money(fin))
       .replace(/\{spec\}/gi,p.spec)
-      .replace(/\{banner\}/gi,p.banner||"")
+      .replace(/\{banner\}/gi,cleanPlatformsText(p.banner||""))
       .replace(/\{personas\}/gi,peopleTxt)
       .replace(/\{descuentos\}/gi,discTxt||"Sin descuentos adicionales")
       .replace(/\{beneficios\}/gi,featsTxt)
@@ -406,9 +404,9 @@ function form(p){
       <label class="cb"><input id="fdom" type="checkbox"${p.domiciliacion?" checked":""}> Descuento domiciliación (-${esc(money(DOMICILIA_DISC))})</label>
       <label>Descuento portabilidad (${esc(S.cur)})<input id="fport" type="number" min="0" step="any" value="${esc(p.portabilidadDisc||"")}" placeholder="Ej. 50"></label>
     </div>
-    <label>Beneficios (uno por línea — usa &lt;vix&gt; para mostrar logo)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
+    <label>Beneficios (uno por línea — usa &lt;vix&gt; para mostrar su nombre)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
     <label>Nota para el cliente<input id="fo" value="${esc(p.note)}"></label>
-    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="4" placeholder="Ej. {nombre} a {precio_final}/mes para {personas}. Beneficios: {beneficios}">{esc(p.copyTemplate)}</textarea></label>
+    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="4" placeholder="Ej. {nombre} a {precio_final}/mes para {personas}. Beneficios: {beneficios}">${esc(p.copyTemplate)}</textarea></label>
     <label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
     <button class="btn" data-act="sv" data-id="${esc(p.id)}">Guardar</button>
   </div>`);
@@ -417,7 +415,6 @@ function form(p){
 function saveForm(id){
   const name=$("#fn").value.trim();
   if(!name){toast("Escribe un nombre");return}
-  const existing=get(id);
   const o=normalizePlan({
     id:id||"p"+Date.now(),
     name,
