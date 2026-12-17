@@ -277,7 +277,7 @@ const isStandaloneMobilePlan=p=>/^m[oó]vil$/i.test(String(p.type||"").trim());
 function getAssembledTitle(p){
   const mob=getSelectedMobile();
   if(mob && !isMobileType(p.type)){
-    return `${p.name} +${mob.name}`;
+    return `${p.name} + ${mob.name}`;
   }
   return p.name;
 }
@@ -337,7 +337,29 @@ function priceComparisonInfo(p){
     const lines=[];
     if(!notIzziClient)lines.push(`Cliente izzi (-50%): -${money(izzi50Disc)}`);
     else lines.push("No cliente izzi (sin 50%)");
-    if(port>0)lines.push(`Portabilidad: -${money(port)}`); return {base,final:fin,saved,lines}; }  const basePlan=Number(p.price\vert{}\vert{}0)+(bizMode?BIZ_EXTRA:0); const promo=Math.max(0,Number(p.promoDiscount\vert{}\vert{}0)); const dom=(clientDom && p.domiciliacion)?DOMICILIA_DISC:0;  let mobBase=0,mobPort=0; if(mob && !isMobileType(p.type)){ const rawMob=Number(mob.price\vert{}\vert{}0); mobBase=!notIzziClient ? rawMob*0.5 : rawMob; mobPort=clientPort?Number(mob.portDisc\vert{}\vert{}0):0; }  const totalBase=basePlan+mobBase; const totalDisc=promo+dom+mobPort; const fin=Math.max(0,totalBase-totalDisc); const saved=Math.max(0,totalBase-fin);  const lines=[]; if(promo>0)lines.push(`Promo (${p.promoMonths||"temp"}): -${money(promo)}`); if(dom>0)lines.push(`Domiciliación: -${money(dom)}`);
+    if(port>0)lines.push(`Portabilidad: -${money(port)}`);
+    return {base,final:fin,saved,lines};
+  }
+
+  const basePlan=Number(p.price||0)+(bizMode?BIZ_EXTRA:0);
+  const promo=Math.max(0,Number(p.promoDiscount||0));
+  const dom=(clientDom && p.domiciliacion)?DOMICILIA_DISC:0;
+
+  let mobBase=0,mobPort=0;
+  if(mob && !isMobileType(p.type)){
+    const rawMob=Number(mob.price||0);
+    mobBase=!notIzziClient ? rawMob*0.5 : rawMob;
+    mobPort=clientPort?Number(mob.portDisc||0):0;
+  }
+
+  const totalBase=basePlan+mobBase;
+  const totalDisc=promo+dom+mobPort;
+  const fin=Math.max(0,totalBase-totalDisc);
+  const saved=Math.max(0,totalBase-fin);
+
+  const lines=[];
+  if(promo>0)lines.push(`Promo (${p.promoMonths||"temp"}): -${money(promo)}`);
+  if(dom>0)lines.push(`Domiciliación: -${money(dom)}`);
   if(mob && !isMobileType(p.type))lines.push(`+${mob.name} (${money(mobBase)})`);
   if(mobPort>0)lines.push(`Portabilidad móvil: -${money(mobPort)}`);
   if(mob && isPureInternet(p.type))lines.push("Puro Internet: sin bono MB TV");
@@ -372,9 +394,35 @@ function renderPlatformsHTML(rawText){
   return safe.replace(/&lt;([a-zA-Z0-9_+-]+)&gt;/g,(_,tag)=>{
     const fileSlug=encodeURIComponent(tag.toLowerCase());
     const label=platformLabel(tag);
-    return `<img class="plat-img" src="./${fileSlug}.png" alt="${esc(label)}" title="${esc(label)}" onerror="this.outerHTML='<span class=&quot;plat-fallback&quot;>${esc(label)}</span>'">`; }); } function cleanPlatformsText(rawText){ return String(rawText\vert{}\vert{}"").replace(/<([a-zA-Z0-9_+-]+)>/g,(_,tag)=>platformLabel(tag)); }  /* Solo filtros base solicitados: Todos, Internet, Internet + TV, Solo TV, Móvil (sin secciones aparte de combos móviles) */ const ALLOWED_TABS=["Internet","Internet + TV","Solo TV","Móvil"]; const types=()=>[...new Set(getAllPlans().map(p=>p.type).filter(t=>t && ALLOWED_TABS.includes(t)))];  function promoSummaryText(p){ const parts=[]; if(p.promoMonths>0){ parts.push(`Promo ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}`+(p.promoDiscount>0?` (-${money(p.promoDiscount)})`:""));
+    return `<img class="plat-img" src="./${fileSlug}.png" alt="${esc(label)}" title="${esc(label)}" onerror="this.outerHTML='<span class=&quot;plat-fallback&quot;>${esc(label)}</span>'">`;
+  });
+}
+function cleanPlatformsText(rawText){
+  return String(rawText||"").replace(/<([a-zA-Z0-9_+-]+)>/g,(_,tag)=>platformLabel(tag));
+}
+
+/* Solo filtros base solicitados: Todos, Internet, Internet + TV, Solo TV, Móvil (sin secciones aparte de combos móviles) */
+const ALLOWED_TABS=["Internet","Internet + TV","Solo TV","Móvil"];
+const types=()=>[...new Set(getAllPlans().map(p=>p.type).filter(t=>t && ALLOWED_TABS.includes(t)))];
+
+function promoSummaryText(p){
+  const parts=[];
+  if(p.promoMonths>0){
+    parts.push(`Promo ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}`+(p.promoDiscount>0?` (-${money(p.promoDiscount)})`:""));
   }else if(p.promoDiscount>0){
-    parts.push(`Promo -${money(p.promoDiscount)}`); } return parts.join(" · "); }  function buildCopyText(p){ const cmp=priceComparisonInfo(p); const mbInfo=getEffectiveMBInfo(p); const title=getAssembledTitle(p); const pType=getAssembledType(p); const pTxt=promoSummaryText(p); const peopleTxt=p.simultaneous>0?`${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}`:"No especificado"; const featsTxt=p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n");
+    parts.push(`Promo -${money(p.promoDiscount)}`);
+  }
+  return parts.join(" · ");
+}
+
+function buildCopyText(p){
+  const cmp=priceComparisonInfo(p);
+  const mbInfo=getEffectiveMBInfo(p);
+  const title=getAssembledTitle(p);
+  const pType=getAssembledType(p);
+  const pTxt=promoSummaryText(p);
+  const peopleTxt=p.simultaneous>0?`${p.simultaneous} ${p.simultaneous===1?"persona simultánea":"personas simultáneas"}`:"No especificado";
+  const featsTxt=p.features.map(f=>`• ${cleanPlatformsText(f)}`).join("\n");
   const noteTxt=cleanPlatformsText(p.note||"");
   const modeLabel=bizMode?"izzi Negocios":"izzi Hogar";
 
@@ -387,12 +435,24 @@ function renderPlatformsHTML(rawText){
       .replace(/\{precio\}/gi,money(cmp.final))
       .replace(/\{spec\}/gi,mbInfo.text)
       .replace(/\{mb\}/gi,mbInfo.text)
-      .replace(/\{canales\}/gi,p.channels>0?`${p.channels} canales`:"") .replace(/\{personas\}/gi,peopleTxt) .replace(/\{descuentos\}/gi,[pTxt,...cmp.lines].filter(Boolean).join(" · ")\vert{}\vert{}"Sin descuentos") .replace(/\{beneficios\}/gi,featsTxt) .replace(/\{nota\}/gi,noteTxt) .trim(); }  return [ `📌 *${title}* (${pType} ·${modeLabel})`,
+      .replace(/\{canales\}/gi,p.channels>0?`${p.channels} canales`:"")
+      .replace(/\{personas\}/gi,peopleTxt)
+      .replace(/\{descuentos\}/gi,[pTxt,...cmp.lines].filter(Boolean).join(" · ")||"Sin descuentos")
+      .replace(/\{beneficios\}/gi,featsTxt)
+      .replace(/\{nota\}/gi,noteTxt)
+      .trim();
+  }
+
+  return [
+    `📌 *${title}* (${pType} · ${modeLabel})`,
     `💲 *Precio final:* ${money(cmp.final)} MXN/mes${cmp.saved>0?` (antes ${money(cmp.base)}, ahorras ${money(cmp.saved)})`:""}`,
-    `⚡ *${mbInfo.label}:*${mbInfo.text}`,
-    p.channels>0?`📺 *Canales:* ${p.channels} canales`:null, p.simultaneous>0?`👥 *Recomendado:* ${peopleTxt}`:null,
-    cmp.lines.length?`🏷️ *Detalle:* ${cmp.lines.join(" \vert{} ")}`:null, pTxt?`⏳ *Vigencia:* ${pTxt}`:null,
-    featsTxt?`✅ *Beneficios:*\n${featsTxt}`:null, noteTxt?`ℹ️ ${noteTxt}`:null
+    `⚡ *${mbInfo.label}:* ${mbInfo.text}`,
+    p.channels>0?`📺 *Canales:* ${p.channels} canales`:null,
+    p.simultaneous>0?`👥 *Recomendado:* ${peopleTxt}`:null,
+    cmp.lines.length?`🏷️ *Detalle:* ${cmp.lines.join(" | ")}`:null,
+    pTxt?`⏳ *Vigencia:* ${pTxt}`:null,
+    featsTxt?`✅ *Beneficios:*\n${featsTxt}`:null,
+    noteTxt?`ℹ️ ${noteTxt}`:null
   ].filter(Boolean).join("\n");
 }
 
@@ -420,14 +480,16 @@ const card=p=>{
 
   return `<article class="card ${catCls}${p.popular?" pop":""}">
     ${p.popular?'<span class="badge">Más vendido</span>':""}
-    <div class="title-banner-wrap"><h2 class="title-banner">${esc(title)}</h2></div>${renderCategoryIcons(p)}
+    <div class="title-banner-wrap"><h2 class="title-banner">${esc(title)}</h2></div>
+    ${renderCategoryIcons(p)}
     <div class="type-wrap"><span class="type">${esc(pType)}</span>${bizMode?'<span class="type">Negocios +$50</span>':""}</div>
     <div class="mb-box">
       <div class="mb-label">${esc(mbInfo.label)}</div>
       <div class="mb-val">${esc(mbInfo.text)}</div>
     </div>
     <div class="price-box">
-      <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>${cmp.saved>0?`<div class="subprice">Precio sin descuento: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro: ${esc(money(cmp.saved))}/mes (${esc(cmp.lines.join(" · "))})</div>`:""}
+      <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>
+      ${cmp.saved>0?`<div class="subprice">Precio sin descuento: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro: ${esc(money(cmp.saved))}/mes (${esc(cmp.lines.join(" · "))})</div>`:""}
     </div>
     ${standaloneMob?`<div class="row" style="justify-content:center"><label class="cb"><input type="checkbox" data-act="notizzi"${notIzziClient?" checked":""}> No soy cliente izzi</label></div>`:""}
     <div class="meta-pills">
@@ -489,14 +551,16 @@ function detail(p){
 
   modal(`<div class="detail-body">
     ${p.popular?'<div class="badge" style="position:static;display:inline-block;margin-bottom:8px">Más vendido</div>':""}
-    <div class="title-banner-wrap"><h2 class="title-banner">${esc(title)}</h2></div>${renderCategoryIcons(p)}
+    <div class="title-banner-wrap"><h2 class="title-banner">${esc(title)}</h2></div>
+    ${renderCategoryIcons(p)}
     <div class="type-wrap" style="margin-top:6px"><span class="type">${esc(pType)}</span>${bizMode?'<span class="type">izzi Negocios (+$50)</span>':""}</div>
     <div class="mb-box" style="margin:12px 0">
       <div class="mb-label">${esc(mbInfo.label)}</div>
       <div class="mb-val">${esc(mbInfo.text)}</div>
     </div>
     <div class="price-box" style="margin:12px 0">
-      <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>${cmp.saved>0?`<div class="subprice">Precio sin descuento: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro actual: ${esc(money(cmp.saved))}/mes</div>`:""}
+      <div class="price">${esc(money(cmp.final))}<small> MXN/mes</small></div>
+      ${cmp.saved>0?`<div class="subprice">Precio sin descuento: <s>${esc(money(cmp.base))}</s></div><div class="savings">Ahorro actual: ${esc(money(cmp.saved))}/mes</div>`:""}
     </div>
     ${cmp.lines.length?`<div class="cmp-tag" style="display:block"><strong>Detalle de cálculo:</strong><br>• ${esc(cmp.lines.join("<br>• "))}</div>`:""}
     <div class="meta-pills" style="margin:12px 0">
@@ -546,4 +610,179 @@ function form(p){
     </div>
     <label class="cb"><input id="fhm" type="checkbox"${p.hasMobile?" checked":""}> Incluye línea móvil</label>
     <label>Beneficios (uno por línea — usa &lt;vix&gt; para ./vix.png)<textarea id="ff" rows="4">${esc(p.features.join("\n"))}</textarea></label>
-    <label>Nota para el cliente<input
+    <label>Nota para el cliente<input id="fo" value="${esc(p.note)}"></label>
+    <label>Formato prediseñado para «Copiar todo»<textarea id="fct" rows="3" placeholder="Ej. {nombre} ({mb}) a {precio_final}/mes">{esc(p.copyTemplate)}</textarea></label>
+    <label class="cb"><input id="fm" type="checkbox"${p.popular?" checked":""}> Marcar como más vendido</label>
+    <button class="btn" data-act="sv" data-id="${esc(p.id)}">Guardar</button>
+  </div>`);
+}
+
+function saveForm(id){
+  const name=$("#fn").value.trim();
+  if(!name){toast("Escribe un nombre");return}
+  const o=normalizePlan({
+    id:id||"p"+Date.now(),
+    name,
+    type:$("#ft").value.trim()||"Internet",
+    price:parseFloat($("#fp").value)||0,
+    mbSpec:$("#fmb").value.trim(),
+    mbWithMobile:$("#fmbm").value.trim(),
+    channels:parseInt($("#fch").value,10)||0,
+    simultaneous:parseInt($("#fsim").value,10)||0,
+    promoMonths:parseInt($("#fpm").value,10)||0,
+    promoDiscount:parseFloat($("#fpd").value)||0,
+    domiciliacion:$("#fdom").checked,
+    portabilidadDisc:parseFloat($("#fport").value)||0,
+    hasMobile:$("#fhm").checked,
+    features:$("#ff").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    note:$("#fo").value.trim(),
+    copyTemplate:$("#fct").value,
+    popular:$("#fm").checked
+  });
+  const i=S.plans.findIndex(p=>p.id===id);
+  if(i>=0)S.plans[i]=o;else S.plans.push(o);
+  save();closeM();render();toast("Guardado ✓");
+}
+
+function mobileManagerModal(){
+  const rows=(S.mobilePlans||[]).map(m=>`
+    <tr>
+      <td><b>${esc(m.name)}</b><br><span class="mut">${esc(m.dataSpec)}</span></td>
+      <td>${esc(money(m.price))}</td>
+      <td>-${esc(money(m.portDisc))}</td>
+      <td>${esc(m.tvBonusSpec||"—")}</td>
+      <td><button class="btn ghost danger sm" data-act="delmob" data-id="${esc(m.id)}">Quitar</button></td>
+    </tr>`).join("");
+  modal(`<h2>📱 Configurar Móvil para Armar Paquetes</h2>
+    <p class="mut" style="font-size:13px">Configura las opciones móviles disponibles en «Sumar móvil» para armar cualquier paquete automáticamente.</p>
+    <div class="f">
+      <div class="f-grid">
+        <label>Nombre plan móvil<input id="mn" placeholder="Ej. Móvil 15 GB"></label>
+        <label>Precio plan móvil (${esc(S.cur)})<input id="mp" type="number" min="0" step="any" placeholder="Ej. 299"></label>
+      </div>
+      <div class="f-grid">
+        <label>Descuento portabilidad (${esc(S.cur)})<input id="mport" type="number" min="0" step="any" placeholder="Ej. 60"></label>
+        <label>Datos / característica<input id="mspec" placeholder="Ej. 15 GB + redes ilimitadas"></label>
+      </div>
+      <label>MB adicionales permanentes al sumar a TV<input id="mtv" placeholder="Ej. 250 Mbps permanentes"></label>
+      <button class="btn" data-act="addmob">Agregar opción móvil</button>
+    </div>
+    <div class="scroll" style="margin-top:14px">
+      <table>
+        <tr><th>Plan móvil</th><th>Precio</th><th>Portabilidad</th><th>MB/Bono TV</th><th></th></tr>
+        ${rows||`<tr><td colspan="5" class="mut">Sin opciones móviles aún.</td></tr>`}
+      </table>
+    </div>`);
+}
+
+function requestEditAccess(){
+  if(edit){edit=false;render();toast("Edición bloqueada");return}
+  const entered=prompt("Ingresa el token de edición:");
+  if(entered===null)return;
+  if(entered.trim()===EDIT_TOKEN){
+    edit=true;render();toast("Modo edición activado ✓");
+  }else{
+    toast("Token incorrecto");
+  }
+}
+
+const fkey=f=>{const l=cleanPlatformsText(f).toLowerCase();if(/\bgb\b|^datos/.test(l))return"datos";return l.replace(/\([^)]*\)/g,"").replace(/durante\s+[\d,.]+\s+meses/g,"").replace(/[\d,.$]+/g,"").replace(/\s+/g," ").trim()};
+const fnum=f=>{if(/^datos ilimitados/i.test(f))return Infinity;const m=f.replace(/(\d),(\d)/g,"$1$2").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
+function diffs(L){const mp=L.map(a=>{const m=new Map();a.forEach(f=>{const k=fkey(f);if(k&&!m.has(k))m.set(k,f)});return m});
+return L.map((a,i)=>{const out=new Set(),others=mp.filter((_,j)=>j!==i);
+mp[i].forEach((f,k)=>{const has=others.filter(m=>m.has(k));
+if(has.length<others.length){out.add(f);return}
+if(!f.includes("$")){const n=fnum(f);if(n!==null&&has.some(m=>{const x=fnum(m.get(k));return x!==null&&n>x}))out.add(f)}});
+return out})}
+
+function compare(){
+  const ps=[...sel].map(get).filter(Boolean),D=diffs(ps.map(p=>p.features));
+  const r=(t,f)=>`<tr><th>${t}</th>${ps.map((p,i)=>`<td>${f(p,i)}</td>`).join("")}</tr>`;
+  modal(`<h2>Comparar planes</h2><div class="scroll"><table>
+    <tr><th></th>${ps.map(p=>`<th>${esc(getAssembledTitle(p))}</th>`).join("")}</tr>
+    ${r("Precio final",p=>"<b>"+esc(money(priceComparisonInfo(p).final))+"</b>/mes")}
+    ${r("Tipo",p=>esc(getAssembledType(p)))}
+    ${r("MB",p=>esc(getEffectiveMBInfo(p).text))}
+    ${r("Canales",p=>p.channels>0?p.channels+" canales":"—")}
+    ${r("Simultáneos",p=>p.simultaneous>0?p.simultaneous+" pers.":"—")}
+    ${r("Beneficios",(p,i)=>p.features.map(f=>D[i].has(f)?'<span class="hl">＋ '+renderPlatformsHTML(f)+"</span>":"• "+renderPlatformsHTML(f)).join("<br>"))}
+  </table></div>
+  <div class="row"><button class="btn ghost" data-act="cl">Limpiar selección</button></div>`);
+}
+
+function backup(){modal(`<h2>Respaldo</h2><p class="mut">Los cambios se guardan en este dispositivo. Copia este texto para guardarlo o pásalo a otro dispositivo pegándolo aquí.</p>
+<div class="f"><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea>
+<button class="btn" data-act="cp">Copiar</button><button class="btn ghost" data-act="im">Importar lo pegado</button>
+<button class="btn ghost danger" data-act="rs">${pend==="rs"?"¿Seguro? Toca otra vez":"Restaurar planes de ejemplo"}</button></div>`)}
+
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="cDom"){clientDom=t.checked;render()}
+  else if(t.id==="cPort"){clientPort=t.checked;render()}
+  else if(t.id==="cNotIzzi" || t.dataset.act==="notizzi"){notIzziClient=t.checked;render()}
+  else if(t.id==="cMob"){selectedMobId=t.value;render()}
+});
+
+document.addEventListener("click",e=>{
+if(e.target.id==="ov"){closeM();return}
+const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=id&&get(id);
+if(a!=="x"&&a!=="rs"&&pend){const w=pend;pend=null;if(w!=="rs")render()}
+if(a==="f"){filter=b.dataset.v;render()}
+else if(a==="biz"){bizMode=!bizMode;render();toast(bizMode?"Modo izzi Negocios (+$50) activo":"Modo estándar activo")}
+else if(a==="m")requestEditAccess();
+else if(a==="lock"){edit=false;render();toast("Edición bloqueada")}
+else if(a==="publish"){if(!edit){requestEditAccess();return}publishToSite()}
+else if(a==="mobcfg"){if(!edit){requestEditAccess();return}mobileManagerModal()}
+else if(a==="addmob"){
+  if(!edit){requestEditAccess();return}
+  const mn=$("#mn").value.trim();
+  if(!mn){toast("Escribe el nombre del plan móvil");return}
+  S.mobilePlans.push(normalizeMobile({
+    id:"m_"+Date.now(),
+    name:mn,
+    price:parseFloat($("#mp").value)||0,
+    portDisc:parseFloat($("#mport").value)||0,
+    dataSpec:$("#mspec").value.trim()||"Datos móviles",
+    tvBonusSpec:$("#mtv").value.trim()
+  }));
+  save();render();mobileManagerModal();toast("Opción móvil agregada ✓");
+}
+else if(a==="delmob"){
+  if(!edit){requestEditAccess();return}
+  S.mobilePlans=(S.mobilePlans||[]).filter(m=>m.id!==id);
+  if(selectedMobId===id)selectedMobId="";
+  save();render();mobileManagerModal();toast("Opción móvil quitada");
+}
+else if(a==="d"&&p)detail(p);
+else if(a==="copy"&&p)copyPlanText(p);
+else if(a==="s"){sel.has(id)?sel.delete(id):sel.add(id);if(sel.size>3){sel.delete(id);toast("Máximo 3 planes")}render()}
+else if(a==="cmp")compare();
+else if(a==="cl"){sel.clear();closeM();render()}
+else if(a==="c")closeM();
+else if(a==="n"){if(!edit){requestEditAccess();return}form()}
+else if(a==="e"&&p){if(!edit){requestEditAccess();return}form(p)}
+else if(a==="sv")saveForm(id);
+else if(a==="x"){if(!edit){requestEditAccess();return}if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render();toast("Plan eliminado")}else{pend=id;render()}}
+else if(a==="b")backup();
+else if(a==="cp"){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiado ✓"),()=>toast("Selecciona y copia manualmente"))}catch(x){toast("Selecciona y copia manualmente")}}
+else if(a==="im"){try{const d=JSON.parse($("#bk").value);if(!d||!Array.isArray(d.plans))throw 0;
+S={cur:typeof d.cur==="string"?d.cur:"$",plans:d.plans.map(normalizePlan),mobilePlans:Array.isArray(d.mobilePlans)?d.mobilePlans.map(normalizeMobile):defaultMobilePlans.map(normalizeMobile)};
+save();closeM();render();toast("Importado ✓")}catch(x){toast("El texto no es un respaldo válido")}}
+else if(a==="rs"){if(pend==="rs"){pend=null;S=JSON.parse(JSON.stringify(seed));S.plans=S.plans.map(normalizePlan);S.mobilePlans=S.mobilePlans.map(normalizeMobile);save();closeM();render();toast("Planes restaurados")}else{pend="rs";backup()}}
+});
+
+$("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();render()});
+render();
+
+let dp=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function showInst(t,btn){if(standalone)return;try{if(sessionStorage.getItem("inst-no")==="1")return}catch(e){}
+$("#insttx").textContent=t;$("#instbtn").hidden=!btn;$("#inst").hidden=false}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;showInst("Instala esta app para abrirla como cualquier otra y usarla sin internet.",true)});
+addEventListener("appinstalled",()=>{$("#inst").hidden=true;dp=null});
+$("#instbtn").addEventListener("click",async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").hidden=true});
+$("#instno").addEventListener("click",()=>{$("#inst").hidden=true;try{sessionStorage.setItem("inst-no","1")}catch(e){}});
+if(ios&&!standalone)showInst("Para instalarla: toca el botón Compartir y luego «Añadir a pantalla de inicio».",false);
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
