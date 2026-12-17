@@ -125,10 +125,16 @@ ul{margin:2px 0;padding-left:0;list-style:none}
 .tools input{width:70px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
 #cmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;padding:14px 22px;z-index:15}
 
+/* Botones pequeños flotantes abajo a la derecha */
+.fab-stack{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:25}
+.fab-btn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(16,19,27,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--tx);font-size:16px;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .14s ease,border-color .14s ease,background .14s ease}
+.fab-btn:hover{transform:translateY(-1px)}
+.fab-btn.on{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 6px 20px rgba(255,30,138,.45)}
+
 .grid-footer{margin-top:28px;text-align:center;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:15px}
 .grid-footer a{color:#18c8ff;font-weight:800;text-decoration:underline}
 
-#ov{position:fixed;inset:0;background:rgba(10,14,22,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#ov{position:fixed;inset:0;background:rgba(10,14,22,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
 #ov[hidden],[hidden]{display:none!important}
 .sheet{position:relative;background:var(--card);width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .x{position:absolute;top:12px;right:12px;border:0;background:var(--warn);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(255,77,90,.4)}
@@ -148,7 +154,7 @@ table{border-collapse:collapse;width:100%;min-width:420px}
 th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;font-size:14px}
 th{color:var(--mut);font-weight:600}
 .mut{color:var(--mut)}
-#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:30;font-size:14px;font-weight:600}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:40;font-size:14px;font-weight:600}
 
 .plat-img{height:20px;max-width:76px;object-fit:contain;vertical-align:middle;margin:0 3px;display:inline-block}
 .plat-fallback{font-weight:700;color:var(--tx)}
@@ -189,8 +195,6 @@ body[data-hide-ui="1"] #cmp{display:none!important}
 <header>
   <div class="brand"><img id="logo" alt="" hidden><h1 id="ttl">Planes izzi</h1></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <button class="btn ghost sm" id="hideuibtn" data-act="hideui">👁️ Ocultar interactivos</button>
-    <button class="btn ghost sm" id="bigbtn" data-act="big">🔍 Contenido grande</button>
     <button class="btn ghost" id="editbtn" data-act="m">🔒 Editar</button>
   </div>
 </header>
@@ -224,10 +228,15 @@ body[data-hide-ui="1"] #cmp{display:none!important}
   Revisa la grilla de canales <a id="channelsLink" href="https://www.izzi.mx/tv/" target="_blank" rel="noopener">aquí</a>
 </div>
 </main>
+<div class="fab-stack" aria-label="Controles flotantes de vista">
+  <button class="fab-btn" id="hideuibtn" data-act="hideui" title="Ocultar interactivos" aria-label="Ocultar interactivos">👁️</button>
+  <button class="fab-btn" id="bigbtn" data-act="big" title="Contenido grande" aria-label="Contenido grande">🔍</button>
+</div>
 <button class="btn" id="cmp" data-act="cmp" hidden></button>
 <div id="ov" hidden></div>
 <script>
 const KEY="planes-redes-v9";
+const CONFIG_JSON_FILE="./planes-izzi-actualizados.json";
 const EDIT_TOKEN="izzi2026";
 const BIZ_EXTRA=50;
 const DOMICILIA_DISC=50;
@@ -301,22 +310,39 @@ function normalizePlan(q){
   };
 }
 
+function normalizeConfigData(d){
+  if(!d||!Array.isArray(d.plans))return null;
+  return {
+    cur:typeof d.cur==="string"?d.cur:"$",
+    plans:d.plans.map(normalizePlan),
+    mobilePlans:Array.isArray(d.mobilePlans)&&d.mobilePlans.length
+      ?d.mobilePlans.map(normalizeMobile)
+      :defaultMobilePlans.map(normalizeMobile)
+  };
+}
+
 function load(){
   try{
     const r=localStorage.getItem(KEY);
     if(r){
-      const d=JSON.parse(r);
-      if(d&&Array.isArray(d.plans)){
-        d.plans=d.plans.map(normalizePlan);
-        d.mobilePlans=Array.isArray(d.mobilePlans)&&d.mobilePlans.length?d.mobilePlans.map(normalizeMobile):defaultMobilePlans.map(normalizeMobile);
-        return d;
-      }
+      const parsed=normalizeConfigData(JSON.parse(r));
+      if(parsed)return parsed;
     }
   }catch(e){}
   const s=JSON.parse(JSON.stringify(seed));
-  s.plans=s.plans.map(normalizePlan);
-  s.mobilePlans=s.mobilePlans.map(normalizeMobile);
-  return s;
+  return normalizeConfigData(s);
+}
+
+async function loadRepoConfig(){
+  try{
+    const res=await fetch(CONFIG_JSON_FILE,{cache:"no-store"});
+    if(!res.ok)return;
+    const parsed=normalizeConfigData(await res.json());
+    if(!parsed)return;
+    S=parsed;
+    save();
+    render();
+  }catch(e){}
 }
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}}
@@ -334,7 +360,7 @@ async function publishToSite(){
   const a=document.createElement("a");
   a.href=url;a.download="planes-izzi-actualizados.json";a.click();
   URL.revokeObjectURL(url);
-  toast("Cambios guardados y JSON descargado para publicar ✓");
+  toast("JSON descargado: súbelo junto a index.html en GitHub ✓");
 }
 
 function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2400)}
@@ -602,9 +628,11 @@ function render(){
   document.body.dataset.hideUi = hideInteractives ? "1" : "0";
   document.body.dataset.big = bigCards ? "1" : "0";
   $("#hideuibtn").classList.toggle("on", hideInteractives);
-  $("#hideuibtn").textContent = hideInteractives ? "👁️ Mostrar interactivos" : "👁️ Ocultar interactivos";
+  $("#hideuibtn").title = hideInteractives ? "Mostrar interactivos" : "Ocultar interactivos";
+  $("#hideuibtn").setAttribute("aria-label", $("#hideuibtn").title);
   $("#bigbtn").classList.toggle("on", bigCards);
-  $("#bigbtn").textContent = bigCards ? "🔍 Tamaño normal" : "🔍 Contenido grande";
+  $("#bigbtn").title = bigCards ? "Tamaño normal" : "Contenido grande";
+  $("#bigbtn").setAttribute("aria-label", $("#bigbtn").title);
 
   syncMobileSelect();
   const all=getAllPlans();
@@ -814,10 +842,11 @@ else if(a==="sv")saveForm(id);
 else if(a==="x"){if(!edit){requestEditAccess();return}if(pend===id){S.plans=S.plans.filter(q=>q.id!==id);pend=null;save();render()}else{pend=id;render()}}
 else if(a==="b")backup();
 else if(a==="cp"){$("#bk").select();navigator.clipboard?.writeText($("#bk").value).then(()=>toast("Copiado ✓"),()=>{})}
-else if(a==="im"){try{const d=JSON.parse($("#bk").value);S={cur:d.cur||"$",plans:d.plans.map(normalizePlan),mobilePlans:(d.mobilePlans||defaultMobilePlans).map(normalizeMobile)};save();closeM();render();toast("Importado ✓")}catch(x){toast("Respaldo no válido")}}
-else if(a==="rs"){if(pend==="rs"){pend=null;S=JSON.parse(JSON.stringify(seed));save();closeM();render()}else{pend="rs";backup()}}
+else if(a==="im"){try{const parsed=normalizeConfigData(JSON.parse($("#bk").value));if(!parsed)throw 0;S=parsed;save();closeM();render();toast("Importado ✓")}catch(x){toast("Respaldo no válido")}}
+else if(a==="rs"){if(pend==="rs"){pend=null;S=normalizeConfigData(JSON.parse(JSON.stringify(seed)));save();closeM();render()}else{pend="rs";backup()}}
 });
 
 $("#cur").addEventListener("input",e=>{S.cur=e.target.value;save();render()});
 render();
+loadRepoConfig();
 </script></body></html>
