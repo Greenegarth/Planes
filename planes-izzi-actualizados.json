@@ -1,5 +1,253 @@
 {
   "cur": "$",
+  "promoBanner": "",
+  "plans": [
+    {
+      "id": "p1798076946831",
+      "name": "izzi 100mb",
+      "type": "Internet",
+      "price": 480,
+      "mbSpec": "120mb x6 Meses",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 3,
+      "promoDiscount": 51,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 2,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 100,
+      "firstMonthKind": "promo",
+      "popular": false,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        }
+      ]
+    },
+    {
+      "id": "pmy0wr2wrrpqog",
+      "name": "izzi 120mb",
+      "type": "Internet",
+      "price": 540,
+      "mbSpec": "150mb x6 Meses",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 3,
+      "promoDiscount": 81,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 3,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "Internet recomendado para uso basico y 3 personas simultaneas! Se puede agregar una linea telefonica sin costo adicional",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 100,
+      "firstMonthKind": "promo",
+      "popular": false,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "hbomax",
+          "months": null,
+          "saving": null
+        }
+      ]
+    },
+    {
+      "id": "pmy0wtzetmgkc6",
+      "name": "izzi 150mb",
+      "type": "Internet",
+      "price": 640,
+      "mbSpec": "200mb x6 Meses",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 0,
+      "promoDiscount": 101,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 4,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "Internet recomendado para uso basico y 3 personas simultaneas! Se puede agregar una linea telefonica sin costo adicional",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 539,
+      "firstMonthKind": "none",
+      "popular": true,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "hbomax",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "appletvplus",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "disneyplus",
+          "months": null,
+          "saving": null
+        }
+      ]
+    },
+    {
+      "id": "pmy0wxio1xh4h8",
+      "name": "izzi 200mb",
+      "type": "Internet",
+      "price": 700,
+      "mbSpec": "300mb x6 Meses",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 0,
+      "promoDiscount": 101,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 4,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "Internet recomendado para uso basico y 3 personas simultaneas! Se puede agregar una linea telefonica sin costo adicional",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 599,
+      "firstMonthKind": "none",
+      "popular": false,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "hbomax",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "appletvplus",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "disneyplus",
+          "months": null,
+          "saving": null
+        }
+      ]
+    },
+    {
+      "id": "pmy0x0szfuriiw",
+      "name": "izzi 500mb",
+      "type": "Internet",
+      "price": 820,
+      "mbSpec": "600mb x6 Meses",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 0,
+      "promoDiscount": 101,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 4,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "Internet recomendado para uso basico y 3 personas simultaneas! Se puede agregar una linea telefonica sin costo adicional",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 599,
+      "firstMonthKind": "none",
+      "popular": false,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "hbomax",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "appletvplus",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "disneyplus",
+          "months": null,
+          "saving": null
+        }
+      ]
+    },
+    {
+      "id": "pmy0x3el19phoo",
+      "name": "izzi 1,000mb",
+      "type": "Internet",
+      "price": 1020,
+      "mbSpec": "",
+      "mbWithMobile": "",
+      "channels": 0,
+      "promoMonths": 0,
+      "promoDiscount": 101,
+      "domiciliacion": true,
+      "portabilidadDisc": 0,
+      "simultaneous": 4,
+      "hasMobile": false,
+      "shareData": false,
+      "features": [],
+      "note": "Internet recomendado para uso basico y 3 personas simultaneas! Se puede agregar una linea telefonica sin costo adicional",
+      "copyTemplate": "",
+      "promoTag": "",
+      "firstMonthAmount": 919,
+      "firstMonthKind": "none",
+      "popular": false,
+      "platforms": [
+        {
+          "key": "vix",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "hbomax",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "appletvplus",
+          "months": null,
+          "saving": null
+        },
+        {
+          "key": "disneyplus",
+          "months": null,
+          "saving": null
+        }
+      ]
+    }
+  ],
   "mobilePlans": [
     {
       "id": "m_5gb",
@@ -7,7 +255,8 @@
       "price": 240,
       "portDisc": 40,
       "dataSpec": "5 GB · Redes ilimitadas",
-      "tvBonusSpec": "150 Mbps + 5 GB móvil (permanentes)"
+      "tvBonusSpec": "150 Mbps + 5 GB móvil (permanentes)",
+      "shareData": false
     },
     {
       "id": "m_10gb",
@@ -15,7 +264,8 @@
       "price": 300,
       "portDisc": 50,
       "dataSpec": "10 GB · Redes ilimitadas",
-      "tvBonusSpec": "200 Mbps + 10 GB móvil (permanentes)"
+      "tvBonusSpec": "200 Mbps + 10 GB móvil (permanentes)",
+      "shareData": false
     },
     {
       "id": "m_ilim",
@@ -23,144 +273,106 @@
       "price": 600,
       "portDisc": 80,
       "dataSpec": "Datos ilimitados",
-      "tvBonusSpec": "300 Mbps + Datos ilimitados (permanentes)"
+      "tvBonusSpec": "300 Mbps + Datos ilimitados (permanentes)",
+      "shareData": true
     }
   ],
-  "plans": [
+  "platformCatalog": [
     {
-      "id": "i120",
-      "name": "izzi Internet 120",
-      "type": "Internet",
-      "price": 429,
-      "mbSpec": "120 Mbps",
-      "mbWithMobile": "120 Mbps",
-      "channels": 0,
-      "promoMonths": 3,
-      "promoDiscount": 0,
-      "domiciliacion": true,
-      "portabilidadDisc": 0,
-      "simultaneous": 3,
-      "hasMobile": false,
-      "features": [
-        "<vix> por tiempo limitado",
-        "Contrato a 12 meses"
-      ],
-      "note": "En puro Internet no aplica bono MB de TV ni descuento de chip de TV.",
-      "copyTemplate": "",
-      "popular": false
+      "key": "vix",
+      "name": "ViX",
+      "logo": "vix",
+      "months": "Hasta 31/01/27",
+      "saving": 149,
+      "devices": "4 Dispositivos simultaneos",
+      "catalog": "Catálogo ViX por tiempo limitado",
+      "ads": "Sin anuncios"
     },
     {
-      "id": "t120",
-      "name": "izzi TV + Internet 120",
-      "type": "Internet + TV",
-      "price": 579,
-      "mbSpec": "120 Mbps",
-      "mbWithMobile": "180 Mbps permanentes",
-      "channels": 100,
-      "promoMonths": 0,
-      "promoDiscount": 0,
-      "domiciliacion": true,
-      "portabilidadDisc": 0,
-      "simultaneous": 4,
-      "hasMobile": false,
-      "features": [
-        "100 canales de TV",
-        "<vix> por tiempo limitado",
-        "Hasta 3 extensiones de TV",
-        "Contrato a 12 meses"
-      ],
-      "note": "Al sumar plan móvil conserva descuento de TV y sube los MB permanentes.",
-      "copyTemplate": "",
-      "popular": true
+      "key": "hbomax",
+      "name": "HBO Max",
+      "logo": "hbo",
+      "months": "12 meses",
+      "saving": 179,
+      "devices": "2 Dispositivos simultaneos",
+      "catalog": "Catálogo completo de HBO Max",
+      "ads": "Con anuncios"
     },
     {
-      "id": "tv_solo",
-      "name": "izzi Solo TV",
-      "type": "Solo TV",
-      "price": 349,
-      "mbSpec": "Sin internet base",
-      "mbWithMobile": "100 Mbps permanentes al sumar móvil",
-      "channels": 150,
-      "promoMonths": 0,
-      "promoDiscount": 0,
-      "domiciliacion": true,
-      "portabilidadDisc": 0,
-      "simultaneous": 3,
-      "hasMobile": false,
-      "features": [
-        "150 canales de TV",
-        "<vix> por tiempo limitado",
-        "Contrato a 12 meses"
-      ],
-      "note": "Paquete de TV; al sumar móvil obtiene MB adicionales permanentes.",
-      "copyTemplate": "",
-      "popular": false
+      "key": "disneyplus",
+      "name": "Disney+",
+      "logo": "disney",
+      "months": "12 meses",
+      "saving": 159,
+      "devices": "2 Dispositivos simultaneos",
+      "catalog": "Catálogo completo Disney, Pixar, Marvel y Star",
+      "ads": "Con anuncios"
     },
     {
-      "id": "mob_solo_5",
-      "name": "izzi Móvil 5 GB",
-      "type": "Móvil",
-      "price": 240,
-      "mbSpec": "5 GB · Redes ilimitadas",
-      "mbWithMobile": "",
-      "channels": 0,
-      "promoMonths": 0,
-      "promoDiscount": 0,
-      "domiciliacion": false,
-      "portabilidadDisc": 21,
-      "simultaneous": 1,
-      "hasMobile": false,
-      "features": [
-        "5 GB para navegar",
-        "Llamadas, SMS y redes ilimitadas"
-      ],
-      "note": "Clientes izzi tienen 50% de descuento; si no eres cliente izzi aplica precio sin 50%.",
-      "copyTemplate": "{esc(p.copyTemplate)}",
-      "popular": false
+      "key": "appletvplus",
+      "name": "Apple TV+",
+      "logo": "apple",
+      "months": "12 meses",
+      "saving": 199,
+      "devices": "6 Dispositivos simultaneos",
+      "catalog": "Series y películas originales Apple",
+      "ads": "Sin anuncios"
     },
     {
-      "id": "mob_solo_10",
-      "name": "izzi Móvil 10 GB",
-      "type": "Móvil",
-      "price": 300,
-      "mbSpec": "10 GB · Redes ilimitadas",
-      "mbWithMobile": "",
-      "channels": 0,
-      "promoMonths": 0,
-      "promoDiscount": 0,
-      "domiciliacion": false,
-      "portabilidadDisc": 50,
-      "simultaneous": 1,
-      "hasMobile": true,
-      "features": [
-        "10 GB para navegar y compartir",
-        "Llamadas, SMS y redes ilimitadas"
-      ],
-      "note": "Clientes izzi tienen 50% de descuento; si no eres cliente izzi aplica precio sin 50%.",
-      "copyTemplate": "",
-      "popular": false
+      "key": "paramountplus",
+      "name": "Paramount+",
+      "logo": "paramount",
+      "months": "12 meses",
+      "saving": 149,
+      "devices": "2 dispositivos a la vez",
+      "catalog": "Catálogo completo Paramount+",
+      "ads": "Sin anuncios"
     },
     {
-      "id": "pnze9qm68lb",
-      "name": "Movil Ilimitado",
-      "type": "Internet",
-      "price": 600,
-      "mbSpec": "",
-      "mbWithMobile": "",
-      "channels": 0,
-      "promoMonths": 0,
-      "promoDiscount": 0,
-      "domiciliacion": true,
-      "portabilidadDisc": 0,
-      "simultaneous": 0,
-      "hasMobile": false,
-      "features": [
-        "Navegacion ilimitada",
-        "Llamadas y sms ilimitados"
-      ],
-      "note": "",
-      "copyTemplate": "{esc(p.copyTemplate)}",
-      "popular": false
+      "key": "skysports",
+      "name": "Sky Sports",
+      "logo": "skysports",
+      "months": "Permanente",
+      "saving": 299,
+      "devices": "En tu TV y app",
+      "catalog": "Deportes en vivo de Sky Sports",
+      "ads": "Con la señal en vivo"
+    }
+  ],
+  "firstMonthRules": {
+    "tvAmount": 350,
+    "tvMinMb": 120,
+    "promoAmount": 100,
+    "promoMbs": [
+      100,
+      120
+    ],
+    "promoActive": true
+  },
+  "faqs": [
+    {
+      "q": "¿Cómo contrato un paquete?",
+      "a": "Toca “Contratar” en el paquete que te guste y se abre WhatsApp con la información ya escrita; solo envía el mensaje y te ayudamos con el trámite."
+    },
+    {
+      "q": "¿Qué necesito para contratar?",
+      "a": "Normalmente te piden una identificación oficial y un comprobante de domicilio de donde se instalará el servicio. Confírmanos por WhatsApp y te decimos exactamente qué llevar según tu caso."
+    },
+    {
+      "q": "¿Cómo es la instalación?",
+      "a": "Al contratar se agenda la visita de instalación en tu domicilio. El tiempo depende de la disponibilidad en tu zona; por WhatsApp te confirmamos el día y la hora."
+    },
+    {
+      "q": "¿El contrato tiene plazo?",
+      "a": "Los paquetes de internet y TV de esta página son con contrato a 12 meses, como se indica en los beneficios de cada paquete."
+    },
+    {
+      "q": "¿Cómo puedo pagar?",
+      "a": "Si domicilias tu pago a tarjeta o cuenta, ahorras $50 al mes en los paquetes que lo indican. Activa “Domiciliación” en Armar paquete para ver tu precio ya con ese descuento."
+    },
+    {
+      "q": "¿Los precios y promos pueden cambiar?",
+      "a": "Las promos son por tiempo limitado y los precios pueden cambiar; el precio final de tu paquete te lo confirmamos por WhatsApp antes de contratar."
     }
   ]
 }
