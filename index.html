@@ -8854,6 +8854,76 @@ body[data-big]:not([data-edit="9"]) #list .card .plat-chip .plat-months{
 .plat-cat .plat-logo,.plat-row-edit .pre-head .plat-logo{height:34px!important;max-width:140px!important}
 .plat-cat .plat-fallback,.plat-row-edit .pre-head .plat-fallback{font-size:20px!important}
 
+
+/* ===== Corrección pedida por Lucy (2026-12-23 noche) =====
+   1) El nombre del paquete hasta arriba del contenedor: ya no
+      hay franja reservada encima del banner. El ícono de tipo
+      flota en la esquina superior izquierda, a caballo sobre el
+      borde (como el corazón de favorito a la derecha), sin
+      ocupar fila ni empujar el nombre.
+   2) Cápsulas compactas en altura: pastillas, Primer mes y
+      plataforma sin hueco interno; el alto sobrante se reparte
+      parejo entre secciones (space-between ya vigente). */
+body[data-big][data-edit] #list .card,
+body[data-big][data-edit] #list .card.pop,
+body[data-big][data-edit] #list .card:has(.type-2,.type-3){
+  padding-top:10px!important}
+body[data-big] #list .card .type-wrap{
+  top:-13px!important;left:10px!important;z-index:12!important}
+body[data-big] #list .card .type{padding:3px 7px!important}
+body[data-big] #list .card .type-img,
+body[data-big] #list .card .type-icon{height:19px!important;font-size:17px!important}
+/* Cápsulas sin altura desperdiciada */
+body[data-big]:not([data-edit="1"]) #list .card{row-gap:4px!important}
+body[data-big]:not([data-edit="1"]) #list .card .meta-pills{gap:6px!important}
+body[data-big]:not([data-edit="1"]) #list .card .pill{
+  padding-top:.42em!important;padding-bottom:.42em!important;line-height:1.15!important}
+body[data-big]:not([data-edit="1"]) #list .card .first-month{
+  padding-top:.45em!important;padding-bottom:.45em!important;margin-top:5px!important}
+body[data-big]:not([data-edit="1"]) #list .card ul{gap:5px!important}
+body[data-big]:not([data-edit="1"]) #list .card li.plat-li{
+  flex:0 0 auto!important;margin:0!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-row{
+  align-items:start!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-chip{
+  height:auto!important;align-self:start!important;flex:0 0 auto!important;
+  padding:6px 14px 5px!important;gap:1px!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-chip .plat-logo{
+  height:clamp(26px,4.6cqh,38px)!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-chip .plat-fallback{
+  font-size:clamp(18px,min(4cqh,8.5cqw),25px)!important;line-height:1.05!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-chip .plat-months{
+  line-height:1.1!important}
+@media (orientation:landscape) and (max-height:600px){
+  body[data-big][data-edit] #list .card,
+  body[data-big][data-edit] #list .card.pop{padding-top:8px!important}
+  body[data-big] #list .card .type-wrap{top:-11px!important}
+}
+
+/* Tarjeta angosta: ícono de tipo un paso más chico y la
+   insignia "Más vendido" corrida a la derecha, para que
+   ninguno tape al otro y el nombre siga hasta arriba. */
+@container (max-width:260px){
+  body[data-big] #list .card .type{padding:2px 5px!important;gap:2px!important}
+  body[data-big] #list .card .type-img,
+  body[data-big] #list .card .type-icon{height:15px!important;font-size:14px!important}
+  body[data-big] #list .card.pop .badge{
+    left:65%!important;font-size:8.2px!important;padding:2px 6px!important}
+}
+
+/* La cápsula de plataforma nunca se estira sobre los
+   beneficios: altura justa de su logo y su tiempo. */
+body[data-big]:not([data-edit="9"]) #list .card li.plat-li,
+body[data-big]:not([data-edit="9"]) #list .card .plat-row{
+  height:auto!important;min-height:0!important;align-content:start!important}
+body[data-big]:not([data-edit="9"]) #list .card .plat-chip{
+  height:fit-content!important;min-height:0!important;max-height:max-content!important}
+
+/* Sin caja alrededor de la lista de beneficios: la cápsula de
+   plataforma se ve compacta y los beneficios quedan fuera. */
+body[data-big]:not([data-edit="9"]) #list .card ul.feat-scroll{
+  border:0!important;background:transparent!important;box-shadow:none!important}
+
 </style></head>
 <body>
 <header>
@@ -9373,7 +9443,7 @@ function priceComparisonInfo(p){
       const lbl=p.promoMonths>0?`Promo (${dur})`:"Promo";
       discounts.push({label:lbl,amount:promo,duration:dur});
       lines.push(`${lbl}${p.promoMonths>0?"":" (precio permanente!)"}: -${money(promo)}`);
-      if(afterPromo!=null)lines.push(`A partir del ${p.promoMonths+1}º mes: ${money(afterPromo)}/mes (termina la promo de ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"})`);
+      if(afterPromo!=null)lines.push(`Después del ${p.promoMonths+1}º mes: ${money(afterPromo)}/mes (termina la promo de ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"})`);
     }
     return {base,final:fin,saved,discounts,lines,afterPromo,promoRemoved:false,mobBase:0,mobPort:0,mobName:""};
   }
@@ -9406,7 +9476,7 @@ function priceComparisonInfo(p){
     const lbl=p.promoMonths>0?`Promo (${dur})`:"Promo";
     discounts.push({label:lbl,amount:promo,duration:dur});
     lines.push(`${lbl}${p.promoMonths>0?"":" (precio permanente!)"}: -${money(promo)}`);
-    if(afterPromo!=null)lines.push(`A partir del ${p.promoMonths+1}º mes: ${money(afterPromo)}/mes (termina la promo de ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"})`);
+    if(afterPromo!=null)lines.push(`Después del ${p.promoMonths+1}º mes: ${money(afterPromo)}/mes (termina la promo de ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"})`);
   }
   if(dom>0){
     discounts.push({label:"Domiciliación",amount:dom,duration:"permanente"});
@@ -9430,14 +9500,17 @@ function priceComparisonInfo(p){
     mobName:(mob&&!isMobileType(p.type))?mob.name:""};
 }
 
-/* "A partir del 4º mes: $429/mes" en promos por tiempo; en precio
-   permanente (tiempo en 0) no sale nada: ya dice "Precio
-   permanente!" y ese precio se mantiene. */
+/* "Después del 4º mes: $429/mes" en promos por tiempo, como
+   acordó Lucy: el precio grande es el de promo y este es el
+   precio original al terminar. Sin línea sola de "Promo N
+   meses". En precio permanente (tiempo en 0) no sale nada: ya
+   dice "Precio permanente!" y ese precio se mantiene. */
 function afterPromoInfo(p,cmp){
-  if(!(p.promoMonths>0)||!(effectivePromoDiscount(p)>0)||!cmp||cmp.afterPromo==null)return null;
+  if(!(p.promoMonths>0)||!cmp||promoDiscountRemoved(p))return null;
   const month=p.promoMonths+1;
-  return {month,price:cmp.afterPromo,
-    text:`A partir del ${month}º mes: ${money(cmp.afterPromo)}/mes`};
+  const price=cmp.afterPromo!=null?cmp.afterPromo:cmp.final;
+  return {month,price,
+    text:`Después del ${month}º mes: ${money(price)}/mes`};
 }
 function afterPromoHTML(p,cmp){
   const a=afterPromoInfo(p,cmp);
@@ -9905,7 +9978,7 @@ function buildCopyText(p){
     `✅ *Beneficios:*\n${featsTxt}`,
     `💲 *Precio final:* ${finalDetail}`,
     ...firstMonthCopyLines(p,cmp),
-    ...(after?[`⏳ *A partir del ${after.month}º mes:* ${money(after.price)}/mes`]:[])
+    ...(after?[`⏳ *Después del ${after.month}º mes:* ${money(after.price)}/mes`]:[])
   ].join("\n");
 }
 
@@ -10221,8 +10294,8 @@ const card=p=>{
     <div class="price-box">
       ${showPermanentPrice(p)?'<div class="perm-price">Precio permanente!</div>':""}
       <div class="price">${esc(money(cmp.final))}<small>MXN/mes</small></div>
-      ${showPromoMonths(p)
-        ?`<div class="promo-after">Promo ${p.promoMonths} ${p.promoMonths===1?"mes":"meses"}${afterPromoInfo(p,cmp)?` · ${esc(afterPromoInfo(p,cmp).text)}`:""}</div>`
+      ${showPromoMonths(p)&&afterPromoInfo(p,cmp)
+        ?`<div class="promo-after">${esc(afterPromoInfo(p,cmp).text)}</div>`
         :""}
       ${firstMonthCardHTML(p,cmp)}
     </div>
