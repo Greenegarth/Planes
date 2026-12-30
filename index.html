@@ -2238,7 +2238,7 @@ body[data-big="1"] .value-badge,body[data-big="1"] .promo-tag{font-size:13px}
   body[data-big="1"]:not([data-edit="1"]) .grid .meta-pills{flex-wrap:nowrap}
   body[data-big="1"]:not([data-edit="1"]) .grid .pill{
     flex:1 1 0!important;font-size:12.5px!important;padding:.52em .15em!important;
-    letter-spacing:-.02em;overflow-wrap:anywhere}
+    letter-spacing:-.02em;overflow-wrap:break-word}
   body[data-big="1"]:not([data-edit="1"]) .grid .pill .ico{display:none!important}
 }
 /* PC con zoom: cromo compacto para dar alto a los 4 paquetes */
@@ -10842,7 +10842,7 @@ body[data-big]:not([data-edit="1"]) #list .card .plat-chip .plat-months{
     grid-row:5!important;grid-column:1/-1!important;
     padding-top:9px!important;scroll-padding-top:9px!important}
   body:not([data-edit="1"]) #tabs .icon-chip{
-    flex:1 1 auto!important;flex-direction:row!important;
+    flex:1 1 auto!important;flex-direction:row!important;justify-content:center!important;
     min-width:0!important;min-height:24px!important;
     padding:2px 6px!important;gap:4px!important;border-radius:99px!important;
     overflow:hidden!important}
@@ -11335,6 +11335,504 @@ body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .tool-fav{
   }
 }
 
+/* ===== 29-dic v11: precio predominante en el otro teléfono,
+   cápsulas y botones mucho más compactos, respuesta rápida y
+   sin botón de ocultar/mostrar =====
+   En el otro teléfono los precios se seguían viendo diminutos
+   (video de Lucy): ese navegador reporta un ancho CSS grande
+   (como de tableta/PC) y no respeta la normalización del
+   <head>, así que las reglas de celular (vertical hasta 700px,
+   horizontal hasta 600px de alto) nunca le aplicaban y caía en
+   el diseño de PC, con el precio con tope chico dentro de
+   tarjetas enormes y cápsulas/botones inflados. Ahora el
+   celular se reconoce por la PROPORCIÓN de la pantalla
+   (vertical alargada u horizontal alargada, con dedo), no por
+   los píxeles CSS que reporte: el precio crece con el ancho de
+   su tarjeta sin tope chico y predomina igual en cualquier
+   teléfono, y cápsulas, Primer mes, Comparar y
+   Detalle/Contratar quedan compactos. En el celular de Lucy el
+   precio crece otro paso y lo demás se compacta; PC, tableta y
+   edición sin cambios. Las plataformas quedan como estaban
+   (misma fórmula, solo sube el tope para el teléfono grande).
+   El botón "ocultar/mostrar botones" ya no existe: en pantalla
+   completa Detalle, Contratar ahora, Comparar y el corazón se
+   ocultan solos (data-hide-ui sigue a data-fs desde JS) y al
+   salir regresan.
+   Rendimiento: fuera el desenfoque (backdrop-filter) de las
+   burbujas fijas y del recuadro, que repintaba la pantalla en
+   cada cuadro del scroll; las estrellitas del Más vendido
+   quedan fijas (el resplandor ya era fijo); la barrita de
+   scroll se mueve con transform y sin medir el layout en cada
+   cuadro (JS); y tocar un botón ya no espera el doble toque. */
+.fab-btn,.fs-exit-btn,.fs-arm-btn,#ov,.ch-top{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fab-btn{background:rgba(13,16,24,.9)!important}
+.fab-btn.on{background:rgba(255,30,138,.92)!important}
+.fs-exit-btn{background:rgba(13,16,24,.9)!important}
+.pop-stars i{animation:none!important}
+.scroll-bar .scroll-thumb{height:100%!important;transform:scaleY(0);
+  transform-origin:50% 0;transition:none!important}
+button,a,.chip,.fab-btn,.tool-btn,.plat-chip,.home-btn{
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* --- Celular vertical (proporción alargada, cualquier ancho) --- */
+@media (orientation:portrait) and (max-width:700px),
+       (orientation:portrait) and (max-aspect-ratio:3/5) and (pointer:coarse),
+       (orientation:portrait) and (max-aspect-ratio:3/5) and (hover:none){
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner{
+    font-size:clamp(17px,10.5cqw,32px)!important;padding:.38em .5em!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner.title-long{
+    font-size:clamp(16px,9.5cqw,29px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner.title-xlong{
+    font-size:clamp(15px,8.6cqw,26px)!important}
+  /* El precio manda: crece con el ancho de su tarjeta */
+  body[data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(50px,34cqw,124px)!important}
+  body[data-big="0"]:not([data-edit="1"]) #list#list:is([data-count="1"],[data-count="2"],[data-count="3"]) .card.card .price-main,
+  body[data-big="0"]:not([data-edit="1"]) #list#list:is([data-count="1"],[data-count="2"],[data-count="3"]) .card.card .price-main .price{
+    font-size:clamp(60px,29cqw,132px)!important}
+  body[data-hide-ui="1"][data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-hide-ui="1"][data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(54px,36cqw,132px)!important}
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(68px,28cqw,152px)!important}
+  body[data-hide-ui="1"][data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-hide-ui="1"][data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(72px,30cqw,162px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .mxn{
+    font-size:clamp(11px,4.4cqw,16px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .promo-after,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .comp-card-note,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .orig-price,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .savings{
+    font-size:clamp(12.5px,4.9cqw,17.5px)!important;line-height:1.16!important}
+  /* Cápsulas y botones compactos */
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .first-month{
+    font-size:clamp(12.5px,4.7cqw,17px)!important;padding:.34em .78em!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .meta-pills{gap:5px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill{
+    font-size:clamp(11.5px,4.5cqw,16px)!important;line-height:1.1!important;
+    min-height:0!important;padding:.3em .3em!important;gap:4px!important}
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .pill{
+    font-size:clamp(13px,4.2cqw,19px)!important;padding:.32em .4em!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp{
+    min-height:clamp(26px,8.5cqw,34px)!important;
+    font-size:clamp(12px,4.5cqw,15px)!important;
+    width:auto!important;max-width:82%!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn{
+    min-height:clamp(36px,11cqw,46px)!important;
+    font-size:clamp(12.5px,4.9cqw,16.5px)!important;
+    padding:.3em .25em!important;line-height:1.08!important}
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .actions-main .btn{
+    min-height:clamp(42px,10.5cqw,54px)!important;
+    font-size:clamp(14.5px,4.4cqw,19px)!important}
+  /* Cromo compacto también en el teléfono de ancho grande */
+  body:not([data-edit="1"]) header .btn,
+  body:not([data-edit="1"]) header .home-capsule,
+  body:not([data-edit="1"]) header .biz-capsule{
+    min-height:30px!important;padding:3px 10px!important}
+  body:not([data-edit="1"]) .promo-banner{
+    min-height:24px!important;padding:2px 8px!important;
+    font-size:clamp(11px,3vw,13.5px)!important}
+  body:not([data-edit="1"]) #tabs .icon-chip{
+    min-height:40px!important;padding:3px 2px!important}
+  body:not([data-edit="1"]) #tabs .tab-label{
+    font-size:clamp(8.8px,2.2vw,12px)!important}
+  body[data-big]:not([data-edit="1"]) main .client-bar{
+    justify-self:center!important;width:fit-content!important;max-width:100%!important}
+  body[data-big]:not([data-edit="1"]) main .client-bar summary{
+    min-height:26px!important;padding:3px 16px!important;font-size:13px!important;
+    white-space:nowrap!important;justify-content:center!important}
+  body:not([data-edit="1"]) .fab-stack{
+    left:calc(10px + env(safe-area-inset-left,0px))!important;
+    right:calc(10px + env(safe-area-inset-right,0px))!important;
+    bottom:calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+    flex-direction:row!important;justify-content:space-between!important;gap:8px!important}
+  body:not([data-edit="1"]) .fab-btn{
+    min-height:32px!important;padding:5px 13px!important;font-size:12.5px!important}
+  body:not([data-edit="1"]) .grid-footer{display:none!important}
+}
+
+/* --- Celular horizontal (proporción alargada, cualquier alto) --- */
+@media (orientation:landscape) and (max-height:600px),
+       (orientation:landscape) and (min-aspect-ratio:7/4) and (pointer:coarse),
+       (orientation:landscape) and (min-aspect-ratio:7/4) and (hover:none){
+  body:not([data-edit="1"]) header{
+    padding:calc(3px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 3px calc(10px + env(safe-area-inset-left,0px))!important;
+    flex-wrap:nowrap!important;gap:8px!important}
+  body:not([data-edit="1"]) header #ttl,
+  body:not([data-edit="1"]) header #homeBtn span,
+  body:not([data-edit="1"]) header .fs-lbl{display:none!important}
+  body:not([data-edit="1"]) header .btn,
+  body:not([data-edit="1"]) header .home-capsule,
+  body:not([data-edit="1"]) header .biz-capsule{
+    min-height:26px!important;padding:2px 10px!important;font-size:12.5px!important}
+  body:not([data-edit="1"]) .promo-banner{
+    min-height:20px!important;padding:1px 10px!important;margin:0 0 2px!important;
+    font-size:11.5px!important}
+  body[data-big]:not([data-edit="1"]) main{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto auto minmax(0,1fr)!important;
+    column-gap:0!important;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))!important}
+  body[data-fs="1"][data-big]:not([data-edit="1"]) main{
+    padding-top:46px!important;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))!important}
+  body[data-big]:not([data-edit="1"]) main .promo-banner{
+    grid-row:1!important;grid-column:1/-1!important}
+  body[data-big]:not([data-edit="1"]) main #tabs{
+    grid-row:2!important;grid-column:1/-1!important;
+    display:flex!important;flex-wrap:nowrap!important;gap:5px!important;
+    width:100%!important;overflow:visible!important;padding:0!important}
+  body[data-big]:not([data-edit="1"]) main .client-bar{
+    grid-row:3!important;grid-column:1/-1!important;
+    justify-self:center!important;width:fit-content!important;
+    max-width:100%!important;margin:3px 0 0!important}
+  body[data-big]:not([data-edit="1"]) main .view-bar{
+    grid-row:4!important;grid-column:1/-1!important}
+  body[data-big]:not([data-edit="1"]) main #list{
+    grid-row:5!important;grid-column:1/-1!important;
+    padding-top:10px!important;scroll-padding-top:10px!important}
+  body:not([data-edit="1"]) #tabs .icon-chip{
+    flex:1 1 auto!important;flex-direction:row!important;
+    min-width:0!important;min-height:24px!important;
+    padding:2px 6px!important;gap:4px!important;border-radius:99px!important;
+    overflow:hidden!important}
+  body:not([data-edit="1"]) #tabs .tab-label{
+    font-size:clamp(10px,1.5vw,14px)!important;line-height:1!important;
+    white-space:nowrap!important;max-width:100%!important}
+  body:not([data-edit="1"]) #tabs .tab-icons{
+    display:inline-flex!important;align-items:center!important;gap:2px!important}
+  body:not([data-edit="1"]) #tabs .icon-chip .tab-img{
+    height:13px!important;max-width:16px!important}
+  body:not([data-edit="1"]) #tabs .icon-chip .type-emoji{
+    font-size:13px!important;line-height:1!important}
+  body:not([data-edit="1"]) #tabs .icon-chip .tab-plus{
+    font-size:10px!important;line-height:1!important}
+  body:not([data-edit="1"]) .client-bar summary{
+    min-height:22px!important;padding:1px 16px!important;
+    font-size:12.5px!important;white-space:nowrap!important;
+    justify-content:center!important}
+  body:not([data-edit="1"]) .client-bar .client-opts{
+    left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+    width:min(92vw,560px)!important}
+  body:not([data-edit="1"]) .fab-stack{
+    position:fixed!important;z-index:29!important;
+    left:calc(10px + env(safe-area-inset-left,0px))!important;
+    right:calc(10px + env(safe-area-inset-right,0px))!important;
+    bottom:calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+    flex-direction:row!important;justify-content:space-between!important;gap:8px!important}
+  body:not([data-edit="1"]) .fab-btn{
+    min-height:30px!important;padding:4px 13px!important;font-size:12.5px!important}
+  body:not([data-edit="1"]) .grid-footer{display:none!important}
+
+  /* Dos paquetes anchos lado a lado (con lupa: uno) */
+  body[data-big="0"]:not([data-edit="1"]) #list#list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:100%!important;gap:12px!important}
+  body[data-big="1"]:not([data-edit="1"]) #list#list,
+  body[data-big="0"]:not([data-edit="1"]) #list#list[data-count="1"]{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:100%!important;gap:12px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card{
+    position:relative!important;display:flex!important;flex-direction:column!important;
+    justify-content:flex-start!important;align-items:stretch!important;
+    height:100%!important;min-height:0!important;overflow:visible!important;
+    gap:clamp(1px,.6cqh,3px)!important;
+    padding:clamp(5px,2cqh,8px) 12px clamp(5px,1.8cqh,7px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .badge{
+    position:absolute!important;top:-11px!important;left:50%!important;
+    transform:translateX(-50%)!important;z-index:6!important;white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner-wrap{
+    order:1!important;width:calc(100% - 72px)!important;margin:0 auto!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner{
+    font-size:clamp(14px,7cqh,34px)!important;padding:.26em .5em!important;
+    line-height:1.08!important;min-height:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner.title-long{
+    font-size:clamp(13.5px,6.5cqh,31px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .title-banner.title-xlong{
+    font-size:clamp(13px,6cqh,28px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .type-wrap{
+    position:absolute!important;top:7px!important;left:8px!important;z-index:6!important;
+    display:flex!important;margin:0!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .type{
+    padding:4px 9px!important;border-radius:99px!important;gap:3px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .type-lbl{display:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .type-img,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .type-icon{
+    height:clamp(15px,6.4cqh,26px)!important;max-width:32px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .card-tools{display:contents!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-fav{
+    position:absolute!important;top:6px!important;right:8px!important;z-index:6!important;
+    width:34px!important;height:34px!important;min-height:34px!important;
+    padding:0!important;border-radius:50%!important;transform:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-fav span:not(.tool-heart){
+    display:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .badge-wrap{
+    order:2!important;display:flex!important;justify-content:center!important;margin:0!important}
+
+  /* Precio predominante a la izquierda, Primer mes a su derecha */
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-box{
+    order:3!important;display:grid!important;
+    grid-template-columns:auto minmax(0,1fr)!important;
+    column-gap:14px!important;row-gap:1px!important;align-items:center!important;
+    padding:0 2px!important;margin:clamp(1px,.8cqh,4px) 0 0!important;text-align:left!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main{
+    grid-column:1!important;grid-row:1!important;
+    display:grid!important;grid-template-columns:auto auto!important;
+    align-items:baseline!important;column-gap:.16em!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .perm-price{
+    grid-column:1/-1!important;grid-row:1!important;white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    grid-column:1!important;grid-row:2!important;white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .mxn{
+    grid-column:2!important;grid-row:2!important;align-self:center!important;
+    text-align:left!important;font-size:clamp(11px,4.4cqh,17px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(40px,min(17.5cqw,28cqh),124px)!important}
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(44px,min(19cqw,30cqh),132px)!important}
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main,
+  body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+    font-size:clamp(48px,min(14.5cqw,30cqh),140px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .first-month{
+    grid-column:2!important;grid-row:1!important;justify-self:start!important;
+    display:inline-flex!important;align-items:center!important;gap:.7em!important;
+    width:auto!important;max-width:100%!important;margin:0!important;
+    font-size:clamp(12px,5.4cqh,20px)!important;
+    padding:.42em .8em!important;border-radius:14px!important;white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .promo-after,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .comp-card-note,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .orig-price,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .savings{
+    grid-column:1/-1!important;
+    font-size:clamp(11.5px,5cqh,18px)!important;line-height:1.14!important}
+
+  /* Cápsulas compactas en una fila */
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .meta-pills{
+    order:4!important;display:flex!important;flex-wrap:nowrap!important;
+    gap:6px!important;margin:clamp(1px,.8cqh,4px) 0 0!important;width:100%!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill{
+    flex:1 1 0!important;min-width:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-height:clamp(20px,7.4cqh,30px)!important;
+    font-size:clamp(10.5px,3.2cqw,15px)!important;line-height:1.1!important;
+    gap:3px!important;padding:.22em .3em!important;border-radius:10px!important;
+    text-align:center!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill[data-kind="speed"]{order:1!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill[data-kind="channels"]{order:2!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill[data-kind="people"]{order:3!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill .sub-lbl,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill .pill-short{display:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .pill .pill-full{display:inline!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .meta-pills[data-count="4"] .pill .ico,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .meta-pills[data-count="5"] .pill .ico{
+    display:none!important}
+
+  /* Plataformas como estaban: misma fórmula, tope más alto */
+  body[data-big]:not([data-edit="1"]) #list#list .card.card ul{
+    order:5!important;flex:1 1 auto!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important;
+    max-height:none!important;list-style:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card ul li{
+    margin:0!important;padding:0!important;
+    font-size:clamp(10.5px,4.6cqh,16px)!important;line-height:1.18!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card ul li::before{display:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card ul li:not(.plat-li){
+    text-align:center!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:8px!important;width:100%!important;max-width:920px!important;margin:0 auto!important;
+    align-items:start!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-1{
+    grid-template-columns:minmax(0,1fr)!important;max-width:360px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-2{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:560px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-3{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:720px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-4{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:840px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-chip{
+    width:100%!important;min-width:0!important;max-width:none!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:flex-start!important;padding:2px 4px!important;gap:2px!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row .plat-chip .plat-logo{
+    width:100%!important;height:clamp(24px,15.5cqh,88px)!important;
+    max-height:none!important;max-width:100%!important;object-fit:contain!important;display:block!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-1 .plat-chip .plat-logo{
+    height:clamp(34px,23cqh,124px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-2 .plat-chip .plat-logo{
+    height:clamp(32px,21cqh,112px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-3 .plat-chip .plat-logo{
+    height:clamp(28px,19cqh,100px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-4 .plat-chip .plat-logo{
+    height:clamp(26px,17cqh,92px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row .plat-chip .plat-fallback{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-height:clamp(24px,15.5cqh,88px)!important;
+    font-size:clamp(14px,min(7.4cqh,4.8cqw),30px)!important;line-height:1.08!important;
+    white-space:normal!important;text-align:center!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-1 .plat-chip .plat-fallback{
+    min-height:clamp(34px,23cqh,124px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-2 .plat-chip .plat-fallback{
+    min-height:clamp(32px,21cqh,112px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-3 .plat-chip .plat-fallback{
+    min-height:clamp(28px,19cqh,100px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-4 .plat-chip .plat-fallback{
+    min-height:clamp(26px,17cqh,92px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-row .plat-chip .plat-logo,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-row .plat-chip .plat-fallback{
+    height:clamp(22px,13.5cqh,72px)!important;
+    min-height:clamp(22px,13.5cqh,72px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-count-1 .plat-chip .plat-logo,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-count-1 .plat-chip .plat-fallback,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-count-2 .plat-chip .plat-logo,
+  body[data-big]:not([data-edit="1"]) #list#list .card.card:has(ul li:not(.plat-li)) .plat-row.plat-count-2 .plat-chip .plat-fallback{
+    height:clamp(26px,16.5cqh,88px)!important;
+    min-height:clamp(26px,16.5cqh,88px)!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row .plat-chip .plat-months{
+    font-size:clamp(9px,min(4cqh,2.4cqw),14px)!important;line-height:1.12!important;
+    white-space:nowrap!important;text-align:center!important;max-width:100%!important}
+  /* En pantalla completa (sin botones) el logo aprovecha el alto */
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row .plat-chip .plat-logo,
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-row .plat-chip .plat-fallback{
+    height:clamp(28px,19cqh,104px)!important;
+    min-height:clamp(28px,19cqh,104px)!important}
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-1 .plat-chip .plat-logo,
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-1 .plat-chip .plat-fallback{
+    height:clamp(40px,27cqh,140px)!important;
+    min-height:clamp(40px,27cqh,140px)!important}
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-2 .plat-chip .plat-logo,
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-2 .plat-chip .plat-fallback{
+    height:clamp(36px,25cqh,128px)!important;
+    min-height:clamp(36px,25cqh,128px)!important}
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-3 .plat-chip .plat-logo,
+  body[data-hide-ui="1"][data-big]:not([data-edit="1"]) #list#list .card.card .plat-row.plat-count-3 .plat-chip .plat-fallback{
+    height:clamp(32px,22.5cqh,116px)!important;
+    min-height:clamp(32px,22.5cqh,116px)!important}
+
+  /* Abajo: Comparar a la izquierda, Detalle y Contratar a la derecha,
+     compactos; en pantalla completa se ocultan solos (regla v6) */
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp{
+    position:absolute!important;left:12px!important;
+    bottom:clamp(6px,2.4cqh,9px)!important;z-index:6!important;
+    display:inline-flex!important;align-items:center!important;gap:6px!important;
+    width:auto!important;max-width:34%!important;flex-wrap:nowrap!important;
+    min-height:clamp(26px,9cqh,36px)!important;
+    padding:3px 11px!important;border-radius:11px!important;
+    font-size:clamp(11.5px,3.4cqw,15.5px)!important;white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp .tool-ico{
+    display:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp input{
+    position:static!important;transform:none!important;
+    width:16px!important;height:16px!important;flex:0 0 auto!important;margin:0!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main{
+    order:6!important;display:flex!important;flex-wrap:nowrap!important;
+    justify-content:flex-end!important;align-items:stretch!important;
+    gap:8px!important;width:100%!important;margin-top:auto!important;padding:0!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn{
+    flex:0 1 auto!important;min-width:0!important;
+    min-height:clamp(26px,9cqh,36px)!important;
+    padding:3px 11px!important;border-radius:11px!important;
+    font-size:clamp(11.5px,3.4cqw,15.5px)!important;line-height:1.1!important;
+    white-space:nowrap!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn::after{
+    content:none!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn-detail{
+    flex-basis:21%!important}
+  body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn-hire{
+    flex-basis:38%!important}
+}
+
+/* Pantalla completa: Detalle, Contratar ahora, Comparar y el
+   corazón se ocultan solos en cualquier orientación; al salir
+   regresan (data-hide-ui sigue a data-fs desde JS) */
+body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .actions-main,
+body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .tool-cmp,
+body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .tool-fav{
+  display:none!important}
+
+/* Navegador sin unidades de contenedor: mismo criterio por
+   ancho/alto de pantalla, para que el precio predomine también ahí */
+@supports not (width:1cqw){
+  @media (orientation:portrait) and (max-width:700px),
+         (orientation:portrait) and (max-aspect-ratio:3/5) and (pointer:coarse),
+         (orientation:portrait) and (max-aspect-ratio:3/5) and (hover:none){
+    body[data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main,
+    body[data-big="0"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+      font-size:clamp(46px,13.5vw,104px)!important}
+    body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main,
+    body[data-big="1"]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+      font-size:clamp(64px,23vw,132px)!important}
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .pill{
+      font-size:clamp(11.5px,3.4vw,15.5px)!important;padding:.3em .3em!important}
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn{
+      min-height:38px!important;font-size:clamp(12.5px,3.7vw,16px)!important}
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp{
+      min-height:28px!important;font-size:clamp(12px,3.4vw,15px)!important}
+  }
+  @media (orientation:landscape) and (max-height:600px),
+         (orientation:landscape) and (min-aspect-ratio:7/4) and (pointer:coarse),
+         (orientation:landscape) and (min-aspect-ratio:7/4) and (hover:none){
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main,
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .price-main .price{
+      font-size:clamp(38px,min(7.4vw,16vh),104px)!important}
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .pill{
+      font-size:clamp(10.5px,1.6vw,14px)!important;min-height:24px!important}
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .actions-main .btn,
+    body[data-big]:not([data-edit="1"]) #list#list .card.card .tool-cmp{
+      min-height:28px!important;font-size:clamp(11.5px,1.7vw,15px)!important}
+  }
+}
+
+
+/* ===== Formas de pago (v12): como canales, toque = descripción breve ===== */
+#paymentsView{background:var(--bg);color:var(--tx);min-height:100dvh;touch-action:pan-x pan-y pinch-zoom}
+#paymentsView .ch-head{padding-left:16px;padding-right:16px}
+body[data-fs="1"] #paymentsView{padding-top:calc(44px + env(safe-area-inset-top,0px))!important}
+.pay-warn{margin:12px 0 2px;background:rgba(255,77,90,.14);border:1.5px solid var(--warn);
+  color:#ffd7db;border-radius:14px;padding:11px 14px;font-size:15px;font-weight:800;line-height:1.35;text-align:center}
+.pay-warn b{color:#fff}
+.pay-tile{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.pay-brand{color:var(--brand,#111);font-weight:950;font-size:19px;line-height:1.08;letter-spacing:-.02em;
+  min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px;overflow-wrap:anywhere}
+.pay-tile figcaption{font-size:11px;color:#666;font-weight:700;margin:0}
+.pay-desc{display:none;color:#222;font-size:15.5px;line-height:1.4;font-weight:650;margin:8px 2px 2px;text-align:center}
+.pay-act{display:none;margin-top:10px;background:#18c8ff;color:#08131a;text-decoration:none;font-weight:950;
+  border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.15}
+.pay-act.wa{background:#16a34a;color:#fff}
+.pay-act.call{background:#ff1e8a;color:#fff}
+.pay-tile.expanded{min-height:0}
+.pay-tile.expanded .pay-brand{font-size:30px;min-height:0}
+.pay-tile.expanded figcaption{font-size:12.5px}
+.pay-tile.expanded .pay-desc{display:block}
+.pay-tile.expanded .pay-act{display:inline-block}
+.pay-tile.izzi-store{box-shadow:inset 0 0 0 3px #e5007e}
+.home-pay-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;
+  padding:13px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:900;font-size:17px}
+.home-pay-btn:active{transform:scale(.985)}
+@media(orientation:portrait) and (max-width:700px){
+  /* Inicio vertical: reservar el alto del acceso a Formas de pago,
+     que no se encime sobre el botón Todos */
+  .home-grid{grid-auto-rows:minmax(56px,1fr)}
+  .home-btn{min-height:56px;padding-top:6px;padding-bottom:6px}
+  .home-ico{width:min(clamp(56px,15vw,66px),10dvh);height:min(clamp(56px,15vw,66px),10dvh)}
+}
+@media(max-width:640px){
+  .pay-tile{min-height:92px;padding:9px 4px 8px}
+  .pay-brand{font-size:14.5px;min-height:40px;letter-spacing:-.03em}
+  .pay-tile.expanded .pay-brand{font-size:26px}
+  .pay-desc{font-size:14.5px}
+  .home-pay-btn{font-size:15.5px;padding:11px 14px;margin-top:10px}
+}
+
 </style></head>
 <body>
 <header>
@@ -11356,6 +11854,7 @@ body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .tool-fav{
       <span class="home-chev" aria-hidden="true">›</span>
     </button>
     <div class="home-grid" id="homeGrid"></div>
+    <a class="home-pay-btn" href="#pagos">💳 Formas de pago <span aria-hidden="true">›</span></a>
   </div>
 </section>
 <main>
@@ -11447,10 +11946,23 @@ body[data-hide-ui="1"]:not([data-edit="1"]) #list#list .card.card .tool-fav{
   <div class="ch-wrap ch-foot">Canales de izzi tv · 21 de diciembre de 2026<br>La cifra de cada paquete es la comercial de izzi; su parrilla agrupa señales y variantes bajo un mismo logo. Parrilla de referencia, sujeta a cambios de izzi.</div>
 </section>
 
+
+<section id="paymentsView" hidden aria-label="Formas de pago izzi">
+  <div class="ch-wrap ch-head">
+    <h2>💳 Formas de pago</h2>
+    <p>Toca una opción y te digo cómo pagar. Lleva siempre tu <b>recibo o número de cuenta</b>.</p>
+    <div class="pay-warn">⚠️ Ojo: en los <b>módulos izzi no se puede realizar el pago</b>. Solo en <b>tiendas izzi oficiales</b> — pregúntame por WhatsApp cuál te queda cerca.</div>
+  </div>
+  <div class="ch-top"><div class="ch-wrap"><div class="ch-bar">
+    <button class="ch-back" id="payBack" type="button">← Volver a los planes</button>
+  </div></div></div>
+  <div class="ch-wrap"><section class="ch-cat"><h3>1. Canales oficiales de izzi</h3><div class="ch-grid"><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="izzi app, ver cómo pagar"><div class="pay-brand" style="--brand:#e5007e">izzi app</div><figcaption>En tu celular</figcaption><p class="pay-desc">¡Paga en la app izzi! Entra a tu cuenta, toca <b>Pagar ahora</b> y paga con tarjeta Visa, Mastercard o American Express. Se refleja de inmediato.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="izzi.mx, ver cómo pagar"><div class="pay-brand" style="--brand:#00a9ce">izzi.mx</div><figcaption>Portal web</figcaption><p class="pay-desc">¡Paga en izzi.mx! Inicia sesión, toca <b>Pagar ahora</b> y paga con tarjeta de crédito o débito.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Domiciliación, ver cómo pagar"><div class="pay-brand" style="--brand:#ff7a00">Domiciliación</div><figcaption>Cargo automático</figcaption><p class="pay-desc">¡Domicilia y olvídate! Se cobra solo cada mes a tu tarjeta y ahorras <b>$50</b>. Pregúntame y te ayudo a activarla.</p><a class="pay-act wa" href="https://wa.link/f817rs" target="_blank" rel="noopener">💬 Pregúntame por WhatsApp</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="SPEI · CLABE, ver cómo pagar"><div class="pay-brand" style="--brand:#6c3483">SPEI · CLABE</div><figcaption>Transferencia</figcaption><p class="pay-desc">¡Paga por SPEI! Transfiere desde tu banco a tu <b>CLABE interbancaria única de izzi</b>, está en tu estado de cuenta o en la app.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="800 120 5000, ver cómo pagar"><div class="pay-brand" style="--brand:#16a34a">800 120 5000</div><figcaption>Por teléfono</figcaption><p class="pay-desc">¡Llama al <b>800 120 5000</b>! Sigue el menú y paga con tu tarjeta bancaria.</p><a class="pay-act call" href="tel:+528001205000">📞 Llamar ahora</a></figure><figure class="ch-tile pay-tile izzi-store" tabindex="0" role="button" aria-expanded="false" aria-label="Tiendas izzi, ver cómo pagar"><div class="pay-brand" style="--brand:#e5007e">Tiendas izzi</div><figcaption>Sucursal oficial</figcaption><p class="pay-desc">¡Paga en una <b>tienda izzi oficial</b>, en efectivo o con tarjeta, sin comisión y con reflejo inmediato! Ojo: <b>en los módulos no se puede realizar el pago</b>. Pregúntame y te digo cuál te queda cerca.</p><a class="pay-act wa" href="https://wa.link/f817rs" target="_blank" rel="noopener">💬 Pregúntame por WhatsApp</a></figure></div></section><section class="ch-cat"><h3>2. Billeteras digitales, SOFIPOS y Fintech</h3><div class="ch-grid"><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Mercado Pago, ver cómo pagar"><div class="pay-brand" style="--brand:#009ee3">Mercado Pago</div><figcaption>Desde tu app</figcaption><p class="pay-desc">¡Paga en Mercado Pago desde tu app! O con el botón de Mercado Pago en la app/web de izzi, en <b>Pagar servicios</b>. Se refleja de inmediato.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Nu, ver cómo pagar"><div class="pay-brand" style="--brand:#820ad1">Nu</div><figcaption>Tarjeta o SPEI</figcaption><p class="pay-desc">¡Paga con Nu! Con tu tarjeta Nu en la app/web de izzi, o por SPEI desde tu Cuenta Nu a tu CLABE de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Klar, ver cómo pagar"><div class="pay-brand" style="--brand:#0b3d91">Klar</div><figcaption>Pago de servicios</figcaption><p class="pay-desc">¡Paga con Klar! En <b>Pago de servicios</b> de su app, con tu tarjeta Klar o por SPEI a tu CLABE de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Stori, ver cómo pagar"><div class="pay-brand" style="--brand:#00a651">Stori</div><figcaption>Pago de servicios</figcaption><p class="pay-desc">¡Paga con Stori! En <b>Pago de servicios</b> de su app, con tu tarjeta o por SPEI a tu CLABE de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Ualá, ver cómo pagar"><div class="pay-brand" style="--brand:#e4002b">Ualá</div><figcaption>Tarjeta o SPEI</figcaption><p class="pay-desc">¡Paga con Ualá! Por SPEI a tu CLABE de izzi o con los datos de tu tarjeta en la app/web de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="DiDi Pay, ver cómo pagar"><div class="pay-brand" style="--brand:#ff7a00">DiDi Pay</div><figcaption>Tarjeta o SPEI</figcaption><p class="pay-desc">¡Paga con DiDi Pay! Por SPEI a tu CLABE de izzi o con los datos de tu tarjeta en la app/web de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Spin by OXXO, ver cómo pagar"><div class="pay-brand" style="--brand:#e31837">Spin by OXXO</div><figcaption>Tarjeta o SPEI</figcaption><p class="pay-desc">¡Paga con Spin by OXXO! Por SPEI a tu CLABE de izzi o con los datos de tu tarjeta en la app/web de izzi.</p></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="PayPal, ver cómo pagar"><div class="pay-brand" style="--brand:#003087">PayPal</div><figcaption>Desde tu cuenta</figcaption><p class="pay-desc">¡Paga con PayPal! Está integrado en la app y en izzi.mx: en <b>Pagar ahora</b> elige PayPal. Se refleja de inmediato.</p></figure></div></section><section class="ch-cat"><h3>3. Bancos tradicionales</h3><div class="ch-grid"><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="BBVA, ver cómo pagar"><div class="pay-brand" style="--brand:#004481">BBVA</div><figcaption>Ventanilla · app</figcaption><p class="pay-desc">¡Paga en BBVA! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en aprox. 1 hora.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=BBVA+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Banamex, ver cómo pagar"><div class="pay-brand" style="--brand:#0b4ea2">Banamex</div><figcaption>Citibanamex</figcaption><p class="pay-desc">¡Paga en Banamex! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en aprox. 1 hora.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Banamex+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Banorte, ver cómo pagar"><div class="pay-brand" style="--brand:#eb0029">Banorte</div><figcaption>Ventanilla · app</figcaption><p class="pay-desc">¡Paga en Banorte! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en 1 día hábil.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Banorte+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Santander, ver cómo pagar"><div class="pay-brand" style="--brand:#ec0000">Santander</div><figcaption>Ventanilla · app</figcaption><p class="pay-desc">¡Paga en Santander! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en aprox. 1 hora.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Santander+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Scotiabank, ver cómo pagar"><div class="pay-brand" style="--brand:#d22630">Scotiabank</div><figcaption>Ventanilla · app</figcaption><p class="pay-desc">¡Paga en Scotiabank! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en aprox. 1 hora.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Scotiabank+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="HSBC, ver cómo pagar"><div class="pay-brand" style="--brand:#db0011">HSBC</div><figcaption>Ventanilla · app</figcaption><p class="pay-desc">¡Paga en HSBC! En ventanilla, practicaja o desde su app/banca en línea con tu número de cuenta o referencia izzi. Se refleja en aprox. 1 hora.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=HSBC+sucursal" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure></div></section><section class="ch-cat"><h3>4. Tiendas de conveniencia y farmacias</h3><div class="ch-grid"><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="OXXO, ver cómo pagar"><div class="pay-brand" style="--brand:#e31837">OXXO</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en OXXO! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=OXXO" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="7-Eleven, ver cómo pagar"><div class="pay-brand" style="--brand:#008061">7-Eleven</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en 7-Eleven! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=7-Eleven" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Circle K, ver cómo pagar"><div class="pay-brand" style="--brand:#e31837">Circle K</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Circle K! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Circle+K" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Tiendas Extra, ver cómo pagar"><div class="pay-brand" style="--brand:#f26522">Tiendas Extra</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Tiendas Extra! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Tiendas+Extra" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Farmacias del Ahorro, ver cómo pagar"><div class="pay-brand" style="--brand:#0057a8">Farmacias del Ahorro</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Farmacias del Ahorro! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Farmacias+del+Ahorro" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Farmacias Benavides, ver cómo pagar"><div class="pay-brand" style="--brand:#d22630">Farmacias Benavides</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Farmacias Benavides! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Farmacias+Benavides" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Financiera para el Bienestar, ver cómo pagar"><div class="pay-brand" style="--brand:#7a1f3d">Financiera para el Bienestar</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Financiera para el Bienestar! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Financiera+para+el+Bienestar" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure></div></section><section class="ch-cat"><h3>5. Supermercados y tiendas departamentales</h3><div class="ch-grid"><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Walmart, ver cómo pagar"><div class="pay-brand" style="--brand:#0071ce">Walmart</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Walmart! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Walmart" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Bodega Aurrerá, ver cómo pagar"><div class="pay-brand" style="--brand:#007a33">Bodega Aurrerá</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Bodega Aurrerá o Bodega Aurrerá Express! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Aurrera" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Sam&#x27;s Club, ver cómo pagar"><div class="pay-brand" style="--brand:#0067a0">Sam&#x27;s Club</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Sam's Club! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Sam%27s+Club" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Soriana, ver cómo pagar"><div class="pay-brand" style="--brand:#d22630">Soriana</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Soriana! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Soriana" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Chedraui, ver cómo pagar"><div class="pay-brand" style="--brand:#f26522">Chedraui</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Chedraui! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Chedraui" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Suburbia, ver cómo pagar"><div class="pay-brand" style="--brand:#7a1f3d">Suburbia</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Suburbia! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Suburbia" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Waldo&#x27;s, ver cómo pagar"><div class="pay-brand" style="--brand:#0057a8">Waldo&#x27;s</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Waldo's! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Waldo%27s" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure><figure class="ch-tile pay-tile " tabindex="0" role="button" aria-expanded="false" aria-label="Elektra, ver cómo pagar"><div class="pay-brand" style="--brand:#c8102e">Elektra</div><figcaption>En caja</figcaption><p class="pay-desc">¡Paga en Elektra! Lleva tu recibo o número de cuenta y paga en caja. Busca tu sucursal más cercana.</p><a class="pay-act " href="https://www.google.com/maps/search/?api=1&amp;query=Elektra" target="_blank" rel="noopener">📍 Buscar sucursal cercana</a></figure></div></section></div>
+  <div class="ch-wrap ch-foot">En tiendas de conveniencia, farmacias, supermercados y departamentales puede aplicar una comisión por recepción de pago. Guarda tu comprobante hasta ver el pago aplicado.</div>
+</section>
+
 <div id="cmpBar" hidden><button class="btn" id="cmp" type="button" data-act="cmp"></button><button id="cmpClear" type="button" data-act="cl" aria-label="Limpiar selección para comparar" title="Limpiar selección">✕</button></div>
 <div class="fab-stack" aria-label="Controles flotantes de vista">
   <button class="fab-btn faq-fab" data-act="faq" title="Preguntas frecuentes" aria-label="Preguntas frecuentes">❓ <span>Preguntas</span></button>
-  <button class="fab-btn" id="hideuibtn" data-act="hideui" title="Ocultar botones" aria-label="Ocultar botones">👁️ <span>ocultar botones</span></button>
   <button class="fab-btn" id="bigbtn" data-act="big" title="Zoom" aria-label="Zoom">🔍 <span>zoom</span></button>
 </div>
 <button class="fs-exit-btn" id="fsexitbtn" type="button" data-act="fullscreen" aria-label="Salir de pantalla completa" title="Salir de pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><span>Salir</span></button>
@@ -11785,7 +12297,7 @@ const seed={
 
 let S=load(),edit=false,bizMode=false,filter="Todos",sel=new Set(),pend=null,tt,homeOpen=true,homeSig="";
 let clientDom=false,clientPort=false,notIzziClient=false,selectedMobId="",editingMobId="";
-let hideInteractives=false,bigCards=false,fullView=false;
+let bigCards=false,fullView=false; /* sin botón de ocultar: en pantalla completa los botones se ocultan solos */
 let promoDismissed=false;
 let peopleTarget=0,recInfo={ids:new Set(),exact:false,max:0};
 let pendingRecScroll=false,pendingChipScroll=false,viewUrlLive=false,suppressClickUntil=0;
@@ -12416,7 +12928,7 @@ function probeLogo(key,tag){
       logoState[key]={src:files[i]};
       document.querySelectorAll('[data-logo-key="'+key+'"]').forEach(el=>{
         el.outerHTML='<img class="'+esc(el.dataset.logoCls||"plat-img")+'" src="'+esc(files[i])
-          +'" alt="'+esc(el.dataset.label||"")+'" title="'+esc(el.dataset.label||"")+'" decoding="async">';
+          +'" alt="'+esc(el.dataset.label||"")+'" title="'+esc(el.dataset.label||"")+'" loading="lazy" decoding="async">';
       });
     };
     im.onerror=()=>{i++;tryNext();};
@@ -12426,7 +12938,7 @@ function probeLogo(key,tag){
 }
 function logoImg(cls,tag,label,emoji){
   const key=platformKey(tag),st=logoState[key];
-  if(st&&st.src)return `<img class="${cls}" src="${esc(st.src)}" alt="${esc(label)}" title="${esc(label)}" decoding="async">`;
+  if(st&&st.src)return `<img class="${cls}" src="${esc(st.src)}" alt="${esc(label)}" title="${esc(label)}" loading="lazy" decoding="async">`;
   if(!st)probeLogo(key,tag);
   const attrs=` data-logo-key="${esc(key)}" data-logo-cls="${esc(cls)}" data-label="${esc(label)}"${emoji?` data-emoji="${esc(emoji)}"`:""}`;
   return emoji?`<span class="${cls==="type-img"?"type-icon":"type-emoji"}"${attrs}>${emoji}</span>`
@@ -13511,19 +14023,15 @@ function listEndHTML(){
   return `<div class="list-end">
     <div class="list-end-txt">¿Dudas? Pregúntame por WhatsApp</div>
     <a class="wa-end" href="${WHATSAPP_URL}" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>WhatsApp</span></a>
-    <div class="list-end-grilla">Revisa la grilla de canales <a href="${CHANNELS_URL}">aquí</a></div>
+    <div class="list-end-grilla">Revisa la grilla de canales <a href="${CHANNELS_URL}">aquí</a> · 💳 Formas de pago <a href="#pagos">aquí</a></div>
     <div class="list-end-legal">Consulta nuestro acuerdo de privacidad en: <a href="https://www.izzi.mx/legales" target="_blank" rel="noopener">https://www.izzi.mx/legales</a></div>
   </div>`;
 }
 function render(){
-  document.body.dataset.hideUi = hideInteractives ? "1" : "0";
+  document.body.dataset.hideUi = fullView ? "1" : "0";
   document.body.dataset.big = bigCards ? "1" : "0";
   document.body.dataset.edit = edit ? "1" : "0";
   document.body.classList.toggle("home-open", homeOpen && !edit);
-  $("#hideuibtn").classList.toggle("on", hideInteractives);
-  $("#hideuibtn").title = hideInteractives ? "Mostrar botones" : "Ocultar botones";
-  $("#hideuibtn").setAttribute("aria-label", $("#hideuibtn").title);
-  $("#hideuibtn").querySelector("span").textContent = hideInteractives ? "mostrar botones" : "ocultar botones";
   $("#bigbtn").classList.toggle("on", bigCards);
   $("#bigbtn").title = bigCards ? "Zoom: tamaño normal" : "Zoom";
   $("#bigbtn").setAttribute("aria-label", $("#bigbtn").title);
@@ -13583,8 +14091,9 @@ function render(){
   $("#channelsLink").href=CHANNELS_URL;
   sel=new Set([...sel].filter(i=>all.some(p=>p.id===i)));
   updateCmpBar();
-  syncFeatScroll();
-  requestAnimationFrame(updateScrollBar);
+  /* Sin forzar el layout en el toque: primero pinta, luego ajusta */
+  requestAnimationFrame(syncFeatScroll);
+  requestAnimationFrame(()=>updateScrollBar(true));
   requestAnimationFrame(()=>fitPermPrices(listEl));
   /* Pestaña activa siempre a la vista y paquetes recomendados centrados */
   if(pendingChipScroll){
@@ -13669,6 +14178,10 @@ function setFullView(on,opts){
   const anchor=captureListAnchor();
   fullView=!!on;
   document.body.dataset.fs=fullView?"1":"0";
+  /* En pantalla completa se ocultan solos Detalle, Contratar
+     ahora, Comparar y el corazón (data-hide-ui, sin botón de
+     ocultar/mostrar); al salir regresan. */
+  document.body.dataset.hideUi=fullView?"1":"0";
   const fsBtn=$("#fsbtn"),fsExit=$("#fsexitbtn");
   if(fsBtn){fsBtn.classList.toggle("on",fullView);
     fsBtn.setAttribute("aria-pressed",fullView?"true":"false");
@@ -13688,6 +14201,7 @@ function setFullView(on,opts){
      termina de entrar/salir de pantalla completa. */
   fsAnchor=anchor?{a:anchor,t:Date.now()}:null;
   if(anchor)requestAnimationFrame(()=>restoreListAnchor(anchor));
+  requestAnimationFrame(()=>fitPermPrices());
   if(!opts||!opts.silent)
     toast(fullView?"Pantalla completa: paquetes en tamaño normal":"Vista normal");
 }
@@ -14420,7 +14934,6 @@ else if(a==="shareview"){shareViewModal()}
 else if(a==="copyview"){const inp=$("#viewUrl");if(inp){inp.select();copyTextToClipboard(inp.value,()=>toast("Enlace copiado ✓ Compártelo y se abre con esta vista"))}}
 else if(a==="waview"){shareViewWhatsApp()}
 else if(a==="nativeview"){if(navigator.share)navigator.share({title:"Planes izzi",text:`Paquetes izzi: ${viewSummaryText()}`,url:buildViewUrl()}).catch(()=>{})}
-else if(a==="hideui"){hideInteractives=!hideInteractives;render();toast(hideInteractives?"Botones ocultos":"Botones visibles")}
 else if(a==="fullscreen"){setFullView(!fullView)}
 else if(a==="fsarm"){toggleFsArm()}
 else if(a==="big"){const gl=$("#list");let idx=0;if(gl){const gr=gl.getBoundingClientRect();const cs=[...gl.querySelectorAll(".card")];idx=cs.findIndex(c=>c.getBoundingClientRect().bottom>gr.top+8);if(idx<0)idx=0}bigCards=!bigCards;render();const card=$("#list")&&$("#list").querySelectorAll(".card")[idx];if(card)card.scrollIntoView({block:"start"});toast(bigCards?"Zoom activado: paquetes grandes":"Zoom desactivado");
@@ -14682,45 +15195,55 @@ function scrollBarMobileBorder(){
   const mobAdded=!!(typeof getSelectedMobile==="function"&&getSelectedMobile());
   return mobAdded||/m[oó]vil/i.test(f);
 }
-let scrollBarRaf=0,scrollBarLast="";
-function updateScrollBar(){
+let scrollBarRaf=0,scrollBarLast="",scrollBarCache=null,scrollBarForce=false;
+function updateScrollBar(force){
   /* Al deslizar, el navegador avisa muchas veces por segundo:
-     se atiende una sola por cuadro y solo se escribe en pantalla
-     si la barrita de verdad cambió (mismo aspecto, sin trabar el
-     scroll ni la respuesta al tocar). */
+     se atiende una sola por cuadro, las medidas (alto total,
+     vista, posición de las cápsulas) se guardan y solo se
+     vuelven a medir al redibujar o cambiar el tamaño, y la
+     barrita se mueve con transform. Antes cada cuadro medía el
+     layout completo y escribía el alto, y eso trababa el
+     scroll y la respuesta al tocar en los dos celulares. */
+  if(force)scrollBarForce=true;
   if(scrollBarRaf)return;
   scrollBarRaf=requestAnimationFrame(()=>{
     scrollBarRaf=0;
-    const list=document.querySelector("#list"),bar=document.querySelector("#scrollBar"),th=document.querySelector("#scrollThumb");
-    if(!list||!bar||!th)return;
-    const total=list.scrollHeight,view=list.clientHeight;
-    const more=total>view+24&&!document.body.classList.contains("ch-open");
-    const seen=more?Math.min(1,Math.max(0.04,(list.scrollTop+view)/Math.max(1,total))):0;
-    const grad=more?scrollBarGradient():"";
-    const border=scrollBarMobileBorder()?"#ff1e8a":"";
-    const tabs=more?document.querySelector("#tabs"):null;
-    const top=tabs?Math.max(0,Math.round(tabs.getBoundingClientRect().top)):0;
-    const key=[more?1:0,Math.round(seen*1000),grad,border,top].join("|");
+    const fresh=scrollBarForce||!scrollBarCache;
+    scrollBarForce=false;
+    if(fresh){
+      const list=document.querySelector("#list"),bar=document.querySelector("#scrollBar"),th=document.querySelector("#scrollThumb");
+      if(!list||!bar||!th){scrollBarCache=null;return;}
+      const total=list.scrollHeight,view=list.clientHeight;
+      const more=total>view+24&&!document.body.classList.contains("ch-open");
+      const tabs=more?document.querySelector("#tabs"):null;
+      scrollBarCache={list,bar,th,total,view,more,
+        grad:more?scrollBarGradient():"",
+        border:scrollBarMobileBorder()?"#ff1e8a":"",
+        top:tabs?Math.max(0,Math.round(tabs.getBoundingClientRect().top)):0,
+        hasTabs:!!tabs};
+    }
+    const c=scrollBarCache;
+    const seen=c.more?Math.min(1,Math.max(0.04,(c.list.scrollTop+c.view)/Math.max(1,c.total))):0;
+    const key=[c.more?1:0,Math.round(seen*1000),c.grad,c.border,c.top].join("|");
     if(key===scrollBarLast)return;
     scrollBarLast=key;
-    bar.classList.toggle("on",!!more);
-    if(border)bar.style.setProperty("border-color",border,"important");
-    else bar.style.removeProperty("border-color");
-    if(!more)return;
+    c.bar.classList.toggle("on",!!c.more);
+    if(c.border)c.bar.style.setProperty("border-color",c.border,"important");
+    else c.bar.style.removeProperty("border-color");
+    if(!c.more)return;
     /* La barrita va desde las cápsulas de sección hasta abajo de
        la pantalla (bottom:0 en CSS). */
-    if(tabs)bar.style.top=top+"px";
-    th.style.height=(seen*100)+"%";
-    th.style.top="0px";
-    th.style.background=grad;
+    if(c.hasTabs)c.bar.style.top=c.top+"px";
+    c.th.style.transform="scaleY("+seen+")";
+    c.th.style.background=c.grad;
   });
 }
 (function initScrollBar(){
   const list=document.querySelector("#list");
-  if(list)list.addEventListener("scroll",updateScrollBar,{passive:true});
-  window.addEventListener("resize",updateScrollBar);
-  window.addEventListener("orientationchange",()=>setTimeout(updateScrollBar,200));
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>updateScrollBar());
+  if(list)list.addEventListener("scroll",()=>updateScrollBar(),{passive:true});
+  window.addEventListener("resize",()=>updateScrollBar(true));
+  window.addEventListener("orientationchange",()=>setTimeout(()=>updateScrollBar(true),200));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>updateScrollBar(true));
 })();
 function syncFeatScroll(){
   /* Igual que antes, con lecturas y escrituras agrupadas para no
@@ -15228,10 +15751,54 @@ function closeChannels(){
 var link=document.getElementById('channelsLink');
 if(link)link.addEventListener('click',function(e){e.preventDefault();openChannels();});
 document.getElementById('chBack').addEventListener('click',closeChannels);
+/* ===== Formas de pago (v12): misma vista que canales, toque = descripción ===== */
+var payView=document.getElementById('paymentsView'),payOpen=false;
+function openPayments(){
+ if(payOpen)return;
+ if(chOpen){chOpen=false;view.hidden=true;}
+ payOpen=true;plansScroll=window.scrollY||0;var gl=document.getElementById('list');plansGridScroll=gl?gl.scrollTop:0;
+ setPlansVisible(false);payView.hidden=false;window.scrollTo(0,0);
+ if(location.hash!=='#pagos'){try{history.pushState(null,'','#pagos');}catch(e){location.hash='pagos';}}
+}
+function closePayments(){
+ if(!payOpen)return;payOpen=false;payView.hidden=true;setPlansVisible(true);
+ if(location.hash==='#pagos'){try{history.pushState(null,'',location.pathname+location.search);}catch(e){}}
+ window.scrollTo(0,plansScroll);var gl2=document.getElementById('list');if(gl2)gl2.scrollTop=plansGridScroll;
+}
+function togglePayTile(tile){
+ var was=tile.classList.contains('expanded');
+ var open=payView.querySelector('.pay-tile.expanded');
+ if(open&&open!==tile){open.classList.remove('expanded');open.setAttribute('aria-expanded','false');}
+ tile.classList.toggle('expanded',!was);
+ tile.setAttribute('aria-expanded',String(!was));
+ if(!was)setTimeout(function(){
+  var top=payView.querySelector('.ch-top'),stickyH=top?top.offsetHeight:0;
+  var r=tile.getBoundingClientRect();
+  if(r.top<stickyH+8||r.bottom>window.innerHeight)
+   window.scrollBy({top:r.top-stickyH-12,behavior:'smooth'});
+ },60);
+}
+payView.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('a'))return;
+ var tile=e.target.closest?e.target.closest('.pay-tile'):null;
+ if(tile)togglePayTile(tile);
+});
+payView.addEventListener('keydown',function(e){
+ var tile=e.target.closest?e.target.closest('.pay-tile'):null;
+ if(tile&&(e.key==='Enter'||e.key===' ')){e.preventDefault();togglePayTile(tile);}
+ else if(e.key==='Escape'){
+  var open=payView.querySelector('.pay-tile.expanded');
+  if(open)togglePayTile(open);
+ }
+});
+document.getElementById('payBack').addEventListener('click',closePayments);
 window.addEventListener('hashchange',function(){
- if(location.hash==='#canales')openChannels();else if(chOpen)closeChannels();
+ if(location.hash==='#canales'){if(payOpen){payOpen=false;payView.hidden=true;}openChannels();}
+ else if(location.hash==='#pagos')openPayments();
+ else{if(chOpen)closeChannels();if(payOpen)closePayments();}
 });
 if(location.hash==='#canales')openChannels();
+else if(location.hash==='#pagos')openPayments();
 /* Service worker (PWA) + aviso de actualización (27-dic):
    el sw.js debe vivir junto al index.html para que su alcance cubra
    la página (en assets/ no controlaría el index y Chrome no
